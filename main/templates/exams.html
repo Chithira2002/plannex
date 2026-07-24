@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Student Exams</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        .container{
+            max-width:1100px;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+            color:#333;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th{
+            background:#667eea;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f9f9f9;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 18px;
+            background:#667eea;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .btn:hover{
+            background:#5563d1;
+        }
+
+        .download-btn{
+            background:#28a745;
+        }
+
+        .download-btn:hover{
+            background:#1f8a38;
+        }
+
+        .empty{
+            padding:30px;
+            font-size:18px;
+            color:#777;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Available Exams</h1>
+
+    <table>
+
+        <tr>
+
+            <th>Exam Name</th>
+
+            <th>Subject</th>
+
+            <th>Exam Type</th>
+
+            <th>Date</th>
+
+            <th>Time</th>
+
+            <th>Total Marks</th>
+
+            <th>Question Paper</th>
+
+            <th>Attend</th>
+
+        </tr>
+
+        {% for exam in exams %}
+
+        <tr>
+
+            <td>
+                {{ exam.exam_name }}
+            </td>
+
+            <td>
+                {{ exam.subject }}
+            </td>
+
+            <td>
+                {{ exam.exam_type }}
+            </td>
+
+            <td>
+                {{ exam.exam_date }}
+            </td>
+
+            <td>
+                {{ exam.exam_time }}
+            </td>
+
+            <td>
+                {{ exam.total_marks }}
+            </td>
+
+            <!-- QUESTION PAPER ONLY -->
+
+            <td>
+
+                <a
+                    href="{{ exam.question_paper.url }}"
+                    class="btn download-btn"
+                    target="_blank"
+                >
+
+                    Download
+
+                </a>
+
+            </td>
+
+            <!-- ATTEND EXAM -->
+
+            <td>
+
+                <a
+                    href="/attend-exam/{{ exam.id }}/"
+                    class="btn"
+                >
+
+                    Attend Exam
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="8" class="empty">
+
+                No exams assigned yet
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

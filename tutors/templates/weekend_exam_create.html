@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Weekend Exam</title>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            width: 100%;
+            max-width: 620px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 45px 50px 50px;
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 0.35),
+                0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .header .icon-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 50%;
+            font-size: 28px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 15px;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .form-group label .required {
+            color: #e53e3e;
+            margin-left: 2px;
+        }
+
+        .form-group label .label-icon {
+            margin-right: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            transition: all 0.25s ease;
+            color: #1a202c;
+            outline: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #667eea;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+            transform: scale(1.01);
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        select option {
+            padding: 10px;
+        }
+
+        /* ===== STUDENT COUNT BADGE ===== */
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #edf2f7;
+            padding: 8px 16px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+        }
+
+        .student-info span {
+            font-size: 13px;
+            color: #4a5568;
+        }
+
+        .student-info .count-badge {
+            background: #667eea;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            width: 100%;
+            padding: 16px 20px;
+            margin-top: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px -8px rgba(102, 126, 234, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 18px 35px -10px rgba(102, 126, 234, 0.55);
+        }
+
+        button:active {
+            transform: scale(0.97);
+            box-shadow: 0 5px 15px -5px rgba(102, 126, 234, 0.4);
+        }
+
+        button .icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        /* ===== ANIMATION ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== TOOLTIP STYLE (optional enhancement) ===== */
+        .input-hint {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .container {
+                padding: 30px 22px 32px;
+                border-radius: 22px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .header .icon-badge {
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                font-size: 22px;
+            }
+
+            input,
+            select {
+                padding: 12px 14px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+
+            button {
+                padding: 14px 18px;
+                font-size: 16px;
+                border-radius: 30px;
+            }
+
+            .student-info {
+                flex-direction: column;
+                gap: 4px;
+                text-align: center;
+                padding: 10px 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 24px 16px 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+        }
+
+        /* ===== FLOATING LABEL EFFECT ON FOCUS ===== */
+        .form-group input:focus + .input-hint {
+            color: #667eea;
+        }
+
+        /* ===== LOADING STATE (optional) ===== */
+        button.loading {
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        button.loading .icon {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <div class="icon-badge">📝</div>
+        <h2>Create Weekend Exam</h2>
+        <p class="subtitle">Set up a new exam for your students</p>
+        <div class="divider"></div>
+    </div>
+
+    <!-- ===== FORM ===== -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Exam Name -->
+        <div class="form-group">
+            <label for="exam_name">
+                <span class="label-icon">📋</span> Exam Name <span class="required">*</span>
+            </label>
+            <input
+                id="exam_name"
+                type="text"
+                name="exam_name"
+                placeholder="e.g. Mathematics Weekend Test"
+                required
+            >
+            <div class="input-hint">Choose a clear and descriptive name</div>
+        </div>
+
+        <!-- Total Mark -->
+        <div class="form-group">
+            <label for="total_mark">
+                <span class="label-icon">⭐</span> Total Mark <span class="required">*</span>
+            </label>
+            <input
+                id="total_mark"
+                type="number"
+                name="total_mark"
+                placeholder="e.g. 100"
+                min="1"
+                required
+            >
+            <div class="input-hint">Maximum marks for this exam</div>
+        </div>
+
+        <!-- Student Selection -->
+        <div class="form-group">
+            <label for="student_select">
+                <span class="label-icon">👨‍🎓</span> Select Student <span class="required">*</span>
+            </label>
+            <select id="student_select" name="student" required>
+                <option value="" disabled selected>— Choose a student —</option>
+                {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.name }}
+                </option>
+                {% endfor %}
+            </select>
+            <div class="input-hint">Assign this exam to a specific student</div>
+        </div>
+
+        <!-- Student Count Info -->
+        <div class="student-info">
+            <span>👥 Total students available</span>
+            <span class="count-badge">{{ students|length }}</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit">
+            <span class="icon">🚀</span> Create Exam
+        </button>
+    </form>
+
+</div>
+
+<!-- ===== SCRIPT FOR INTERACTIVE ENHANCEMENTS ===== -->
+<script>
+    (function() {
+        // Auto-focus on first input
+        const firstInput = document.getElementById('exam_name');
+        if (firstInput) {
+            firstInput.focus();
+        }
+
+        // Prevent negative numbers in total mark
+        const markInput = document.getElementById('total_mark');
+        if (markInput) {
+            markInput.addEventListener('input', function() {
+                if (this.value < 0) this.value = 0;
+            });
+        }
+
+        // Add loading state on form submit
+        const form = document.querySelector('form');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', function(e) {
+            // Only if all required fields are filled
+            const examName = document.getElementById('exam_name').value.trim();
+            const totalMark = document.getElementById('total_mark').value.trim();
+            const studentSelect = document.getElementById('student_select');
+
+            if (examName && totalMark && studentSelect.value) {
+                submitBtn.classList.add('loading');
+                submitBtn.innerHTML = '<span class="icon">⏳</span> Creating...';
+                // Disable button to prevent double submission
+                submitBtn.disabled = true;
+            }
+        });
+
+        // Dynamic placeholder for mark input
+        if (markInput) {
+            markInput.addEventListener('focus', function() {
+                if (!this.value) {
+                    this.placeholder = 'Enter total marks';
+                }
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>

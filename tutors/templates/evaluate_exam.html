@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evaluate</title>
+    <style>
+        body { font-family: Arial; padding:20px; }
+        .box { background:#fff; padding:15px; margin-bottom:10px; }
+        input { width:80px; }
+    </style>
+</head>
+<body>
+
+<h2>Evaluate Answers</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for ans in answers %}
+    <div class="box">
+        <p><b>Q:</b> {{ ans.question.question_text }}</p>
+        <p><b>Answer:</b> {{ ans.student_answer }}</p>
+
+        <input type="number" name="marks_{{ ans.id }}" placeholder="Marks">
+    </div>
+    {% endfor %}
+
+    <button>Save Marks</button>
+</form>
+
+</body>
+</html>

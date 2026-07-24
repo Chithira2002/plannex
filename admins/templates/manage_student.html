@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - PLANNEX</title>
+
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0f4f9;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 270px;
+            height: 100vh;
+            background: linear-gradient(180deg, #5a4fcf, #6c63ff);
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 30px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .logo {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .logo span {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 400;
+            display: inline-block;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            padding: 0 12px;
+        }
+
+        .menu a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 4px;
+        }
+
+        .menu a i {
+            width: 22px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .menu a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .menu a:hover i {
+            color: white;
+        }
+
+        .menu .active {
+            background: white;
+            color: #6c63ff;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu .active i {
+            color: #6c63ff;
+        }
+
+        .menu .logout {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            color: rgba(255, 200, 200, 0.7);
+        }
+
+        .menu .logout i {
+            color: rgba(255, 200, 200, 0.5);
+        }
+
+        .menu .logout:hover {
+            background: rgba(255, 80, 80, 0.15);
+            color: #ff6b6b;
+        }
+
+        .menu .logout:hover i {
+            color: #ff6b6b;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: 270px;
+            padding: 30px 35px;
+            min-height: 100vh;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: white;
+            padding: 22px 30px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .topbar h1 {
+            color: #2d3748;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .topbar h1 i {
+            color: #6c63ff;
+            margin-right: 12px;
+        }
+
+        .topbar .admin-badge {
+            background: linear-gradient(135deg, #6c63ff, #5a4fcf);
+            color: white;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.25);
+        }
+
+        /* ===== STATS CARDS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        .card .num {
+            font-size: 36px;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .card .num.purple {
+            color: #6c63ff;
+        }
+        .card .num.green {
+            color: #38a169;
+        }
+        .card .num.orange {
+            color: #ed8936;
+        }
+
+        .card .label {
+            color: #718096;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .card .icon-bg {
+            position: absolute;
+            right: 16px;
+            top: 16px;
+            font-size: 32px;
+            opacity: 0.06;
+            color: #6c63ff;
+        }
+
+        /* ===== TABLE ===== */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .table-header h2 {
+            color: #2d3748;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .table-header h2 i {
+            color: #6c63ff;
+            margin-right: 10px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f7fafc;
+            border-radius: 40px;
+            padding: 0 18px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: #6c63ff;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+
+        .search-box i {
+            color: #a0aec0;
+            font-size: 15px;
+        }
+
+        .search-box input {
+            padding: 10px 14px;
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 240px;
+            font-size: 14px;
+            color: #2d3748;
+        }
+
+        .search-box input::placeholder {
+            color: #a0aec0;
+        }
+
+        /* ===== TABLE STYLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table th {
+            background: #f7fafc;
+            color: #4a5568;
+            font-weight: 600;
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #edf2f7;
+            color: #4a5568;
+            vertical-align: middle;
+        }
+
+        table tr:hover {
+            background: #f7fafc;
+        }
+
+        /* ===== STATUS BADGES ===== */
+        .status {
+            padding: 5px 16px;
+            border-radius: 40px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        .status.active {
+            background: linear-gradient(135deg, #1a9840, #84dc58);
+        }
+
+        .status.inactive {
+            background: linear-gradient(135deg, hsl(111, 85%, 26%), #5fdd49);
+        }
+
+        .status.pending {
+            background: linear-gradient(135deg, #ed8936, #f6ad55);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn i {
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .view-btn {
+            background: linear-gradient(135deg, #3182ce, #4299e1);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #f32d2d, #f31717);
+        }
+
+        .activate-btn {
+            background: linear-gradient(135deg, #54eb9b, #48bb78);
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-row td {
+            text-align: center;
+            padding: 40px 20px;
+            color: #a0aec0;
+            font-size: 16px;
+        }
+
+        .empty-row i {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 12px;
+            color: #cbd5e0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 16px 20px;
+            }
+
+            .logo {
+                margin-bottom: 16px;
+                padding-bottom: 12px;
+                font-size: 24px;
+            }
+
+            .menu {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0;
+                gap: 4px;
+            }
+
+            .menu a {
+                white-space: nowrap;
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            .menu .logout {
+                margin-top: 0;
+                border-top: none;
+                padding-top: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .btn {
+                justify-content: center;
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+
+            .card .num {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0f4f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+
+        <div class="logo">
+            PLANNEX
+            <span>Admin</span>
+        </div>
+
+        <div class="menu">
+
+            <a href="{% url 'admin_dashboard' %}">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+
+            <a href="{% url 'manage_tutors' %}">
+                <i class="fas fa-chalkboard-teacher"></i> Manage Tutors
+            </a>
+
+            <a href="{% url 'manage_students' %}" class="active">
+                <i class="fas fa-user-graduate"></i> Manage Students
+            </a>
+
+            <!-- <a href="#">
+                <i class="fas fa-file-alt"></i> Exams
+            </a> -->
+
+            <a href="#">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+
+            <!-- <a href="#">
+                <i class="fas fa-chart-pie"></i> Reports
+            </a> -->
+
+            <a href="{% url 'admin_logout' %}" class="logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <h1>
+                <i class="fas fa-user-graduate"></i> Manage Students
+            </h1>
+
+            <div class="admin-badge">
+                <i class="fas fa-user-shield"></i> Welcome Admin
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+
+            <div class="card">
+                <i class="fas fa-users icon-bg"></i>
+                <div class="num purple">{{ total_students }}</div>
+                <div class="label"><i class="fas fa-users" style="color:#6c63ff;margin-right:6px;"></i> Total Students</div>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-user-check icon-bg"></i>
+                <div class="num green">{{ active_students }}</div>
+                <div class="label"><i class="fas fa-user-check" style="color:#38a169;margin-right:6px;"></i> Active Students</div>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-user-slash icon-bg"></i>
+                <div class="num orange">{{ inactive_students }}</div>
+                <div class="label"><i class="fas fa-user-slash" style="color:#ed8936;margin-right:6px;"></i> Inactive Students</div>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+
+            <div class="table-header">
+
+                <h2>
+                    <i class="fas fa-list"></i> Student List
+                </h2>
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search students..." id="searchStudent">
+                </div>
+
+            </div>
+
+            <table id="studentTable">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Class</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+
+                    <tr>
+                        <td><strong>#{{ student.id }}</strong></td>
+                        <td><i class="fas fa-user-circle" style="color:#6c63ff;margin-right:8px;"></i>{{ student.name }}</td>
+                        <td><i class="fas fa-envelope" style="color:#a0aec0;margin-right:6px;"></i>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td><span style="background:#edf2f7;padding:2px 12px;border-radius:20px;font-size:12px;">{{ student.academic_class }}</span></td>
+                        <td>{{ student.school }}</td>
+                        <td>
+                            {% if student.is_active %}
+                                <span class="status inactive">
+                                    <i class="fas fa-check" style="margin-right:4px;"></i> #
+                                </span>
+                            {% else %}
+                                <span class="status active">
+                                    <i class="fas fa-times" style="margin-right:4px;"></i> Active
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="actions">
+
+                                <!-- View Button with working link -->
+                                <a href="{% url 'student_detail' student.id %}" class="btn view-btn">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+
+                                <!-- Status toggle button -->
+                                {% if student.is_active %}
+                                    <a href="{% url 'block_student' student.id %}"
+                                       onclick="return confirm('Are you sure you want to make this student INACTIVE?')"
+                                       
+                                       class="btn activate-btn">
+                                        <i class="fas fa-user-slash"></i> !
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'block_student' student.id %}"
+                                       onclick="return confirm('Are you sure you want to remove this student ?')"
+                                       class="btn delete-btn">
+                                        <i class="fas fa-user-check"></i> Inactive
+                                    </a>
+                                {% endif %}
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr class="empty-row">
+                        <td colspan="8">
+                            <i class="fas fa-user-slash"></i>
+                            No Students Found
+                            <br>
+                            <span style="font-size:13px;color:#a0aec0;">Students will appear here once they register.</span>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ===== SIMPLE SEARCH FILTER (client-side) ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchStudent');
+            const table = document.getElementById('studentTable');
+            const rows = table.querySelectorAll('tbody tr:not(.empty-row)');
+
+            searchInput.addEventListener('keyup', function() {
+                const query = this.value.toLowerCase().trim();
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(query) ? '' : 'none';
+                });
+
+                // Show empty message if all rows hidden
+                const visibleRows = table.querySelectorAll('tbody tr:not(.empty-row)[style*="display: none"]');
+                const emptyRow = table.querySelector('.empty-row');
+                if (emptyRow) {
+                    emptyRow.style.display = (visibleRows.length === rows.length && rows.length > 0) ? '' : 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

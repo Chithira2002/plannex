@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Graph · Plannex</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f5f0ff 0%, #e4d9f2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        /* ===== CARD ===== */
+        .graph-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 36px 38px 40px;
+            box-shadow: 0 24px 60px -20px rgba(80, 50, 140, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s ease;
+        }
+
+        .graph-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER ===== */
+        .graph-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .graph-header .title-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .graph-header .icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #ede4f7, #dfd2ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #5d3a9e;
+        }
+
+        .graph-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1f1033;
+            letter-spacing: -0.02em;
+        }
+
+        .graph-header .subtitle {
+            color: #5f4a7a;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        .graph-header .stats-badge {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .graph-header .stats-badge span {
+            background: #f3edf9;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #3d2a6b;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .graph-header .stats-badge span i {
+            color: #7c5cbf;
+            opacity: 0.6;
+        }
+
+        /* ===== CHART WRAPPER ===== */
+        .chart-wrapper {
+            position: relative;
+            padding: 8px 4px 4px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+        }
+
+        .chart-wrapper canvas {
+            width: 100% !important;
+            height: auto !important;
+            max-height: 380px;
+            border-radius: 16px;
+        }
+
+        /* ===== LEGEND / INFO ===== */
+        .chart-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .chart-footer .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #3d2a6b;
+            font-weight: 500;
+        }
+
+        .chart-footer .legend-item .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+        }
+
+        .chart-footer .legend-item .dot.green {
+            background: linear-gradient(145deg, #3ecf8e, #27ae60);
+        }
+
+        .chart-footer .avg-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ede4f7;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #3d2a6b;
+        }
+
+        .chart-footer .avg-score i {
+            color: #7c5cbf;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 60px;
+            text-decoration: none;
+            color: #3d2a6b;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: 0.25s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+        }
+
+        .back-link:hover {
+            background: white;
+            box-shadow: 0 16px 32px -12px rgba(60, 30, 90, 0.15);
+            transform: translateY(-3px);
+            border-color: #c5b0de;
+        }
+
+        .back-link i {
+            font-size: 1rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .graph-card {
+                padding: 24px 18px 28px;
+                border-radius: 24px;
+            }
+
+            .graph-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .graph-header .title-group {
+                gap: 12px;
+            }
+
+            .graph-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .graph-header .icon-circle {
+                width: 48px;
+                height: 48px;
+                font-size: 1.4rem;
+            }
+
+            .graph-header .stats-badge {
+                justify-content: flex-start;
+            }
+
+            .chart-footer {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .chart-footer .avg-score {
+                justify-content: center;
+            }
+
+            .back-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body { padding: 16px 10px; }
+            .graph-card { padding: 18px 14px 22px; border-radius: 20px; }
+            .graph-header h2 { font-size: 1.1rem; }
+            .graph-header .icon-circle { width: 40px; height: 40px; font-size: 1.2rem; }
+            .graph-header .stats-badge span { font-size: 0.7rem; padding: 4px 14px; }
+        }
+
+        /* ===== LOADING STATE ===== */
+        .loading-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            color: #9d81c7;
+            font-weight: 500;
+            gap: 12px;
+        }
+
+        .loading-placeholder i {
+            font-size: 2rem;
+            animation: spin 1.2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== TOOLTIP OVERRIDE ===== */
+        .chart-wrapper canvas {
+            cursor: crosshair;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="graph-card">
+
+        <!-- ===== HEADER ===== -->
+        <div class="graph-header">
+            <div class="title-group">
+                <div class="icon-circle">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                    <h2>Performance Graph</h2>
+                    <div class="subtitle">
+                        <i class="far fa-calendar-alt" style="margin-right:4px;"></i>
+                        Weekly progress overview
+                    </div>
+                </div>
+            </div>
+            <div class="stats-badge">
+                <span><i class="fas fa-calendar-week"></i> {{ graph_data|length }} weeks</span>
+                <span><i class="fas fa-percent"></i> Trending</span>
+            </div>
+        </div>
+
+        <!-- ===== CHART ===== -->
+        <div class="chart-wrapper">
+            <canvas id="performanceChart"></canvas>
+        </div>
+
+        <!-- ===== JSON DATA ===== -->
+        {{ graph_data|json_script:"graph-data" }}
+
+        <!-- ===== FOOTER ===== -->
+        <div class="chart-footer">
+            <div class="legend-item">
+                <span class="dot"></span>
+                <span>Performance %</span>
+            </div>
+            <div class="legend-item">
+                <span class="dot green"></span>
+                <span>Target: 80%</span>
+            </div>
+            <div class="avg-score" id="avgScore">
+                <i class="fas fa-calculator"></i>
+                Avg: <span id="avgValue">--</span>%
+            </div>
+        </div>
+
+        <!-- ===== BACK BUTTON ===== -->
+        <a href="javascript:history.back()" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ===== CHART SCRIPT ===== -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const graphDataElement = document.getElementById("graph-data");
+        if (!graphDataElement) {
+            console.warn("No graph data found.");
+            return;
+        }
+
+        let graphData;
+        try {
+            graphData = JSON.parse(graphDataElement.textContent);
+        } catch (e) {
+            console.error("Failed to parse graph data:", e);
+            return;
+        }
+
+        if (!graphData || graphData.length === 0) {
+            const canvas = document.getElementById("performanceChart");
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ddd";
+            ctx.font = "16px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("No data available", canvas.width / 2, canvas.height / 2);
+            return;
+        }
+
+        // Extract labels and scores
+        const labels = graphData.map(item => item.week || "Week " + (graphData.indexOf(item) + 1));
+        const scores = graphData.map(item => {
+            const val = parseFloat(item.score);
+            return isNaN(val) ? 0 : Math.min(Math.max(val, 0), 100);
+        });
+
+        // Calculate average
+        const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+        document.getElementById("avgValue").textContent = avg.toFixed(1);
+
+        // Get canvas context
+        const ctx = document.getElementById("performanceChart").getContext("2d");
+
+        // Custom gradient
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, "rgba(124, 92, 191, 0.25)");
+        gradient.addColorStop(0.5, "rgba(124, 92, 191, 0.10)");
+        gradient.addColorStop(1, "rgba(124, 92, 191, 0.02)");
+
+        // Create chart
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Performance %',
+                    data: scores,
+                    borderColor: '#7c5cbf',
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointBackgroundColor: '#5d3a9e',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: '#7c5cbf',
+                    fill: true,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2.2,
+                plugins: {
+                    legend: {
+                        display: false,
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(255,255,255,0.9)',
+                        titleColor: '#1f1033',
+                        bodyColor: '#5d3a9e',
+                        borderColor: '#dcc9f0',
+                        borderWidth: 1,
+                        cornerRadius: 12,
+                        padding: 12,
+                        boxShadow: '0 8px 24px rgba(0,0,0,0.06)',
+                        callbacks: {
+                            label: function(context) {
+                                return 'Score: ' + context.parsed.y + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: 'rgba(0,0,0,0.04)',
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Inter, sans-serif',
+                                size: 11,
+                            },
+                            color: '#8a7a9e',
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false,
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Inter, sans-serif',
+                                size: 11,
+                            },
+                            color: '#8a7a9e',
+                        }
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index',
+                },
+            }
+        });
+
+    });
+</script>
+
+</body>
+</html>

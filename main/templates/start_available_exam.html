@@ -1,0 +1,91 @@
+{% extends 'student_base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>{{ exam.exam_name }}</h2>
+
+    <p>
+        <strong>Subject:</strong>
+        {{ exam.subject }}
+    </p>
+
+    <p>
+        <strong>Instructions:</strong>
+        {{ exam.instructions }}
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% for question in questions %}
+
+        <div class="card mb-3">
+
+            <div class="card-body">
+
+                <h5>
+                    Q{{ forloop.counter }}.
+                    {{ question.question_text }}
+                </h5>
+
+                <div>
+
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="option1">
+
+                    {{ question.option1 }}
+
+                </div>
+
+                <div>
+
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="option2">
+
+                    {{ question.option2 }}
+
+                </div>
+
+                <div>
+
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="option3">
+
+                    {{ question.option3 }}
+
+                </div>
+
+                <div>
+
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="option4">
+
+                    {{ question.option4 }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <button type="submit"
+                class="btn btn-success">
+
+            Submit Exam
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

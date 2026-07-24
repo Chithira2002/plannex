@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Create Weekly Exam</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        .container{
+            max-width:700px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:12px;
+            margin-top:5px;
+            margin-bottom:20px;
+        }
+
+        button{
+            background:#667eea;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📅 Create Weekly Exam</h1>
+
+    <!-- ERROR MESSAGE -->
+
+    {% if error %}
+
+        <div class="error-box">
+
+            {{ error }}
+
+        </div>
+
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <!-- EXAM TYPE -->
+
+        <!-- <label>Exam Type</label>
+
+        <select name="exam_type" required>
+
+            <option value="weekly">
+                Weekly Exam
+            </option>
+
+        </select> -->
+
+        <!-- EXAM NAME -->
+
+        <label>Exam Name</label>
+
+        <input
+            type="text"
+            name="exam_name"
+            placeholder="Enter exam name"
+            required
+        >
+
+        <!-- SUBJECT -->
+
+        <label>Subject</label>
+
+        <input
+            type="text"
+            name="subject"
+            placeholder="Enter subject"
+            required
+        >
+
+<!-- ACADEMIC CLASS / STUDENT LINK -->
+<label>Assign to Student</label>
+
+
+<select name="students" multiple>
+    {% for student in students %}
+        <option value="{{ student.id }}">
+            {{ student.name }}
+        </option>
+    {% endfor %}
+</select>
+
+<!-- <select name="student_id">
+    <option value="">-- Select Student --</option>
+
+    {% for student in students %}
+        <option value="{{ student.id }}">
+            {{ student.name }} ({{ student.academic_class }})
+        </option>
+    {% endfor %}
+
+</select> -->
+
+
+        <!-- TOTAL MARKS -->
+
+        <label>Total Marks</label>
+
+        <input
+            type="number"
+            name="total_marks"
+            placeholder="Enter total marks"
+            min="1"
+            required
+        >
+
+        <!-- QUESTION PAPER -->
+
+        <label>Upload Question Paper</label>
+
+        <input
+            type="file"
+            name="question_paper"
+            required
+        >
+
+        <!-- ANSWER KEY
+
+        <label>Upload Answer Key</label>
+
+        <input
+            type="file"
+            name="answer_key"
+            required
+        > -->
+
+        <!-- BUTTON -->
+
+        <button type="submit">
+
+            Create Weekly Exam
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

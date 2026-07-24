@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <h2>📄 Answer Sheets - {{ exam.title }}</h2>
+
+    {% for attempt in attempts %}
+
+    <div style="background:#fff; padding:15px; margin-bottom:20px; border-radius:10px;">
+
+        <h4>👨‍🎓 {{ attempt.student }}</h4>
+        <p>Status: {{ attempt.status }}</p>
+
+        <hr>
+
+        {% for ans in attempt.weekendanswersheet_set.all %}
+
+        <div style="background:#f8f9fa; padding:10px; margin-bottom:10px; border-radius:8px;">
+
+            <p>
+                <strong>Question:</strong>
+                {{ ans.question.question_text }}
+            </p>
+
+            <p>
+                <strong>Student Answer:</strong>
+                {{ ans.student_answer }}
+            </p>
+
+            <p>
+                <strong>Marks:</strong>
+                {{ ans.marks }}
+            </p>
+
+        </div>
+
+        {% empty %}
+
+        <p>No answers submitted.</p>
+
+        {% endfor %}
+
+        <a href="{% url 'tutor_evaluate_exam' exam.id %}"
+           class="btn btn-success">
+            Evaluate
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <p>No submissions yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

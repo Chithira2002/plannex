@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .question-container{
+        max-width:900px;
+        margin:auto;
+    }
+
+    .exam-header{
+        background:linear-gradient(135deg,#1f3c88,#2a5298);
+        color:white;
+        padding:25px;
+        border-radius:15px;
+        margin-bottom:20px;
+        text-align:center;
+        box-shadow:0 8px 25px rgba(0,0,0,.12);
+    }
+
+    .card-ui{
+        background:#fff;
+        border-radius:15px;
+        padding:25px;
+        box-shadow:0 8px 25px rgba(0,0,0,.08);
+        margin-bottom:20px;
+    }
+
+    .form-control{
+        border-radius:10px;
+        padding:12px;
+        border:1px solid #ddd;
+        margin-bottom:15px;
+    }
+
+    .form-control:focus{
+        border-color:#1f3c88;
+        box-shadow:0 0 0 .15rem rgba(31,60,136,.15);
+    }
+
+    .btn-success{
+        background:linear-gradient(135deg,#28a745,#20c997);
+        border:none;
+        border-radius:10px;
+        padding:12px;
+        font-weight:600;
+    }
+
+    .btn-success:hover{
+        transform:translateY(-2px);
+    }
+
+    .btn-warning{
+        border-radius:8px;
+    }
+
+    .btn-danger{
+        border-radius:8px;
+    }
+
+    .question-box{
+        background:#f8f9fc;
+        border-left:5px solid #1f3c88;
+        padding:18px;
+        border-radius:12px;
+        margin-bottom:15px;
+        position:relative;
+    }
+
+    .question-number{
+        color:#1f3c88;
+        font-weight:700;
+        margin-bottom:8px;
+    }
+
+    .question-text{
+        font-size:15px;
+        color:#333;
+        line-height:1.7;
+        padding-right:130px;
+    }
+
+    .action-btns{
+        position:absolute;
+        top:15px;
+        right:15px;
+    }
+
+    .counter-badge{
+        display:inline-block;
+        background:white;
+        color:#1f3c88;
+        padding:8px 18px;
+        border-radius:30px;
+        font-weight:700;
+        margin-top:10px;
+    }
+
+    .publish-card{
+        text-align:center;
+    }
+
+    .publish-btn{
+        background:#1f3c88;
+        color:white;
+        padding:12px 30px;
+        border-radius:10px;
+        text-decoration:none;
+        font-weight:600;
+    }
+
+    .publish-btn:hover{
+        color:white;
+        background:#17306e;
+    }
+
+    .empty-box{
+        text-align:center;
+        padding:30px;
+        color:#888;
+    }
+</style>
+
+<div class="question-container">
+
+    <!-- HEADER -->
+
+    <div class="exam-header">
+
+        <h2>{{ exam.title }}</h2>
+
+        <p>
+            Subject : {{ exam.subject }}
+        </p>
+
+        <div class="counter-badge">
+            {{ exam.questions.count }}/10 Questions Added
+        </div>
+
+    </div>
+
+    <!-- ADD QUESTION -->
+
+    {% if exam.questions.count < 10 %}
+
+    <div class="card-ui">
+
+        <h4 class="mb-4">
+            ➕ Add Question
+        </h4>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <textarea
+                class="form-control"
+                name="question_text"
+                rows="4"
+                placeholder="Enter Question"
+                required></textarea>
+
+            <button type="submit"
+                    class="btn btn-success w-100">
+                Add Question
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+    <!-- QUESTION LIST -->
+
+    <div class="card-ui">
+
+        <h4 class="mb-4">
+            📋 Question List
+        </h4>
+
+        {% for q in exam.questions.all %}
+
+        <div class="question-box">
+
+            <div class="question-number">
+                Question {{ forloop.counter }}
+            </div>
+
+            <div class="question-text">
+                {{ q.question_text }}
+            </div>
+
+            <div class="action-btns">
+
+                <a href="{% url 'edit_weekend_question' q.id %}"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete_weekend_question' q.id %}"
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-box">
+            No questions added yet.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- PUBLISH -->
+
+    {% if exam.questions.count == 10 %}
+
+    <div class="card-ui publish-card">
+
+        <h4 class="text-success">
+            ✅ All 10 Questions Added
+        </h4>
+
+        <p>
+            Your exam is ready to publish.
+        </p>
+
+        <a href="{% url 'publish_weekend_exam' exam.id %}"
+           class="publish-btn">
+            Publish Exam
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

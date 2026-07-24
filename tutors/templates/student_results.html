@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Results</title>
+</head>
+<body>
+
+<h1>📊 Student Results</h1>
+
+{% for exam in exams %}
+
+<div>
+
+    <h2>{{ exam.exam_name }}</h2>
+
+    <p>Subject: {{ exam.subject }}</p>
+
+    <p>Class: {{ exam.academic_class }}</p>
+
+    <p>Type: {{ exam.exam_type }}</p>
+
+    <p>Date: {{ exam.exam_date }}</p>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

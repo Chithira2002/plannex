@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Exam Dashboard</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial;
+            background:#f4f6fb;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            padding:30px 0;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        .title h1{
+            margin:0;
+            color:#333;
+        }
+
+        .title p{
+            color:#666;
+        }
+
+        .back-btn{
+            text-decoration:none;
+            background:#667eea;
+            color:white;
+            padding:12px 18px;
+            border-radius:8px;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:15px;
+            padding:25px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .icon{
+            font-size:40px;
+            margin-bottom:15px;
+        }
+
+        .card h2{
+            margin-bottom:15px;
+            color:#333;
+        }
+
+        .card p{
+            color:#666;
+            line-height:1.6;
+        }
+
+        .btn{
+            display:block;
+            width:100%;
+            text-align:center;
+            margin-top:12px;
+            text-decoration:none;
+            background:#667eea;
+            color:white;
+            padding:12px;
+            border-radius:8px;
+            font-weight:bold;
+            box-sizing:border-box;
+        }
+
+        .btn:hover{
+            background:#5563d1;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP SECTION -->
+
+    <div class="top-bar">
+
+        <div class="title">
+
+            <h1>📝 Student Exam Dashboard</h1>
+
+            <p>
+                Attend exams, view results, and improve performance
+            </p>
+
+        </div>
+
+        <a href="/success/" class="back-btn">
+            ← Back Dashboard
+        </a>
+
+    </div>
+
+    <!-- CARD GRID -->
+
+    <div class="grid">
+
+        <!-- AVAILABLE EXAMS -->
+
+        <div class="card">
+
+            <div class="icon">📚</div>
+
+            <h2>Available Exams</h2>
+
+            <p>
+                View all tutor-created exams assigned for your class.
+            </p>
+
+            <a href="/available-exams/" class="btn">
+
+                Open Available Exams →
+
+            </a>
+
+        </div>
+
+        <!-- EXAM TYPES -->
+
+        <div class="card">
+
+            <div class="icon">🧠</div>
+
+            <h2>Exam Types</h2>
+
+            <p>
+                Explore weekly, mock, revision, and chapter exams.
+            </p>
+
+            <a href="/exam-types/" class="btn">
+
+                Open Types →
+
+            </a>
+
+        </div>
+
+        <!-- RESULTS -->
+
+        <div class="card">
+
+            <div class="icon">📊</div>
+
+            <h2>My Results</h2>
+
+            <p>
+                Check marks, percentages, ranks, and exam feedback.
+            </p>
+
+            <a href="/my-exam-results/" class="btn">
+
+                View Results →
+
+            </a>
+
+        </div>
+
+        <!-- EXAM HISTORY -->
+
+        <div class="card">
+
+            <div class="icon">🕘</div>
+
+            <h2>Exam History</h2>
+
+            <p>
+                Review previously attended exams and performance records.
+            </p>
+
+            <a href="/exam-history/" class="btn">
+
+                View History →
+
+            </a>
+
+        </div>
+
+        <!-- UPCOMING EXAMS -->
+
+        <div class="card">
+
+            <div class="icon">📅</div>
+
+            <h2>Upcoming Exams</h2>
+
+            <p>
+                See upcoming scheduled exams created by tutors.
+            </p>
+
+            <a href="/upcoming-exams/" class="btn">
+
+                Open Upcoming →
+
+            </a>
+
+        </div>
+
+        <!-- ANALYTICS -->
+
+        <div class="card">
+
+            <div class="icon">📈</div>
+
+            <h2>Performance Analytics</h2>
+
+            <p>
+                Analyze strengths, weak topics, and average scores.
+            </p>
+
+            <a href="/exam-analytics/" class="btn">
+
+                Open Analytics →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

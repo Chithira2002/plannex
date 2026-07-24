@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base · Learning Hub</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4fe 0%, #e6edf9 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ── header ── */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 20px 28px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.02);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f244a;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header h1 i {
+            color: #2563eb;
+            font-size: 1.8rem;
+            opacity: 0.8;
+        }
+
+        .header .stats-badge {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .header .stats-badge span {
+            background: #eaf0fa;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1a3a7a;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ── create card ── */
+        .create-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 32px 34px;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.04);
+            margin-bottom: 36px;
+            transition: 0.25s;
+        }
+
+        .create-card:hover {
+            border-color: #cddefa;
+        }
+
+        .create-card .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .create-card .form-header i {
+            font-size: 1.6rem;
+            color: #2563eb;
+            background: #eaf0fa;
+            padding: 10px;
+            border-radius: 14px;
+        }
+
+        .create-card .form-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f244a;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1a3a7a;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: #2563eb;
+            opacity: 0.6;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: 0.2s ease;
+            background: white;
+            color: #0f244a;
+            font-weight: 500;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #9aaec9;
+            font-weight: 400;
+        }
+
+        .form-group select {
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            padding: 10px;
+        }
+
+        .form-group .help-text {
+            display: block;
+            margin-top: 8px;
+            color: #6b7f9e;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        .form-group .help-text i {
+            margin-right: 6px;
+        }
+
+        .create-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 34px;
+            background: linear-gradient(145deg, #2563eb, #1b4ab3);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 22px -10px rgba(37, 99, 235, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(145deg, #3478f5, #1f56c9);
+        }
+
+        .create-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* ── section title ── */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f244a;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #2563eb;
+            opacity: 0.6;
+        }
+
+        .section-title .count {
+            background: #eaf0fa;
+            padding: 2px 16px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1a3a7a;
+        }
+
+        /* ── card grid ── */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .kb-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 28px 26px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .kb-card:hover {
+            transform: translateY(-6px);
+            background: white;
+            box-shadow: 0 24px 48px -16px rgba(18, 52, 106, 0.10);
+            border-color: #cddefa;
+        }
+
+        .kb-card .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #ede4f7, #dfd2ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #5d3a9e;
+            margin-bottom: 16px;
+        }
+
+        .kb-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f244a;
+            margin-bottom: 8px;
+        }
+
+        .kb-card .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 0.8rem;
+            color: #6b7f9e;
+        }
+
+        .kb-card .card-meta span {
+            background: #f3edf9;
+            padding: 2px 14px;
+            border-radius: 40px;
+        }
+
+        .kb-card .card-meta span i {
+            margin-right: 4px;
+        }
+
+        .kb-card p {
+            color: #5f4a7a;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .open-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            background: linear-gradient(145deg, #198754, #146c43);
+            color: white;
+            padding: 10px 26px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(25, 135, 84, 0.15);
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 28px -12px rgba(25, 135, 84, 0.3);
+            background: linear-gradient(145deg, #1f9d5f, #157a4a);
+        }
+
+        .open-btn i {
+            font-size: 0.9rem;
+        }
+
+        /* ── empty state ── */
+        .empty-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 60px 30px;
+            border-radius: 40px;
+            text-align: center;
+            border: 2px dashed #b7cbe5;
+            grid-column: 1 / -1;
+        }
+
+        .empty-box i {
+            font-size: 3.6rem;
+            color: #8aa5d6;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .empty-box h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1f3c88;
+            margin-bottom: 8px;
+        }
+
+        .empty-box p {
+            color: #3a507a;
+            font-size: 1.05rem;
+            opacity: 0.8;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 18px 20px;
+                border-radius: 24px;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .create-card {
+                padding: 22px 20px;
+                border-radius: 20px;
+            }
+            .create-card .form-header h2 {
+                font-size: 1.2rem;
+            }
+            .form-group input,
+            .form-group select {
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+            .create-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            .kb-card {
+                padding: 22px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 16px 10px; }
+            .header { padding: 14px 16px; }
+            .header h1 { font-size: 1.3rem; }
+            .create-card { padding: 18px 16px; }
+            .create-card .form-header i { font-size: 1.2rem; padding: 8px; }
+            .empty-box { padding: 40px 20px; }
+            .empty-box h3 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>
+            <i class="fas fa-database"></i>
+            Knowledge Base
+        </h1>
+        <div class="stats-badge">
+            <span><i class="fas fa-folder-open"></i> {{ materials|length }} Bases</span>
+            <span><i class="fas fa-users"></i> {{ students|length }} Students</span>
+        </div>
+    </div>
+
+    <!-- CREATE CARD -->
+    <div class="create-card">
+        <div class="form-header">
+            <i class="fas fa-plus-circle"></i>
+            <h2>Create New Knowledge Base</h2>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="title">
+                    <i class="fas fa-heading"></i> Knowledge Base Title
+                </label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Mathematics 101, Physics Notes"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="students">
+                    <i class="fas fa-user-graduate"></i> Assign Students
+                </label>
+                <select
+                    id="students"
+                    name="students"
+                    multiple
+                >
+                    {% for student in students %}
+                    <option value="{{ student.id }}">
+                        {{ student.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <span class="help-text">
+                    <i class="fas fa-info-circle"></i>
+                    Hold <strong>Ctrl</strong> (Windows) or <strong>Cmd</strong> (Mac) to select multiple students.
+                </span>
+            </div>
+
+            <button type="submit" class="create-btn">
+                <i class="fas fa-plus-circle"></i> Create Knowledge Base
+            </button>
+        </form>
+    </div>
+
+    <!-- EXISTING BASES -->
+    <div class="section-title">
+        <i class="fas fa-folder-tree"></i>
+        Existing Knowledge Bases
+        <span class="count">{{ materials|length }}</span>
+    </div>
+
+    <div class="card-container">
+
+        {% for item in materials %}
+
+        <div class="kb-card">
+            <div class="card-icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <h3>{{ item.title }}</h3>
+            <div class="card-meta">
+                <span><i class="far fa-clock"></i> {{ item.created_at|date:"d M Y"|default:"Recently" }}</span>
+                <span><i class="fas fa-users"></i> {{ item.students.count }} students</span>
+            </div>
+            <p>Learning materials for students.</p>
+            <a href="{% url 'learning_materials' item.id %}" class="open-btn">
+                <i class="fas fa-arrow-right"></i> Open
+            </a>
+        </div>
+
+        {% empty %}
+
+        <div class="empty-box">
+            <i class="fas fa-inbox"></i>
+            <h3>No Knowledge Base Created</h3>
+            <p>Create your first Knowledge Base to upload videos, links, and PDF materials.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

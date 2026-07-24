@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Dashboard - Plannex</title>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 18px 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .top-bar .left-section {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .back-btn:active {
+            transform: scale(0.97);
+        }
+
+        .back-btn .icon {
+            font-size: 18px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title .title-icon {
+            font-size: 32px;
+        }
+
+        .title .highlight {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== ONLINE STATUS INDICATOR ===== */
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f7fafc;
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.online {
+            background: #16a34a;
+            box-shadow: 0 0 12px rgba(22, 163, 74, 0.4);
+        }
+
+        .status-dot.offline {
+            background: #ef4444;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .status-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .status-text.online { color: #16a34a; }
+        .status-text.offline { color: #ef4444; }
+
+        /* ===== STATS ROW ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 18px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card .stat-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .stat-card .stat-number {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a202c;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .stat-card .stat-number.green { color: #16a34a; }
+        .stat-card .stat-number.blue { color: #4f46e5; }
+        .stat-card .stat-number.orange { color: #f59e0b; }
+        .stat-card .stat-number.purple { color: #7c3aed; }
+
+        /* ===== CARDS GRID ===== */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* ===== INDIVIDUAL CARD ===== */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 28px 26px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card .card-icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a202c;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.3px;
+        }
+
+        .card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 18px 0;
+        }
+
+        .card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card .badge {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 14px;
+            border-radius: 30px;
+        }
+
+        .badge-new {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .badge-urgent {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px -6px rgba(79, 70, 229, 0.35);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 30px -8px rgba(79, 70, 229, 0.45);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn .btn-icon {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover .btn-icon {
+            transform: translateX(4px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4f46e5;
+            border: 2px solid #4f46e5;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #4f46e5;
+            color: white;
+            box-shadow: 0 6px 20px -6px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            box-shadow: 0 6px 20px -6px rgba(22, 163, 74, 0.35);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 12px 30px -8px rgba(22, 163, 74, 0.45);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            box-shadow: 0 6px 20px -6px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 12px 30px -8px rgba(220, 38, 38, 0.45);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 18px 20px;
+                border-radius: 16px;
+            }
+
+            .top-bar .left-section {
+                flex-wrap: wrap;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+
+            .title .title-icon {
+                font-size: 24px;
+            }
+
+            .status-indicator {
+                align-self: flex-start;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 14px 12px;
+            }
+
+            .stat-card .stat-number {
+                font-size: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .card {
+                padding: 22px 20px 24px;
+                border-radius: 16px;
+            }
+
+            .card .card-icon {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-bar .left-section {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+
+            .back-btn {
+                justify-content: center;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card .stat-number {
+                font-size: 18px;
+            }
+
+            .stat-card .stat-label {
+                font-size: 11px;
+            }
+
+            .title {
+                font-size: 20px;
+                justify-content: center;
+            }
+
+            .card .card-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        /* ===== DARK MODE SUPPORT ===== */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #1a202c, #2d3748);
+            }
+
+            .top-bar {
+                background: rgba(26, 32, 44, 0.95);
+                border-color: rgba(255, 255, 255, 0.05);
+            }
+
+            .title {
+                color: #f7fafc;
+            }
+
+            .status-indicator {
+                background: #2d3748;
+                border-color: #4a5568;
+            }
+
+            .status-text {
+                color: #e2e8f0;
+            }
+
+            .stat-card {
+                background: rgba(26, 32, 44, 0.92);
+                border-color: rgba(255, 255, 255, 0.05);
+            }
+
+            .stat-card .stat-number {
+                color: #f7fafc;
+            }
+
+            .stat-card .stat-label {
+                color: #a0aec0;
+            }
+
+            .card {
+                background: rgba(26, 32, 44, 0.95);
+                border-color: rgba(255, 255, 255, 0.05);
+            }
+
+            .card h2 {
+                color: #f7fafc;
+            }
+
+            .card p {
+                color: #a0aec0;
+            }
+
+            .badge-new {
+                background: #374151;
+                color: #fbbf24;
+            }
+
+            .badge-active {
+                background: #1a202c;
+                color: #48bb78;
+            }
+
+            .badge-urgent {
+                background: #1a202c;
+                color: #f87171;
+            }
+
+            .badge-info {
+                background: #1a202c;
+                color: #60a5fa;
+            }
+
+            .btn-outline {
+                color: #818cf8;
+                border-color: #818cf8;
+            }
+
+            .btn-outline:hover {
+                background: #818cf8;
+                color: white;
+            }
+        }
+
+        /* ===== CARD ANIMATIONS ===== */
+        .cards .card:nth-child(1) { animation: fadeUp 0.5s ease forwards; animation-delay: 0.1s; opacity: 0; }
+        .cards .card:nth-child(2) { animation: fadeUp 0.5s ease forwards; animation-delay: 0.15s; opacity: 0; }
+        .cards .card:nth-child(3) { animation: fadeUp 0.5s ease forwards; animation-delay: 0.2s; opacity: 0; }
+        .cards .card:nth-child(4) { animation: fadeUp 0.5s ease forwards; animation-delay: 0.25s; opacity: 0; }
+        .cards .card:nth-child(5) { animation: fadeUp 0.5s ease forwards; animation-delay: 0.3s; opacity: 0; }
+
+        /* ===== TOOLTIP ===== */
+        .tooltip {
+            position: relative;
+            cursor: help;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a202c;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: calc(100% + 4px);
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #1a202c;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="top-bar">
+        <div class="left-section">
+            <a href="{% url 'tutor_dashboard' %}" class="back-btn">
+                <span class="icon">←</span> Back
+            </a>
+            <h1 class="title">
+                <span class="title-icon">💬</span>
+                <span>Chat <span class="highlight">Dashboard</span></span>
+            </h1>
+        </div>
+
+        <div class="status-indicator tooltip" data-tip="Your online status">
+            <span class="status-dot online" id="statusDot"></span>
+            <span class="status-text online" id="statusText">Online</span>
+            <button class="btn btn-outline" style="padding: 4px 14px; font-size: 12px; margin-left: 4px;" id="toggleStatus">
+                Toggle
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== STATS ROW ===== -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <span class="stat-icon">💬</span>
+            <span class="stat-number blue">28</span>
+            <span class="stat-label">Active Chats</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">❓</span>
+            <span class="stat-number orange">12</span>
+            <span class="stat-label">Pending Doubts</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🚨</span>
+            <span class="stat-number green">5</span>
+            <span class="stat-label">Urgent Requests</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">👥</span>
+            <span class="stat-number purple">42</span>
+            <span class="stat-label">Total Students</span>
+        </div>
+    </div>
+
+    <!-- ===== CARDS GRID ===== -->
+    <div class="cards">
+
+        <!-- Doubt Room -->
+        <div class="card">
+            <span class="card-icon">❓</span>
+            <h2>Doubt Chat Room</h2>
+            <p>Answer student doubts through real-time chat rooms. Help students understand concepts better.</p>
+            <div class="card-footer">
+                <span class="badge badge-urgent">● 12 Pending</span>
+                <a href="{% url 'tutor_doubt_rooms' %}" class="btn">
+                    <span class="btn-icon">→</span> Open
+                </a>
+            </div>
+        </div>
+
+        <!-- Priority Support -->
+        <div class="card">
+            <span class="card-icon">🚨</span>
+            <h2>Priority Support</h2>
+            <p>View urgent requests from students and respond quickly to critical issues and concerns.</p>
+            <div class="card-footer">
+                <span class="badge badge-urgent">● 5 Urgent</span>
+                <a href="#" class="btn btn-danger">
+                    <span class="btn-icon">→</span> Open
+                </a>
+            </div>
+        </div>
+
+        <!-- Online Status -->
+        <div class="card">
+            <span class="card-icon">🟢</span>
+            <h2>Online Status</h2>
+            <p>Control whether students can see you online. Set your availability for student interactions.</p>
+            <div class="card-footer">
+                <span class="badge badge-active">● Online Now</span>
+                <a href="#" class="btn btn-success">
+                    <span class="btn-icon">→</span> Manage
+                </a>
+            </div>
+        </div>
+
+        <!-- Discussion Rooms -->
+        <div class="card">
+            <span class="card-icon">💬</span>
+            <h2>Discussion Rooms</h2>
+            <p>Create class-wide discussion spaces for collaborative learning and peer-to-peer interaction.</p>
+            <div class="card-footer">
+                <span class="badge badge-info">4 Active Rooms</span>
+                <a href="#" class="btn btn-outline">
+                    <span class="btn-icon">→</span> Open
+                </a>
+            </div>
+        </div>
+
+        <!-- Class Link Sharing -->
+        <div class="card">
+            <span class="card-icon">🔗</span>
+            <h2>Class Link Sharing</h2>
+            <p>Share Google Meet, Zoom, and other learning links with your students in real-time.</p>
+            <div class="card-footer">
+                <span class="badge badge-new">3 Links Shared</span>
+                <a href="#" class="btn">
+                    <span class="btn-icon">→</span> Open
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    (function() {
+        // ===== TOGGLE ONLINE STATUS =====
+        const toggleBtn = document.getElementById('toggleStatus');
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        let isOnline = true;
+
+        toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            isOnline = !isOnline;
+
+            if (isOnline) {
+                statusDot.className = 'status-dot online';
+                statusText.className = 'status-text online';
+                statusText.textContent = 'Online';
+                this.textContent = 'Go Offline';
+                this.className = 'btn btn-outline';
+                this.style.padding = '4px 14px';
+                this.style.fontSize = '12px';
+
+                // Show notification
+                showNotification('🟢 You are now online', 'success');
+            } else {
+                statusDot.className = 'status-dot offline';
+                statusText.className = 'status-text offline';
+                statusText.textContent = 'Offline';
+                this.textContent = 'Go Online';
+                this.className = 'btn btn-danger';
+                this.style.padding = '4px 14px';
+                this.style.fontSize = '12px';
+
+                // Show notification
+                showNotification('🔴 You are now offline', 'warning');
+            }
+        });
+
+        // ===== NOTIFICATION SYSTEM =====
+        function showNotification(message, type = 'info') {
+            const existing = document.querySelector('.notification-toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'notification-toast';
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: ${type === 'success' ? '#16a34a' : type === 'warning' ? '#f59e0b' : '#4f46e5'};
+                color: white;
+                padding: 14px 24px;
+                border-radius: 14px;
+                font-weight: 600;
+                font-size: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideUp 0.4s ease forwards;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 400px;
+            `;
+            toast.textContent = message;
+
+            document.body.appendChild(toast);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideDown 0.4s ease forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Add notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideUp {
+                from { opacity: 0; transform: translateY(30px) scale(0.95); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            @keyframes slideDown {
+                from { opacity: 1; transform: translateY(0) scale(1); }
+                to { opacity: 0; transform: translateY(30px) scale(0.95); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ===== CARD CLICK RIPPLE EFFECT =====
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.closest('a')) return;
+
+                const ripple = document.createElement('span');
+                ripple.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: 10px;
+                    height: 10px;
+                    background: rgba(79, 70, 229, 0.1);
+                    border-radius: 50%;
+                    transform: translate(-50%, -50%) scale(0);
+                    animation: rippleEffect 0.6s ease forwards;
+                    pointer-events: none;
+                `;
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple keyframe
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes rippleEffect {
+                to {
+                    transform: translate(-50%, -50%) scale(20);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+
+        // ===== KEYBOARD SHORTCUTS =====
+        document.addEventListener('keydown', function(e) {
+            // Alt+D to toggle status
+            if (e.altKey && e.key === 'd') {
+                e.preventDefault();
+                toggleBtn.click();
+            }
+            // Alt+B to go back
+            if (e.altKey && e.key === 'b') {
+                e.preventDefault();
+                window.location.href = "{% url 'tutor_dashboard' %}";
+            }
+        });
+
+        // ===== CONSOLE WELCOME =====
+        console.log('💬 Chat Dashboard loaded successfully!');
+        console.log('⌨️ Shortcuts: Alt+D (Toggle Status), Alt+B (Back)');
+
+        // ===== NOTIFICATION FOR NEW MESSAGES (DEMO) =====
+        // Simulate a new message notification after 5 seconds
+        setTimeout(() => {
+            showNotification('💬 New message from Student!', 'info');
+        }, 5000);
+
+        // ===== STATS COUNTER ANIMATION =====
+        document.querySelectorAll('.stat-number').forEach(el => {
+            const text = el.textContent;
+            const target = parseInt(text);
+            if (!isNaN(target) && target > 0) {
+                let current = 0;
+                const increment = target / 30;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = Math.round(current);
+                }, 20);
+            }
+        });
+
+        // ===== TOOLTIP INITIALIZATION =====
+        document.querySelectorAll('.tooltip').forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                // Tooltip is handled by CSS :hover
+            });
+        });
+
+    })();
+</script>
+
+</body>
+</html>

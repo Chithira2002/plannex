@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:40px auto;
+        }
+
+        .header{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .header h1{
+            font-size:38px;
+            color:#2c3e50;
+            margin-bottom:10px;
+        }
+
+        .header p{
+            color:#777;
+            font-size:16px;
+        }
+
+        .materials-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:25px;
+        }
+
+        .material-card{
+            background:white;
+            border-radius:15px;
+            padding:30px;
+            box-shadow:0px 5px 20px rgba(0,0,0,.08);
+            transition:.3s;
+            text-align:center;
+        }
+
+        .material-card:hover{
+            transform:translateY(-6px);
+        }
+
+        .icon{
+            font-size:50px;
+            margin-bottom:20px;
+        }
+
+        .material-card h3{
+            color:#333;
+            margin-bottom:15px;
+        }
+
+        .material-card p{
+            color:#777;
+            margin-bottom:25px;
+            line-height:1.6;
+        }
+
+        .open-btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#0d6efd;
+            color:white;
+            padding:12px 25px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .open-btn:hover{
+            background:#0b5ed7;
+        }
+
+        .empty-box{
+            background:white;
+            padding:50px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0px 5px 20px rgba(0,0,0,.08);
+        }
+
+        .empty-box h2{
+            color:#555;
+            margin-bottom:15px;
+        }
+
+        .empty-box p{
+            color:#888;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>
+            📚 Knowledge Base
+        </h1>
+
+        <p>
+            Access your tutor's learning materials, recorded classes,
+            useful links, and PDF resources.
+        </p>
+
+    </div>
+
+    {% if materials %}
+
+    <div class="materials-grid">
+
+        {% for item in materials %}
+
+        <div class="material-card">
+
+            <div class="icon">
+                📖
+            </div>
+
+            <h3>
+
+                {{ item.title }}
+
+            </h3>
+
+            <p>
+
+                View recorded classes, YouTube or Google Notes links,
+                and downloadable PDF materials.
+
+            </p>
+
+            <a
+                href="{% url 'student_learning_materials' item.id %}"
+                class="open-btn"
+            >
+                Open
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-box">
+
+        <h2>
+            No Learning Materials Available
+        </h2>
+
+        <p>
+            Your tutor has not added any learning materials yet.
+            Please check back later.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

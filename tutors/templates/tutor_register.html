@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Registration - Join Our Team</title>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 680px;
+            width: 100%;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 45px 50px 50px;
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 60px -20px rgba(0, 0, 0, 0.3),
+                0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header .icon-circle {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            font-size: 32px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .header .icon-circle:hover {
+            transform: rotate(-10deg) scale(1.05);
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 15px;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== ERROR MESSAGE ===== */
+        .error-message {
+            background: linear-gradient(135deg, #f56565, #e53e3e);
+            color: white;
+            padding: 14px 20px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(229, 62, 62, 0.25);
+            animation: shake 0.5s ease;
+        }
+
+        .error-message .error-icon {
+            font-size: 24px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* ===== FORM ===== */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        label .required {
+            color: #e53e3e;
+            margin-left: 2px;
+        }
+
+        label .label-icon {
+            margin-right: 6px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            transition: all 0.25s ease;
+            color: #1a202c;
+            outline: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #667eea;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+            transform: scale(1.01);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a0aec0;
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.5;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        select option {
+            padding: 10px;
+        }
+
+        /* ===== FILE INPUT ===== */
+        .file-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            padding: 12px;
+            background: #f7fafc;
+            cursor: pointer;
+            border: 2px dashed #e2e8f0;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-wrapper input[type="file"]:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .file-input-wrapper input[type="file"]::file-selector-button {
+            padding: 8px 20px;
+            border: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 12px;
+        }
+
+        .file-input-wrapper input[type="file"]::file-selector-button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+        }
+
+        .file-hint {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            width: 100%;
+            padding: 17px 20px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 30px -10px rgba(102, 126, 234, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.6s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 20px 40px -12px rgba(102, 126, 234, 0.55);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        button .icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .container {
+                padding: 30px 24px 32px;
+                border-radius: 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .header .icon-circle {
+                width: 60px;
+                height: 60px;
+                line-height: 60px;
+                font-size: 26px;
+            }
+
+            input,
+            select,
+            textarea {
+                padding: 12px 14px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+
+            button {
+                padding: 15px 18px;
+                font-size: 16px;
+                border-radius: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px 16px 26px;
+                border-radius: 18px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+        }
+
+        /* ===== HELPER CLASSES ===== */
+        .input-hint {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .password-strength .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.4s ease, background 0.4s ease;
+        }
+
+        /* ===== SUCCESS STATE ===== */
+        .success-message {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 14px 20px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(56, 161, 105, 0.25);
+            animation: fadeUp 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <div class="icon-circle">👨‍🏫</div>
+        <h1>Tutor Registration</h1>
+        <p class="subtitle">Join our team of expert educators</p>
+        <div class="divider"></div>
+    </div>
+
+    <!-- ===== ERROR MESSAGE ===== -->
+    {% if error %}
+    <div class="error-message">
+        <span class="error-icon">⚠️</span>
+        <span>{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <!-- ===== FORM ===== -->
+    <form method="POST" enctype="multipart/form-data" id="registrationForm">
+        {% csrf_token %}
+
+        <!-- Name & Email Row -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">
+                    <span class="label-icon">👤</span> Full Name <span class="required">*</span>
+                </label>
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <span class="label-icon">📧</span> Email Address <span class="required">*</span>
+                </label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="tutor@example.com"
+                    required
+                >
+            </div>
+        </div>
+
+        <!-- Phone & Password Row -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="phone">
+                    <span class="label-icon">📱</span> Phone Number <span class="required">*</span>
+                </label>
+                <input
+                    id="phone"
+                    type="tel"
+                    name="phone"
+                    maxlength="10"
+                    placeholder="9876543210"
+                    required
+                >
+                <div class="input-hint">Enter 10-digit mobile number</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <span class="label-icon">🔒</span> Password <span class="required">*</span>
+                </label>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    placeholder="Create a strong password"
+                    required
+                >
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="input-hint" id="strengthText">Min 8 characters recommended</div>
+            </div>
+        </div>
+
+        <!-- Role & Academic Row -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="role">
+                    <span class="label-icon">🎯</span> Tutor Role <span class="required">*</span>
+                </label>
+                <select
+                    id="role"
+                    name="role"
+                    required
+                >
+                    <option value="">Select Role</option>
+                    <option value="School">🏫 School</option>
+                    <option value="College">🎓 College</option>
+                    <option value="Aptitude">🧠 Aptitude</option>
+                    <option value="Interview">💼 Interview</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="academic_class">
+                    <span class="label-icon">📚</span> Academic Class <span class="required">*</span>
+                </label>
+                <select
+                    id="academic_class"
+                    name="academic_class"
+                    required
+                >
+                    <option value="">Select Academic</option>
+                </select>
+                <div class="input-hint">Select based on your tutor role</div>
+            </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+            <label for="address">
+                <span class="label-icon">📍</span> Address
+            </label>
+            <textarea
+                id="address"
+                name="address"
+                rows="3"
+                placeholder="Enter your full address..."
+            ></textarea>
+        </div>
+
+        <!-- Certificate Upload -->
+        <div class="form-group">
+            <label for="certificate">
+                <span class="label-icon">📄</span> Upload Certificate
+            </label>
+            <div class="file-input-wrapper">
+                <input
+                    id="certificate"
+                    type="file"
+                    name="certificate"
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                >
+            </div>
+            <div class="file-hint">Supported: PDF, DOC, DOCX, JPG, PNG (Max 5MB)</div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submitBtn">
+            <span class="icon">🚀</span> Register Tutor
+        </button>
+    </form>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // ===== ACADEMIC CLASS DYNAMIC DROPDOWN =====
+    const roleDropdown = document.getElementById("role");
+    const academicDropdown = document.getElementById("academic_class");
+
+    const academics = {
+        School: [
+            "Class 1", "Class 2", "Class 3", "Class 4", "Class 5",
+            "Class 6", "Class 7", "Class 8", "Class 9", "Class 10"
+        ],
+        College: [
+            "BCA", "B.Sc", "BBA", "BA", "BSW",
+            "B.Com Finance", "B.Com CA", "MBA", "MCA", "MSc", "M.Com Finance"
+        ],
+        Aptitude: [
+            "Python Full Stack", "UI/UX", "Data Analysis", "ML", "AI"
+        ],
+        Interview: [
+            "Web Developer", "HR", "Project Coordinator", "Accountant", "Data Engineer"
+        ]
+    };
+
+    roleDropdown.addEventListener("change", function() {
+        const selectedRole = this.value;
+        academicDropdown.innerHTML = '<option value="">Select Academic</option>';
+
+        if (selectedRole in academics) {
+            academics[selectedRole].forEach(function(item) {
+                const option = document.createElement("option");
+                option.value = item;
+                option.textContent = item;
+                academicDropdown.appendChild(option);
+            });
+        }
+    });
+
+    // ===== PHONE NUMBER VALIDATION =====
+    const phoneInput = document.getElementById("phone");
+    phoneInput.addEventListener("input", function() {
+        this.value = this.value.replace(/\D/g, '');
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });
+
+    // ===== PASSWORD STRENGTH INDICATOR =====
+    const passwordInput = document.getElementById("password");
+    const strengthBar = document.getElementById("strengthBar");
+    const strengthText = document.getElementById("strengthText");
+
+    passwordInput.addEventListener("input", function() {
+        const password = this.value;
+        let strength = 0;
+        let message = "";
+        let color = "";
+
+        if (password.length >= 8) strength += 25;
+        if (password.match(/[a-z]+/)) strength += 25;
+        if (password.match(/[A-Z]+/)) strength += 25;
+        if (password.match(/[0-9]+/) || password.match(/[^a-zA-Z0-9]+/)) strength += 25;
+
+        if (strength === 0) {
+            message = "Enter a password";
+            color = "#e2e8f0";
+        } else if (strength <= 25) {
+            message = "Weak - Add more characters";
+            color = "#f56565";
+        } else if (strength <= 50) {
+            message = "Fair - Include uppercase & numbers";
+            color = "#ed8936";
+        } else if (strength <= 75) {
+            message = "Good - Add special characters";
+            color = "#ecc94b";
+        } else {
+            message = "Strong password! 💪";
+            color = "#48bb78";
+        }
+
+        strengthBar.style.width = strength + "%";
+        strengthBar.style.background = color;
+        strengthText.textContent = message;
+        strengthText.style.color = color;
+    });
+
+    // ===== FILE INPUT LABEL IMPROVEMENT =====
+    const fileInput = document.getElementById("certificate");
+    fileInput.addEventListener("change", function() {
+        if (this.files.length > 0) {
+            const fileName = this.files[0].name;
+            const fileSize = (this.files[0].size / 1024 / 1024).toFixed(2);
+            const hint = this.parentElement.nextElementSibling;
+            hint.textContent = `📎 ${fileName} (${fileSize} MB)`;
+            hint.style.color = "#48bb78";
+        }
+    });
+
+    // ===== FORM SUBMIT WITH LOADING STATE =====
+    const form = document.getElementById("registrationForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", function(e) {
+        // Check if all required fields are filled
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const role = document.getElementById("role").value;
+        const academic = document.getElementById("academic_class").value;
+
+        if (name && email && phone && password && role && academic) {
+            submitBtn.innerHTML = '<span class="icon">⏳</span> Registering...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = "0.8";
+        }
+    });
+
+    // ===== TRIGGER ROLE CHANGE ON LOAD =====
+    document.addEventListener("DOMContentLoaded", function() {
+        // If a role is pre-selected, populate academics
+        if (roleDropdown.value) {
+            roleDropdown.dispatchEvent(new Event("change"));
+        }
+    });
+
+    // ===== EMAIL VALIDATION SUGGESTION =====
+    const emailInput = document.getElementById("email");
+    emailInput.addEventListener("blur", function() {
+        const email = this.value;
+        if (email && !email.includes("@")) {
+            this.style.borderColor = "#f56565";
+        } else {
+            this.style.borderColor = "#e2e8f0";
+        }
+    });
+</script>
+
+</body>
+</html>

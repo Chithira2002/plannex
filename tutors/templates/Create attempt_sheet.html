@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <h2>📄 Student Answer Sheet</h2>
+
+    <h4>Student: {{ attempt.student }}</h4>
+    <p>Status: {{ attempt.status }}</p>
+
+    {% for ans in answers %}
+    <div class="card p-3 mb-3">
+        <p><b>Question:</b> {{ ans.question.question_text }}</p>
+        <p><b>Answer:</b> {{ ans.student_answer }}</p>
+        <p><b>Marks:</b> {{ ans.marks }}</p>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

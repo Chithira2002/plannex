@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Available Exams</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial;
+            background:#f4f6fb;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            padding:30px 0;
+        }
+
+        h1{
+            color:#333;
+            margin-bottom:30px;
+        }
+
+        .exam-card{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            margin-bottom:20px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .exam-card h2{
+            margin-top:0;
+            color:#222;
+        }
+
+        .exam-card p{
+            color:#555;
+            line-height:1.7;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:12px;
+            padding:12px 18px;
+            background:#667eea;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#5563d1;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            text-decoration:none;
+            background:#333;
+            color:white;
+            padding:10px 16px;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/exam-dashboard/" class="back-btn">
+
+        ← Back Dashboard
+
+    </a>
+
+    <h1>
+
+        📚 Available Exams
+
+    </h1>
+
+    {% if available_exams %}
+
+        {% for exam in available_exams %}
+
+            <div class="exam-card">
+
+                <h2>
+
+                    {{ exam.exam_name }}
+
+                </h2>
+
+                <p>
+
+                    <strong>Subject:</strong>
+
+                    {{ exam.subject }}
+
+                </p>
+
+                <p>
+
+                    <strong>Exam Type:</strong>
+
+                    {{ exam.exam_type }}
+
+                </p>
+
+                <p>
+
+                    <strong>Date:</strong>
+
+                    {{ exam.exam_date }}
+
+                </p>
+
+                <p>
+
+                    <strong>Time:</strong>
+
+                    {{ exam.exam_time }}
+
+                </p>
+
+                <p>
+
+                    <strong>Duration:</strong>
+
+                    {{ exam.duration }} Minutes
+
+                </p>
+
+                <p>
+
+                    <strong>Total Marks:</strong>
+
+                    {{ exam.total_marks }}
+
+                </p>
+
+                {% if exam.question_paper %}
+
+                    <a href="{{ exam.question_paper.url }}"
+                       target="_blank"
+                       class="btn">
+
+                        📄 View Question Paper
+
+                    </a>
+
+                {% endif %}
+
+                <a href="/take-available-exam/{{ exam.id }}/"
+                   class="btn">
+
+                    ✍ Attend Exam
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+
+            No exams available.
+
+        </p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

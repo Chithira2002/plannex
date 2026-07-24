@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body { font-family: Arial; padding:20px; background:#eef; }
+        .card { background:white; padding:20px; border-radius:10px; }
+        .big { font-size:20px; color:green; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>{{ result.exam.title }}</h2>
+
+    <p><b>Student:</b> {{ result.student }}</p>
+    <p><b>Total Marks:</b> {{ result.total_marks }}</p>
+    <p class="big"><b>Obtained:</b> {{ result.obtained_marks }}</p>
+    <p><b>Percentage:</b> {{ result.percentage }}%</p>
+    <p><b>Grade:</b> {{ result.grade }}</p>
+</div>
+
+</body>
+</html>

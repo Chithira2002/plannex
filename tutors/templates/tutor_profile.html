@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Profile - Plannex</title>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 920px;
+            width: 100%;
+            margin: auto;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        /* ===== MAIN CARD ===== */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 45px 50px 50px;
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 60px -20px rgba(0, 0, 0, 0.4),
+                0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.45);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            color: white;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.35);
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+            user-select: none;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05) rotate(-5deg);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 2px;
+            right: -5px;
+            background: #48bb78;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 30px;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a202c;
+            margin: 0 0 4px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== PROFILE STATS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            padding: 18px 15px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            border-color: #667eea;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 26px;
+            font-weight: 800;
+            color: #2d3748;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .stat-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ===== INFO GRID ===== */
+        .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 10px;
+        }
+
+        .box {
+            background: #f7fafc;
+            padding: 18px 20px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .box:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: #667eea;
+        }
+
+        .box:hover::before {
+            opacity: 1;
+        }
+
+        .box .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .box .value {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a202c;
+            word-break: break-word;
+        }
+
+        .box .value .email-link {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .box .value .email-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        /* ===== ROLE BADGE ===== */
+        .role-badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* ===== BUTTONS ===== */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px -8px rgba(102, 126, 234, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px -10px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4a5568;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn .icon {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* ===== FULL-WIDTH BOX ===== */
+        .box-full {
+            grid-column: 1 / -1;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .card {
+                padding: 30px 22px 35px;
+                border-radius: 22px;
+            }
+
+            .info {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .stat-number {
+                font-size: 20px;
+            }
+
+            .stat-item {
+                padding: 14px 10px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 34px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+
+            .box .value {
+                font-size: 15px;
+            }
+
+            .status-badge {
+                font-size: 10px;
+                padding: 3px 10px;
+                bottom: 0;
+                right: -2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 22px 16px 28px;
+                border-radius: 18px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-item:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+        }
+
+        /* ===== DARK MODE SUPPORT (optional) ===== */
+        @media (prefers-color-scheme: dark) {
+            .card {
+                background: rgba(26, 32, 44, 0.95);
+            }
+
+            h2 {
+                color: #f7fafc;
+            }
+
+            .subtitle {
+                color: #a0aec0;
+            }
+
+            .box {
+                background: #2d3748;
+                border-color: #4a5568;
+            }
+
+            .box .value {
+                color: #f7fafc;
+            }
+
+            .box .label {
+                color: #a0aec0;
+            }
+
+            .stat-item {
+                background: #2d3748;
+                border-color: #4a5568;
+            }
+
+            .stat-number {
+                color: #f7fafc;
+            }
+
+            .stat-label {
+                color: #a0aec0;
+            }
+
+            .btn-secondary {
+                background: #2d3748;
+                color: #f7fafc;
+                border-color: #4a5568;
+            }
+
+            .btn-secondary:hover {
+                background: #4a5568;
+                border-color: #667eea;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    {{ tutor.name|slice:":1"|upper }}
+                </div>
+                <span class="status-badge">● Active</span>
+            </div>
+
+            <h2>{{ tutor.name }}</h2>
+            <p class="subtitle">🌟 Professional Tutor at Plannex</p>
+            <div class="divider"></div>
+        </div>
+
+        <!-- ===== STATS ROW ===== -->
+        <div class="stats-row">
+            <div class="stat-item">
+                <span class="stat-icon">📚</span>
+                <span class="stat-number">12</span>
+                <span class="stat-label">Total Students</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-number">4.8</span>
+                <span class="stat-label">Rating</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🏆</span>
+                <span class="stat-number">5</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+        </div>
+
+        <!-- ===== PROFILE INFO ===== -->
+        <div class="info">
+
+            <div class="box">
+                <div class="label">📧 Email Address</div>
+                <div class="value">
+                    <a href="mailto:{{ tutor.email }}" class="email-link">
+                        {{ tutor.email }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="label">📱 Phone Number</div>
+                <div class="value">{{ tutor.phone }}</div>
+            </div>
+
+            <div class="box">
+                <div class="label">🎯 Tutor Role</div>
+                <div class="value">
+                    <span class="role-badge">{{ tutor.role }}</span>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="label">📅 Member Since</div>
+                <div class="value">January 2025</div>
+            </div>
+
+            <div class="box box-full">
+                <div class="label">📍 Address</div>
+                <div class="value">
+                    {% if tutor.address %}
+                        {{ tutor.address }}
+                    {% else %}
+                        <span style="color: #a0aec0; font-weight: 400;">No address provided</span>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== ACTION BUTTONS ===== -->
+        <div class="actions">
+            <a href="/tutors/edit-profile/" class="btn">
+                <span class="icon">✏️</span> Edit Profile
+            </a>
+            <a href="/tutors/dashboard/" class="btn btn-secondary">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a href="/logout/" class="btn btn-secondary">
+                <span class="icon">🚪</span> Logout
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

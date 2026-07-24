@@ -1,0 +1,215 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plannex - Student Login</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:400px;
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            color:#667eea;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:gray;
+            margin-bottom:30px;
+            font-size:14px;
+        }
+
+        .error{
+            background:#ffe5e5;
+            color:red;
+            padding:10px;
+            border-radius:5px;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .input-box{
+            margin-bottom:20px;
+        }
+
+        .input-box label{
+            display:block;
+            margin-bottom:6px;
+            color:#444;
+            font-size:14px;
+        }
+
+        .input-box input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:14px;
+            box-sizing:border-box;
+        }
+
+        .input-box input:focus{
+            outline:none;
+            border-color:#667eea;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:6px;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+
+        .register-link{
+            text-align:center;
+            margin-top:25px;
+            font-size:14px;
+        }
+
+        .register-link a{
+            color:#667eea;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .back-link{
+            display:block;
+            text-align:center;
+            margin-top:15px;
+            color:gray;
+            text-decoration:none;
+            font-size:13px;
+        }
+
+        .feature-box{
+            margin-top:25px;
+            background:#f5f5f5;
+            padding:12px;
+            border-radius:8px;
+            text-align:center;
+            font-size:12px;
+            color:#666;
+        }
+
+        .google-btn{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    text-align:center;
+    background:#ffffff;
+    border:1px solid #ccc;
+    border-radius:6px;
+    text-decoration:none;
+    color:#444;
+    font-weight:bold;
+    box-sizing:border-box;
+}
+
+.google-btn:hover{
+    background:#f5f5f5;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>🔐 Student Login</h2>
+
+        <div class="subtitle">
+            Login to continue your learning journey with Plannex
+        </div>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-box">
+                <label>Email OR Phone Number</label>
+
+                <input 
+                    type="text" 
+                    name="login_input" 
+                    placeholder="Enter email or phone number"
+                    required
+                >
+            </div>
+
+            <div class="input-box">
+                <label>Student Name</label>
+
+                <input 
+                    type="text" 
+                    name="name" 
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <a href="{% provider_login_url 'google' %}" class="google-btn">
+    Sign in with Google
+</a>
+
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="/register/">Register Now</a>
+        </div>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+        <div class="feature-box">
+            📚 Smart Study Plans • 👨‍🏫 Tutor Support • 📈 Progress Tracking
+        </div>
+
+    </div>
+
+</body>
+</html>

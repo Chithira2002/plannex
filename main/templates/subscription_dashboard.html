@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscription Dashboard</title>
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .card-header .icon {
+            font-size: 32px;
+            -webkit-text-fill-color: initial;
+        }
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: #f8f9ff;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .user-details h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0 0 4px 0;
+        }
+
+        .user-details .user-email {
+            color: #6b7280;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Subscription Details */
+        .subscription-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            background: #f8f9ff;
+            padding: 15px 18px;
+            border-radius: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .detail-item:hover {
+            background: #eef0ff;
+        }
+
+        .detail-item .label {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9ca3af;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .detail-item .value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .detail-item .value.plan {
+            color: #667eea;
+        }
+
+        .detail-item .value.amount {
+            color: #10b981;
+        }
+
+        .detail-item .value.expiry {
+            color: #f59e0b;
+        }
+
+        /* Status Messages */
+        .status {
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .status.active {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status.expired {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .status .status-icon {
+            font-size: 24px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #1a1a2e;
+            box-shadow: 0 10px 20px -10px rgba(26, 26, 46, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: #2d2d44;
+            box-shadow: 0 15px 30px -10px rgba(26, 26, 46, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Second Card (Dashboard) */
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .dashboard-card h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .active-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 18px;
+            border: 2px solid #a7f3d0;
+        }
+
+        .subscribe-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.4);
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(102, 126, 234, 0.5);
+        }
+
+        .price-tag {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 15px;
+            }
+
+            .card, .dashboard-card {
+                padding: 25px 20px;
+            }
+
+            .subscription-details {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header h1 {
+                font-size: 22px;
+            }
+
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .btn, .subscribe-btn {
+                padding: 12px 24px;
+                font-size: 15px;
+            }
+
+            .detail-item .value {
+                font-size: 16px;
+            }
+        }
+        .minor-notice{
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    background:#fff3cd;
+    color:#856404;
+    text-align:center;
+    font-weight:600;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- First Card: Subscription Status -->
+    <div class="card">
+        <div class="card-header">
+            <span class="icon">📋</span>
+            <h1>Subscription Dashboard</h1>
+        </div>
+
+        <!-- User Info -->
+        <div class="user-info">
+            <div class="user-avatar">
+                {{ student.name|slice:":1"|upper }}
+            </div>
+            <div class="user-details">
+                <h3>{{ student.name }}</h3>
+                <p class="user-email">{{ student.email|default:"student@example.com" }}</p>
+            </div>
+        </div>
+
+        <!-- Subscription Details -->
+        <div class="subscription-details">
+            <div class="detail-item">
+                <span class="label">📌 Plan</span>
+                <span class="value plan">{{ subscription.plan_name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">💰 Amount</span>
+                <span class="value amount">₹{{ subscription.amount }}</span>
+            </div>
+            <div class="detail-item" style="grid-column: 1 / -1;">
+                <span class="label">📅 Expiry Date</span>
+                <span class="value expiry">{{ subscription.expiry_date }}</span>
+            </div>
+        </div>
+
+        <!-- Status & Action -->
+{% if expired %}
+    <div class="status expired">
+        <span class="status-icon">⛔</span>
+        Subscription Expired
+    </div>
+
+    {% if student.is_minor %}
+    <div class="minor-notice">
+        👨‍👩‍👦 Subscription payment must be completed from the Parent Dashboard.
+    </div>
+{% else %}
+    <a href="{% url 'pay_subscription' %}" class="btn">
+        🔄 Renew Now
+    </a>
+{% endif %}
+
+{% else %}
+    <div class="status active">
+        <span class="status-icon">✅</span>
+        Subscription Active
+    </div>
+
+    {% if not student.is_minor %}
+    <a href="{% url 'pay_subscription' %}" class="btn btn-secondary">
+        ⚙️ Manage Subscription
+    </a>
+{% endif %}
+{% endif %}
+    </div>
+
+    <!-- Second Card: Welcome Dashboard -->
+    <div class="dashboard-card">
+        <h1>Welcome <span>{{ student.name }}</span> 👋</h1>
+
+        {% if student.has_subscription %}
+
+    <div class="active-box">
+        ✅ Subscription Active
+    </div>
+
+{% else %}
+
+    {% if student.is_minor %}
+
+        <div class="active-box">
+            👨‍👩‍👦 Please ask your parent to complete the subscription payment.
+        </div>
+
+    {% else %}
+
+        <a href="{% url 'pay_subscription' %}" class="subscribe-btn">
+            🚀 Subscribe Now
+            <span class="price-tag">₹399 / Month</span>
+        </a>
+
+    {% endif %}
+
+{% endif %}
+
+        <a href="{% url 'pay_subscription' %}" class="subscribe-btn">
+            🚀 Subscribe Now
+            <span class="price-tag">₹199 / Month</span>
+        </a>
+
+    {% endif %}
+
+{% endif %}
+    </div>
+</div>
+
+</body>
+</html>

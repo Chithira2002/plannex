@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Payment - Plannex</title>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:'Segoe UI', Arial, sans-serif;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+            padding:20px;
+        }
+
+        .payment-card{
+            width:100%;
+            max-width:520px;
+            background:white;
+            border-radius:22px;
+            padding:40px;
+            box-shadow:0 20px 50px rgba(0,0,0,0.25);
+            animation:fadeIn .5s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .logo{
+            text-align:center;
+            font-size:34px;
+            font-weight:700;
+            color:#2563eb;
+            margin-bottom:10px;
+        }
+
+        .title{
+            text-align:center;
+            font-size:28px;
+            font-weight:700;
+            color:#111827;
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#6b7280;
+            margin-bottom:30px;
+        }
+
+        .plan-box{
+            background:#f3f4f6;
+            border-radius:16px;
+            padding:25px;
+            margin-bottom:25px;
+        }
+
+        .row{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:15px;
+            font-size:16px;
+        }
+
+        .label{
+            color:#6b7280;
+        }
+
+        .value{
+            font-weight:600;
+            color:#111827;
+        }
+
+        .price{
+            text-align:center;
+            margin:25px 0;
+        }
+
+        .price h1{
+            font-size:50px;
+            color:#2563eb;
+        }
+
+        .price span{
+            color:#6b7280;
+            font-size:16px;
+        }
+
+        .features{
+            margin-top:15px;
+        }
+
+        .features li{
+            list-style:none;
+            padding:8px 0;
+            color:#374151;
+        }
+
+        .pay-btn{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:14px;
+            background:#2563eb;
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .pay-btn:hover{
+            transform:translateY(-2px);
+            background:#1d4ed8;
+        }
+
+        .security{
+            margin-top:18px;
+            text-align:center;
+            color:#6b7280;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-card">
+
+        <div class="logo">PLANNEX</div>
+
+        <h1 class="title">Subscription Payment</h1>
+
+        <p class="subtitle">
+            Unlock Aptitude & Interview Training
+        </p>
+
+        <div class="plan-box">
+
+            <div class="row">
+                <span class="label">Plan</span>
+                <span class="value">Monthly Premium</span>
+            </div>
+
+            <div class="row">
+                <span class="label">Duration</span>
+                <span class="value">30 Days</span>
+            </div>
+
+            <div class="row">
+                <span class="label">Access</span>
+                <span class="value">Full Access</span>
+            </div>
+
+            <div class="price">
+                <h1>₹399</h1>
+                <span>per month</span>
+            </div>
+
+            <ul class="features">
+                <li>✅ Aptitude Practice</li>
+                <li>✅ Mock Interviews</li>
+                <li>✅ Weekly Tests</li>
+                <li>✅ Tutor Support</li>
+            </ul>
+
+        </div>
+
+        <button id="pay-btn" class="pay-btn">
+            Pay ₹399 Now
+        </button>
+
+        <div class="security">
+            Secure payment powered by Razorpay
+        </div>
+    </div>
+
+<script>
+var options = {
+    "key": "{{ key }}",
+    "amount": "{{ payment.amount }}",
+    "currency": "INR",
+    "name": "Plannex",
+    "description": "Monthly Subscription",
+    "order_id": "{{ payment.id }}",
+
+    "handler": function (response) {
+        window.location.href =
+            "/payment-success/?payment_id=" +
+            response.razorpay_payment_id;
+    },
+
+    "theme": {
+        "color": "#2563eb"
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById("pay-btn").onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+
+</body>
+</html>

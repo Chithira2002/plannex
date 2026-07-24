@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* ── modern result card ── */
+    .result-wrapper {
+        max-width: 760px;
+        margin: 2.5rem auto;
+    }
+
+    .result-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 40px;
+        padding: 2.8rem 2.8rem 2.5rem;
+        box-shadow: 0 24px 60px -20px rgba(20, 40, 80, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        transition: transform 0.2s ease;
+    }
+
+    .result-card:hover {
+        transform: translateY(-3px);
+    }
+
+    /* header */
+    .result-header {
+        text-align: center;
+        margin-bottom: 1.8rem;
+        position: relative;
+    }
+
+    .result-header .icon-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #2d7a4a, #1f8b5a);
+        color: white;
+        font-size: 2.4rem;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin-bottom: 0.6rem;
+        box-shadow: 0 12px 28px -10px rgba(31, 139, 90, 0.3);
+    }
+
+    .result-header h2 {
+        font-weight: 700;
+        font-size: 2.2rem;
+        color: #0f244a;
+        letter-spacing: -0.02em;
+        margin: 0.2rem 0;
+    }
+
+    .result-header .sub-line {
+        color: #3a507a;
+        font-weight: 400;
+        opacity: 0.7;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+    }
+
+    .divider {
+        border: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #cddefa, transparent);
+        margin: 1.5rem 0;
+    }
+
+    /* info grid */
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem 2rem;
+        margin: 1.2rem 0 1.8rem;
+    }
+
+    .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .info-item .label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        font-weight: 600;
+        color: #6b7f9e;
+    }
+
+    .info-item .value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #0f1f3a;
+        word-break: break-word;
+    }
+
+    .info-item .value i {
+        margin-right: 8px;
+        opacity: 0.5;
+        color: #2563eb;
+    }
+
+    /* percentage ring */
+    .percentage-circle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        margin: 0.6rem 0 1.6rem;
+        padding: 0.8rem 1.2rem;
+        background: #f2f7ff;
+        border-radius: 60px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .percentage-circle .big-number {
+        font-size: 2.6rem;
+        font-weight: 700;
+        color: #0f244a;
+        letter-spacing: -0.02em;
+    }
+
+    .percentage-circle .big-number span {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: #6b7f9e;
+    }
+
+    .percentage-circle .label-text {
+        font-weight: 500;
+        color: #3a507a;
+        font-size: 0.95rem;
+    }
+
+    /* alert boxes */
+    .alert-custom {
+        padding: 1rem 1.8rem;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0.6rem 0 1.8rem;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .alert-pass {
+        background: linear-gradient(145deg, #e3f5e9, #c8f0d6);
+        color: #0b6e3b;
+    }
+
+    .alert-fail {
+        background: linear-gradient(145deg, #fde8e8, #f8d0d0);
+        color: #a12828;
+    }
+
+    /* button */
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 34px;
+        border-radius: 60px;
+        background: linear-gradient(145deg, #2563eb, #1b4ab3);
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border: none;
+        box-shadow: 0 8px 22px -10px rgba(37, 99, 235, 0.3);
+        letter-spacing: 0.3px;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.4);
+        background: linear-gradient(145deg, #3478f5, #1f56c9);
+        color: white;
+    }
+
+    .btn-back i {
+        font-size: 1.1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+        .result-card {
+            padding: 2rem 1.5rem;
+            border-radius: 28px;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+        .result-header h2 {
+            font-size: 1.7rem;
+        }
+        .percentage-circle {
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 32px;
+        }
+        .percentage-circle .big-number {
+            font-size: 2.2rem;
+        }
+        .alert-custom {
+            font-size: 1rem;
+            padding: 0.8rem 1.4rem;
+        }
+        .btn-back {
+            width: 100%;
+            justify-content: center;
+        }
+        .result-header .icon-badge {
+            width: 64px;
+            height: 64px;
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .result-card {
+            padding: 1.5rem 1rem;
+        }
+        .result-header h2 {
+            font-size: 1.4rem;
+        }
+        .info-item .value {
+            font-size: 1.05rem;
+        }
+    }
+</style>
+
+<div class="container result-wrapper">
+
+    <div class="result-card">
+
+        <!-- Header -->
+        <div class="result-header">
+            <div class="icon-badge">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>Exam Result</h2>
+            <div class="sub-line">
+                <i class="far fa-calendar-alt" style="margin-right:6px;"></i>
+                {{ result.exam.date|default:"Today" }}
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Student & Exam -->
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label"><i class="fas fa-user-graduate"></i> Student</span>
+                <span class="value">{{ result.student.name }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-pencil-alt"></i> Exam</span>
+                <span class="value">{{ result.exam.title }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-star"></i> Obtained Marks</span>
+                <span class="value">{{ result.obtained_marks }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label"><i class="fas fa-percent"></i> Percentage</span>
+                <span class="value">{{ result.percentage|floatformat:2 }}%</span>
+            </div>
+        </div>
+
+        <!-- Percentage highlight -->
+        <div class="percentage-circle">
+            <span class="big-number">
+                {{ result.percentage|floatformat:0 }}<span>%</span>
+            </span>
+            <span class="label-text">
+                <i class="fas fa-chart-line" style="opacity:0.6; margin-right:6px;"></i>
+                Overall Score
+            </span>
+        </div>
+
+        <!-- Status Alert -->
+        {% if result.percentage >= 50 %}
+            <div class="alert-custom alert-pass">
+                <i class="fas fa-check-circle"></i> Passed — Excellent work!
+            </div>
+        {% else %}
+            <div class="alert-custom alert-fail">
+                <i class="fas fa-book-open"></i> Needs Improvement — Keep going!
+            </div>
+        {% endif %}
+
+        <!-- Back Button -->
+        <div style="margin-top: 0.4rem;">
+            <a href="{% url 'exam_dashboard' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Font Awesome (if not in base) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+{% endblock %}

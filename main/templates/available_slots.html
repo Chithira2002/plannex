@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Available Slots</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            margin:0;
+            padding:30px;
+            min-height:100vh;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        .header{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .header h2{
+            color:#667eea;
+            margin:0;
+        }
+
+        .slot-card{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            margin-bottom:20px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .slot-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .slot-card h3{
+            color:#667eea;
+            margin-bottom:15px;
+        }
+
+        .slot-card p{
+            font-size:16px;
+            color:#444;
+            margin:10px 0;
+        }
+
+        .book-btn{
+            display:inline-block;
+            padding:12px 20px;
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            margin-top:15px;
+            transition:0.3s;
+        }
+
+        .book-btn:hover{
+            opacity:0.9;
+            transform:scale(1.03);
+        }
+
+        .empty{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            text-align:center;
+            font-size:18px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:white;
+            text-decoration:none;
+            border-radius:8px;
+            color:#667eea;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h2>📅 Available Tutor Slots</h2>
+
+    </div>
+
+    {% for slot in slots %}
+
+    <div class="slot-card">
+
+        <h3>👨‍🏫 {{ slot.tutor.name }}</h3>
+
+        <p><strong>Role :</strong> {{ slot.role }}</p>
+
+        <p><strong>Date :</strong> {{ slot.date }}</p>
+
+        <p>
+            <strong>Time :</strong>
+            {{ slot.start_time }} - {{ slot.end_time }}
+        </p>
+
+        <a href="/book-slot/{{ slot.id }}/" class="book-btn">
+            Book Slot →
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h3>No Slots Available</h3>
+        <p>Please check again later.</p>
+    </div>
+
+    {% endfor %}
+
+    <a href="/success/" class="back-btn">
+        ← Back To Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

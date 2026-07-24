@@ -1,0 +1,441 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* ── modern refresh ── */
+    .page-header {
+        background: linear-gradient(145deg, #0b2a5e, #1b3f7a);
+        color: white;
+        padding: 32px 30px;
+        border-radius: 32px;
+        margin-bottom: 40px;
+        text-align: center;
+        box-shadow: 0 16px 40px -12px rgba(10, 30, 70, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(2px);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-header::after {
+        content: "📚";
+        font-size: 8rem;
+        opacity: 0.05;
+        position: absolute;
+        right: -10px;
+        bottom: -30px;
+        transform: rotate(12deg);
+        pointer-events: none;
+    }
+
+    .page-header h2 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: 2.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .page-header p {
+        opacity: 0.85;
+        font-weight: 400;
+        letter-spacing: 0.3px;
+        margin-top: 8px;
+        font-size: 1.05rem;
+    }
+
+    /* card */
+    .timetable-card {
+        border: none;
+        border-radius: 28px;
+        overflow: hidden;
+        transition: all 0.25s ease;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 8px 28px -10px rgba(20, 40, 80, 0.08);
+        margin-bottom: 20px;
+    }
+
+    .timetable-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 48px -16px rgba(10, 30, 70, 0.18);
+        background: white;
+        border-color: #c8d9f0;
+    }
+
+    .card-body {
+        padding: 24px 28px;
+    }
+
+    /* student avatar */
+    .student-avatar {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #1f3c88, #2a5298);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 700;
+        box-shadow: 0 8px 18px -6px rgba(26, 67, 153, 0.3);
+        transition: 0.2s;
+        margin: 0 auto;
+        letter-spacing: 0.5px;
+    }
+
+    .timetable-card:hover .student-avatar {
+        transform: scale(1.04);
+        box-shadow: 0 10px 24px -6px rgba(26, 67, 153, 0.4);
+    }
+
+    /* priority badges */
+    .priority-high,
+    .priority-normal,
+    .priority-low {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 22px;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.3px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        transition: 0.15s;
+        text-transform: uppercase;
+    }
+
+    .priority-high {
+        background: linear-gradient(145deg, #e74c5e, #c0392b);
+        color: white;
+    }
+
+    .priority-normal {
+        background: linear-gradient(145deg, #3bb07c, #1f8b5a);
+        color: white;
+    }
+
+    .priority-low {
+        background: linear-gradient(145deg, #3f9bc2, #1f7a9e);
+        color: white;
+    }
+
+    .priority-high::before {
+        content: "⚡";
+        font-size: 1rem;
+    }
+    .priority-normal::before {
+        content: "●";
+        font-size: 1.2rem;
+        opacity: 0.7;
+    }
+    .priority-low::before {
+        content: "○";
+        font-size: 1.2rem;
+        opacity: 0.6;
+    }
+
+    /* buttons */
+    .btn-edit,
+    .btn-delete {
+        border: none;
+        font-weight: 600;
+        padding: 10px 22px;
+        border-radius: 60px;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        text-decoration: none;
+    }
+
+    .btn-edit {
+        background: linear-gradient(145deg, #f7c948, #f5b342);
+        color: #1f2a3a;
+    }
+
+    .btn-edit:hover {
+        background: linear-gradient(145deg, #fad15a, #f0a832);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 12px 24px -10px rgba(245, 180, 50, 0.4);
+        color: #121b2b;
+    }
+
+    .btn-delete {
+        background: linear-gradient(145deg, #e86a6a, #c0392b);
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: linear-gradient(145deg, #f07a7a, #a93226);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 12px 24px -10px rgba(192, 57, 43, 0.4);
+        color: white;
+    }
+
+    .btn-edit i,
+    .btn-delete i {
+        font-size: 1rem;
+    }
+
+    /* empty state */
+    .empty-box {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 60px 30px;
+        border-radius: 40px;
+        text-align: center;
+        border: 2px dashed #b7cbe5;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.02);
+    }
+
+    .empty-box h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1f3c88;
+        margin-bottom: 14px;
+    }
+
+    .empty-box p {
+        color: #3a507a;
+        font-size: 1.1rem;
+        opacity: 0.8;
+    }
+
+    .empty-box i {
+        font-size: 3.8rem;
+        color: #8aa5d6;
+        margin-bottom: 16px;
+        display: inline-block;
+    }
+
+    /* info typography */
+    .info-label {
+        font-weight: 600;
+        color: #1b2f4e;
+        opacity: 0.7;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #0f1f3a;
+        font-size: 1.05rem;
+    }
+
+    .student-name {
+        font-weight: 700;
+        font-size: 1.4rem;
+        color: #0f1f3a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .student-name i {
+        color: #2a5298;
+        font-size: 1.2rem;
+        opacity: 0.6;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+        .card-body .row {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 16px;
+        }
+        .col-md-1,
+        .col-md-6,
+        .col-md-2,
+        .col-md-3 {
+            text-align: center !important;
+        }
+        .btn-edit,
+        .btn-delete {
+            width: 100%;
+            justify-content: center;
+        }
+        .student-avatar {
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+        }
+        .page-header h2 {
+            font-size: 1.6rem;
+        }
+        .priority-high,
+        .priority-normal,
+        .priority-low {
+            padding: 6px 18px;
+            font-size: 0.8rem;
+        }
+        .btn-edit,
+        .btn-delete {
+            padding: 10px 16px;
+            font-size: 0.85rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .card-body {
+            padding: 18px 16px;
+        }
+        .student-name {
+            font-size: 1.2rem;
+            justify-content: center;
+        }
+        .page-header {
+            padding: 24px 18px;
+            border-radius: 24px;
+        }
+        .page-header h2 {
+            font-size: 1.4rem;
+        }
+    }
+
+    /* extra polish */
+    .exam-chip {
+        background: #e9eff8;
+        padding: 4px 16px;
+        border-radius: 40px;
+        display: inline-block;
+        font-size: 0.85rem;
+        color: #1f3c88;
+        font-weight: 500;
+    }
+
+    .task-chip {
+        background: #f0edf8;
+        padding: 4px 16px;
+        border-radius: 40px;
+        display: inline-block;
+        font-size: 0.85rem;
+        color: #3a2f6b;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="page-header">
+        <h2>
+            <span>📅 Generated Revision Timetables</span>
+        </h2>
+        <p class="mb-0">
+            <i class="fas fa-magic" style="opacity:0.7; margin-right:6px;"></i>
+            Auto-generated after exam evaluation
+        </p>
+    </div>
+
+    {% for t in timetables %}
+
+    <div class="card timetable-card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <div class="row align-items-center">
+
+                <!-- Avatar -->
+                <div class="col-md-1 text-center">
+                    <div class="student-avatar">
+                        {{ t.student.name|first|upper }}
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="col-md-6">
+                    <div class="student-name">
+                        👨‍🎓 {{ t.student.name }}
+                        <span style="font-size:0.75rem; background:#dce5f5; padding:2px 14px; border-radius:40px; color:#1f3c88; font-weight:500; margin-left:6px;">
+                            <i class="far fa-id-card"></i> ID: {{ t.id|default:"—" }}
+                        </span>
+                    </div>
+
+                    <div class="mt-2 d-flex flex-wrap gap-2 align-items-center">
+                        <span class="exam-chip">
+                            <i class="fas fa-pencil-alt" style="margin-right:6px;"></i>
+                            <strong>Exam:</strong> {{ t.exam.title }}
+                        </span>
+                        <span class="task-chip">
+                            <i class="fas fa-tasks" style="margin-right:6px;"></i>
+                            <strong>Task:</strong> {{ t.title }}
+                        </span>
+                    </div>
+
+                    <!-- optional extra details (if needed) -->
+                    <div class="mt-2" style="font-size:0.9rem; color:#3d507a;">
+                        <i class="far fa-calendar-alt"></i> 
+                        <span style="font-weight:500;">Generated:</span> 
+                        {{ t.created_at|date:"d M Y"|default:"today" }}
+                        &nbsp;·&nbsp;
+                        <i class="far fa-clock"></i> 
+                        <span style="font-weight:500;">Status:</span> 
+                        <span style="background:#e6edf8; padding:2px 14px; border-radius:40px;">active</span>
+                    </div>
+                </div>
+
+                <!-- Priority -->
+                <div class="col-md-2 text-center">
+                    {% if t.priority == 'high' %}
+                        <span class="priority-high">High Priority</span>
+                    {% elif t.priority == 'normal' %}
+                        <span class="priority-normal">Normal Priority</span>
+                    {% else %}
+                        <span class="priority-low">Low Priority</span>
+                    {% endif %}
+                </div>
+
+                <!-- Actions -->
+                <div class="col-md-3 text-end d-flex flex-wrap gap-2 justify-content-md-end justify-content-center mt-3 mt-md-0">
+                    <a href="{% url 'edit_timetable' t.id %}" class="btn-edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </a>
+                    <a href="{% url 'delete_timetable' t.id %}" class="btn-delete" onclick="return confirm('Delete this timetable?')">
+                        <i class="fas fa-trash-alt"></i> Delete
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-box">
+        <i class="fas fa-book-open"></i>
+        <h3>📚 No Timetables Generated Yet</h3>
+        <p>
+            Evaluate student exams to automatically
+            generate revision timetables.
+        </p>
+        <div style="margin-top:20px; opacity:0.5; font-size:0.95rem;">
+            <i class="fas fa-arrow-right"></i> 
+            <span style="background:#eef3fa; padding:6px 24px; border-radius:60px;">Ready when you are</span>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Font Awesome for icons (if not already in base) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+{% endblock %}

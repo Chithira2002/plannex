@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+.header-box{
+    background:linear-gradient(135deg,#28a745,#20c997);
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.timetable-card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.priority-high{
+    color:#dc3545;
+    font-weight:bold;
+}
+
+.priority-normal{
+    color:#28a745;
+    font-weight:bold;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 30%;
+}
+
+.dashboard-btn,
+.back-btn {
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.dashboard-btn {
+    background: blue;
+}
+
+.back-btn {
+    background: green;
+}
+
+</style>
+
+<div class="container mt-4">
+
+    <div class="header-box">
+
+        <h2>📅 My Revision Timetable</h2>
+
+        <p>
+            Tasks generated from exam performance
+        </p>
+
+    </div>
+
+    {% for t in timetables %}
+
+    <div class="card timetable-card shadow mb-3">
+
+        <div class="card-body">
+
+            <h4>{{ t.title }}</h4>
+
+            <p>
+                <strong>Exam:</strong>
+                {{ t.exam.title }}
+            </p>
+
+            <p>
+                <strong>Subject:</strong>
+                {{ t.exam.subject }}
+            </p>
+
+            <p>
+                <strong>Priority:</strong>
+
+                {% if t.priority == "high" %}
+                    <span class="priority-high">
+                        🔴 High
+                    </span>
+                {% else %}
+                    <span class="priority-normal">
+                        🟢 Normal
+                    </span>
+                {% endif %}
+            </p>
+
+            <small class="text-muted">
+                Generated on {{ t.created_at }}
+            </small>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="alert alert-warning">
+        No timetable generated yet.
+    </div>
+
+    {% endfor %}
+
+</div><br>
+
+<div class="top-nav">
+    <a href="{% url 'success' %}" class="dashboard-btn">
+        Student Dashboard
+    </a>
+
+    <a href="{% url 'tutor_dashboard' %}" class="back-btn">
+        Tutor Dashboard
+    </a>
+</div>
+{% endblock %}

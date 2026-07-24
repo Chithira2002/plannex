@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Tutor Bookings</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            margin:0;
+            padding:30px;
+            min-height:100vh;
+        }
+
+        .container{
+            max-width:1100px;
+            margin:auto;
+        }
+
+        .header{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .header h2{
+            color:#667eea;
+            margin:0;
+        }
+
+        .booking-card{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            margin-bottom:20px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .booking-card h3{
+            color:#667eea;
+        }
+
+        .booking-card p{
+            color:#444;
+            font-size:16px;
+            margin:10px 0;
+        }
+
+        .status{
+            display:inline-block;
+            padding:8px 15px;
+            border-radius:20px;
+            color:white;
+            margin-top:10px;
+        }
+
+        .pending{
+            background:#f39c12;
+        }
+
+        .approved{
+            background:#3498db;
+        }
+
+        .completed{
+            background:#27ae60;
+        }
+
+        .cancelled{
+            background:#e74c3c;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 18px;
+            border-radius:6px;
+            color:white;
+            text-decoration:none;
+            margin-top:15px;
+            margin-right:10px;
+        }
+
+        .approve-btn{
+            background:#27ae60;
+        }
+
+        .complete-btn{
+            background:#f39c12;
+        }
+
+        .cancel-btn{
+            background:#e74c3c;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:white;
+            text-decoration:none;
+            border-radius:8px;
+            color:#667eea;
+            font-weight:bold;
+        }
+
+        .empty{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            text-align:center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h2>📚 Tutor Booking Requests</h2>
+
+    </div>
+
+    {% for booking in bookings %}
+
+    <div class="booking-card">
+
+        <h3>
+            👨‍🎓 {{ booking.student.name }}
+        </h3>
+
+        <p>
+            <strong>Slot Type:</strong>
+            {{ booking.slot.slot_type }}
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            {{ booking.slot.date }}
+        </p>
+
+        <p>
+            <strong>Time:</strong>
+            {{ booking.slot.start_time }}
+            -
+            {{ booking.slot.end_time }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+        </p>
+
+        <span class="status {{ booking.status }}">
+            {{ booking.status|title }}
+        </span>
+
+        <br>
+
+        {% if booking.status == 'pending' %}
+
+        <a href="/tutors/approve-booking/{{ booking.id }}/"
+           class="btn approve-btn">
+            Approve →
+        </a>
+
+        <a href="/tutors/cancel-booking/{{ booking.id }}/"
+           class="btn cancel-btn">
+            Cancel →
+        </a>
+
+        {% endif %}
+
+        {% if booking.status == 'approved' %}
+
+        <a href="/tutors/complete-booking/{{ booking.id }}/"
+           class="btn complete-btn">
+            Mark Completed →
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+
+        <h3>No Booking Requests Found</h3>
+
+    </div>
+
+    {% endfor %}
+
+    <a href="/tutors/dashboard/" class="back-btn">
+        ← Back To Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

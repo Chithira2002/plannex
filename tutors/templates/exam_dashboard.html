@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.dashboard-container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.header-box{
+    background:linear-gradient(135deg,#1f3c88,#2a5298);
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.section-title{
+    margin-top:30px;
+    margin-bottom:20px;
+    font-weight:700;
+    color:#1f3c88;
+}
+
+.exam-card,
+.info-card{
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    margin-bottom:20px;
+}
+
+.badge-status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.draft{
+    background:#fff3cd;
+    color:#856404;
+}
+
+.published{
+    background:#d4edda;
+    color:#155724;
+}
+
+.btn-small{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    margin-right:5px;
+    margin-top:5px;
+}
+
+.btn-blue{background:#1f3c88;}
+.btn-green{background:#28a745;}
+.btn-orange{background:#fd7e14;}
+.btn-warning{background:#ffc107;color:black;}
+.btn-danger{background:#dc3545;}
+
+.create-btn{
+    background:#28a745;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+}
+</style>
+
+<div class="dashboard-container">
+
+    <div class="header-box">
+        <h2>🧑‍🏫 Tutor Exam Dashboard</h2>
+        <p>Manage Exams, Performance and Timetables</p>
+    </div>
+
+    <a href="{% url 'create_weekend_exam' %}" class="create-btn">
+        ➕ Create New Exam
+    </a>
+
+    <!-- EXAMS -->
+
+    <h3 class="section-title">📝 Exams</h3>
+
+    {% for exam in exams %}
+
+    <div class="exam-card">
+
+        <div class="d-flex justify-content-between">
+
+            <h4>{{ exam.title }}</h4>
+
+            {% if exam.is_published %}
+                <span class="badge-status published">
+                    Published
+                </span>
+            {% else %}
+                <span class="badge-status draft">
+                    Draft
+                </span>
+            {% endif %}
+
+        </div>
+
+        <p><strong>Subject:</strong> {{ exam.subject }}</p>
+
+        <p>
+            <strong>Questions:</strong>
+            {{ exam.questions.count }}/10
+        </p>
+
+        <p>
+            <strong>Attempts:</strong>
+            {{ exam.weekendattempt_set.count }}
+        </p>
+
+        {% for attempt in exam.weekendattempt_set.all %}
+            <a href="{% url 'attempt_sheet' attempt.id %}">
+                📄 {{ attempt.student.name }} Answer Sheet
+            </a>
+            <br>
+        {% endfor %}
+
+        <hr>
+
+        <a href="{% url 'add_weekend_question' exam.id %}"
+           class="btn-small btn-blue">
+            Add Questions
+        </a>
+
+        {% if not exam.is_published %}
+        <a href="{% url 'publish_weekend_exam' exam.id %}"
+           class="btn-small btn-green">
+            Publish
+        </a>
+        {% endif %}
+
+        {% if exam.is_published %}
+        <a href="{% url 'exam_answer_sheets' exam.id %}"
+           class="btn-small btn-orange">
+            View Answer Sheets
+        </a>
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="info-card">
+        No exams available.
+    </div>
+
+    {% endfor %}
+
+    <br><br>
+    <!-- PERFORMANCE -->
+
+    <h3 class="section-title">📊 Student Performance</h3>
+
+    {% for p in performances %}
+
+    <div class="info-card">
+
+        <h5>👨‍🎓 {{ p.student.name }}</h5>
+
+        <p><strong>Exam:</strong> {{ p.exam.title }}</p>
+
+        <p><strong>Accuracy:</strong> {{ p.accuracy }}%</p>
+
+        <p><strong>Strong Topics:</strong> {{ p.strong_topics }}</p>
+
+        <p><strong>Weak Topics:</strong> {{ p.weak_topics }}</p>
+
+        <a href="{% url 'edit_performance' p.id %}"
+           class="btn btn-warning">
+            Edit
+        </a>
+
+        <a href="{% url 'delete_performance' p.id %}"
+           class="btn btn-danger">
+            Delete
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="info-card">
+        No performance records found.
+    </div>
+
+    {% endfor %}
+
+    <!-- TIMETABLE -->
+
+    <h3 class="section-title">📅 Generated Timetables</h3>
+
+    {% for t in timetables %}
+
+    <div class="info-card">
+
+        <h5>👨‍🎓 {{ t.student.name }}</h5>
+
+        <p>{{ t.title }}</p>
+
+        <p>
+            <strong>Priority:</strong>
+            {{ t.priority }}
+        </p>
+
+        <a href="{% url 'edit_timetable' t.id %}"
+           class="btn btn-warning">
+            Edit
+        </a>
+
+        <a href="{% url 'delete_timetable' t.id %}"
+           class="btn btn-danger">
+            Delete
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="info-card">
+        No timetable generated.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

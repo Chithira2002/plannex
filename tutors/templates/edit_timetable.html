@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+.page-wrapper{
+    max-width:700px;
+    margin:auto;
+}
+
+.header-box{
+    background:linear-gradient(135deg,#1f3c88,#2a5298);
+    color:white;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.edit-card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.form-label{
+    font-weight:600;
+    color:#333;
+    margin-bottom:8px;
+}
+
+.form-control,
+.form-select{
+    border-radius:12px;
+    padding:12px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#1f3c88;
+    box-shadow:0 0 0 0.2rem rgba(31,60,136,.15);
+}
+
+.btn-save{
+    background:linear-gradient(135deg,#28a745,#20c997);
+    border:none;
+    color:white;
+    font-weight:600;
+    padding:12px 25px;
+    border-radius:10px;
+}
+
+.btn-back{
+    background:#6c757d;
+    border:none;
+    color:white;
+    font-weight:600;
+    padding:12px 25px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.info-box{
+    background:#f8f9fa;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+</style>
+
+<div class="container mt-4">
+
+```
+<div class="page-wrapper">
+
+    <div class="header-box">
+        <h2>✏ Edit Timetable</h2>
+        <p class="mb-0">
+            Update revision task details and priority
+        </p>
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="card edit-card shadow">
+
+            <div class="card-body p-4">
+
+                <div class="info-box">
+
+                    <h5>📚 Timetable Information</h5>
+
+                    <p class="mb-1">
+                        <strong>Student:</strong>
+                        {{ timetable.student.name }}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Exam:</strong>
+                        {{ timetable.exam.title }}
+                    </p>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Timetable Title
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        value="{{ timetable.title }}"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Priority Level
+                    </label>
+
+                    <select
+                        name="priority"
+                        class="form-select"
+                    >
+
+                        <option value="high"
+                        {% if timetable.priority == 'high' %}
+                        selected
+                        {% endif %}
+                        >
+                            🔴 High Priority
+                        </option>
+
+                        <option value="normal"
+                        {% if timetable.priority == 'normal' %}
+                        selected
+                        {% endif %}
+                        >
+                            🟢 Normal Priority
+                        </option>
+
+                        <option value="low"
+                        {% if timetable.priority == 'low' %}
+                        selected
+                        {% endif %}
+                        >
+                            🔵 Low Priority
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="d-flex justify-content-between">
+
+                    <a href="{% url 'timetable_list' %}"
+                       class="btn-back">
+                        ← Back
+                    </a>
+
+                    <button type="submit"
+                            class="btn-save">
+                        💾 Save Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

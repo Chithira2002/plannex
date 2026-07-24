@@ -1,0 +1,73 @@
+{% extends 'student_base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Available Exams</h2>
+
+    <div class="row">
+
+        {% for exam in exams %}
+
+        <div class="col-md-4">
+
+            <div class="card mb-4 shadow">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+
+                        {{ exam.exam_name }}
+
+                    </h5>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        {{ exam.subject }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ exam.exam_date }}
+                    </p>
+
+                    <p>
+                        <strong>Time:</strong>
+                        {{ exam.exam_time }}
+                    </p>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ exam.duration }} Minutes
+                    </p>
+
+                    <p>
+                        <strong>Total Marks:</strong>
+                        {{ exam.total_marks }}
+                    </p>
+
+                    <a href="{% url 'start_available_exam' exam.id %}"
+                       class="btn btn-primary">
+
+                        Start Exam
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h5>No available exams</h5>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

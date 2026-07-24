@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .edit-container {
+        max-width: 750px;
+        margin: auto;
+    }
+
+    .edit-header {
+        background: linear-gradient(135deg, #1f3c88, #2a5298);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .card-ui {
+        background: #ffffff;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: 1px solid #ddd;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #1f3c88;
+        box-shadow: 0 0 0 0.2rem rgba(31,60,136,0.15);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #1f3c88, #2a5298);
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(31,60,136,0.3);
+    }
+
+    .question-preview {
+        background: #f8f9fc;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        opacity: 0.9;
+    }
+</style>
+
+<div class="edit-container">
+
+    <!-- HEADER -->
+    <div class="edit-header">
+        <h3>✏ Edit Question</h3>
+        <p class="subtitle">Update question details and correct answer</p>
+    </div>
+
+    <!-- CURRENT QUESTION PREVIEW -->
+    <div class="question-preview">
+        <b>Current Question:</b><br>
+        {{ question.question_text }}
+    </div>
+
+    <!-- FORM -->
+    <div class="card-ui">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <textarea class="form-control"
+                      name="question_text"
+                      rows="3"
+                      required>{{ question.question_text }}</textarea>
+
+            <input class="form-control"
+                   name="option_a"
+                   value="{{ question.option_a }}"
+                   placeholder="Option A"
+                   required>
+
+            <input class="form-control"
+                   name="option_b"
+                   value="{{ question.option_b }}"
+                   placeholder="Option B"
+                   required>
+
+            <input class="form-control"
+                   name="option_c"
+                   value="{{ question.option_c }}"
+                   placeholder="Option C"
+                   required>
+
+            <input class="form-control"
+                   name="option_d"
+                   value="{{ question.option_d }}"
+                   placeholder="Option D"
+                   required>
+
+            <select class="form-control" name="correct_answer" required>
+                <option value="A" {% if question.correct_answer == "A" %}selected{% endif %}>
+                    Option A
+                </option>
+
+                <option value="B" {% if question.correct_answer == "B" %}selected{% endif %}>
+                    Option B
+                </option>
+
+                <option value="C" {% if question.correct_answer == "C" %}selected{% endif %}>
+                    Option C
+                </option>
+
+                <option value="D" {% if question.correct_answer == "D" %}selected{% endif %}>
+                    Option D
+                </option>
+            </select>
+
+            <button type="submit" class="btn btn-primary w-100">
+                💾 Update Question
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

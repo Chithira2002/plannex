@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+.header-box{
+    background:linear-gradient(135deg,#1f3c88,#2a5298);
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.performance-card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.performance-card:hover{
+    transform:translateY(-3px);
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 30%;
+}
+
+.dashboard-btn,
+.back-btn {
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.dashboard-btn {
+    background: blue;
+}
+
+.back-btn {
+    background: green;
+}
+
+</style>
+
+<div class="container mt-4">
+
+    <div class="header-box">
+        <h2>📊 My Performance</h2>
+        <p>Track your exam progress</p>
+    </div>
+
+    {% for p in performances %}
+
+    <div class="card performance-card shadow mb-3">
+
+        <div class="card-body">
+
+            <h4>{{ p.exam.title }}</h4>
+
+            <p>
+                <strong>Accuracy:</strong>
+                {{ p.accuracy|floatformat:2 }}%
+            </p>
+
+            <p>
+                <strong>Strong Topics:</strong>
+                {{ p.strong_topics }}
+            </p>
+
+            <p>
+                <strong>Weak Topics:</strong>
+                {{ p.weak_topics }}
+            </p>
+
+            <small class="text-muted">
+                {{ p.created_at }}
+            </small>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="alert alert-info">
+        No performance records available.
+    </div>
+
+    {% endfor %}
+
+</div><br>
+
+
+<div class="top-nav">
+    <a href="{% url 'success' %}" class="dashboard-btn">
+        Student Dashboard
+    </a>
+
+    <a href="{% url 'tutor_dashboard' %}" class="back-btn">
+        Tutor Dashboard
+    </a>
+</div>
+
+{% endblock %}

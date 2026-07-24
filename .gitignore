@@ -1,0 +1,103 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output
+dist/
+build/
+out/
+coverage/
+.next/
+.nuxt/
+.svelte-kit/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+
+# Java
+target/
+*.class
+*.jar
+*.war
+
+# Go
+bin/
+pkg/
+
+# Rust
+target/
+Cargo.lock
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.rar
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Test output
+coverage/
+.nyc_output/
+
+# Misc
+*.pid
+*.seed
+*.out
+
+
+# Media uploads
+
+
+
+media/
+__pycache__/
+*.pyc
+db.sqlite3
+.vscode/
+.venv/
+
+# Django collectstatic output (regenerated on deploy)
+staticfiles/

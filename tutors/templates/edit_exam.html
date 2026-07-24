@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Exam</title>
+</head>
+<body>
+
+<h1>Edit Exam</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="title"
+        value="{{ exam.title }}"
+    >
+
+    <input
+        type="number"
+        name="total_marks"
+        value="{{ exam.total_marks }}"
+    >
+
+    <input
+        type="text"
+        name="duration"
+        value="{{ exam.duration }}"
+    >
+
+    <button type="submit">
+        Save Changes
+    </button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ knowledge.title }}</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:40px auto;
+        }
+
+        .header{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .header h1{
+            font-size:38px;
+            color:#2c3e50;
+            margin-bottom:10px;
+        }
+
+        .header p{
+            color:#777;
+        }
+
+        .section{
+            background:#ffffff;
+            padding:25px;
+            border-radius:15px;
+            margin-bottom:30px;
+            box-shadow:0px 5px 15px rgba(0,0,0,.08);
+        }
+
+        .section h2{
+            color:#2c3e50;
+            margin-bottom:20px;
+            border-bottom:2px solid #eeeeee;
+            padding-bottom:10px;
+        }
+
+        .card{
+            border:1px solid #dddddd;
+            border-radius:10px;
+            padding:20px;
+            margin-bottom:20px;
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-3px);
+            box-shadow:0px 5px 12px rgba(0,0,0,.08);
+        }
+
+        .card h3{
+            color:#333;
+            margin-bottom:15px;
+        }
+
+        video{
+            width:100%;
+            max-width:500px;
+            border-radius:10px;
+        }
+
+        .link-btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#198754;
+            color:white;
+            padding:10px 20px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .link-btn:hover{
+            background:#157347;
+        }
+
+        .pdf-btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#dc3545;
+            color:white;
+            padding:10px 20px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .pdf-btn:hover{
+            background:#bb2d3b;
+        }
+
+        .empty-box{
+            text-align:center;
+            color:#777;
+            padding:20px;
+            border:2px dashed #cccccc;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>
+            📚 {{ knowledge.title }}
+        </h1>
+
+        <p>
+            Access your tutor's learning materials.
+        </p>
+
+    </div>
+
+    <!-- Recorded Classes -->
+
+    <div class="section">
+
+        <h2>
+            🎥 Recorded Classes
+        </h2>
+
+        {% for video in videos %}
+
+        <div class="card">
+
+            <h3>
+
+                {{ video.title }}
+
+            </h3>
+
+            <video controls>
+
+                <source src="{{ video.video.url }}">
+
+                Your browser does not support the video tag.
+
+            </video>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-box">
+
+            No recorded classes uploaded.
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Learning Links -->
+
+    <div class="section">
+
+        <h2>
+            🔗 YouTube / Google Notes Links
+        </h2>
+
+        {% for link in links %}
+
+        <div class="card">
+
+            <h3>
+
+                {{ link.title }}
+
+            </h3>
+
+            <a
+                href="{{ link.url }}"
+                target="_blank"
+                class="link-btn"
+            >
+                Open Link
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-box">
+
+            No learning links available.
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- PDF Materials -->
+
+    <div class="section">
+
+        <h2>
+            📄 PDF Materials
+        </h2>
+
+        {% for pdf in pdfs %}
+
+        <div class="card">
+
+            <h3>
+
+                {{ pdf.title }}
+
+            </h3>
+
+            <a
+                href="{{ pdf.pdf.url }}"
+                download
+                class="pdf-btn"
+            >
+                Download PDF
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-box">
+
+            No PDF materials available.
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

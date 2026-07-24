@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>My Model Papers</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:90%;
+            margin:40px auto;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:40px;
+            color:#333;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:
+            repeat(auto-fit,minmax(320px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:
+            0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2{
+            margin-top:0;
+            color:#667eea;
+        }
+
+        .info{
+            margin:10px 0;
+            color:#555;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 15px;
+            background:#667eea;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            margin-top:10px;
+            margin-right:10px;
+        }
+
+        .btn:hover{
+            background:#5a67d8;
+        }
+
+        .empty{
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        📚 My Model Question Papers
+
+    </h1>
+
+    <div class="grid">
+
+        {% for paper in papers %}
+
+        <div class="card">
+
+            <h2>
+
+                {{ paper.exam_name }}
+
+            </h2>
+
+            <div class="info">
+
+                <strong>Subject:</strong>
+
+                {{ paper.subject }}
+
+            </div>
+
+            <div class="info">
+
+                <strong>Class:</strong>
+
+                {{ paper.academic_class }}
+
+            </div>
+
+            <div class="info">
+
+                <strong>Exam Type:</strong>
+
+                {{ paper.exam_type }}
+
+            </div>
+
+            <div class="info">
+
+                <strong>Tutor:</strong>
+
+                {{ paper.tutor.name }}
+
+            </div>
+
+            <br>
+
+            <a href="{{ paper.question_paper.url }}"
+               class="btn"
+               target="_blank">
+
+               📄 Question Paper
+
+            </a>
+
+            <a href="{{ paper.answer_key.url }}"
+               class="btn"
+               target="_blank">
+
+               ✅ Answer Key
+
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+
+            <h2>
+
+                No papers available
+
+            </h2>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

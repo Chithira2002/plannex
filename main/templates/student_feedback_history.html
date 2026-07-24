@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Feedback History</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            min-height:100vh;
+            padding:40px 20px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        .page-title{
+            text-align:center;
+            color:#2c3e50;
+            margin-bottom:35px;
+        }
+
+        .feedback-card{
+            background:#fff;
+            border-radius:15px;
+            padding:25px;
+            margin-bottom:25px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+            border-left:6px solid #4f46e5;
+            transition:.3s;
+        }
+
+        .feedback-card:hover{
+            transform:translateY(-3px);
+        }
+
+        .section{
+            margin-bottom:18px;
+        }
+
+        .label{
+            font-weight:600;
+            color:#1e293b;
+            margin-bottom:8px;
+            display:block;
+        }
+
+        .rating{
+            color:#f59e0b;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .feedback-message{
+            background:#f8fafc;
+            padding:15px;
+            border-radius:10px;
+            line-height:1.6;
+            border:1px solid #e5e7eb;
+        }
+
+        .reply-box{
+            background:#ecfdf5;
+            border-left:5px solid #22c55e;
+            padding:15px;
+            border-radius:10px;
+            color:#166534;
+            line-height:1.6;
+        }
+
+        .waiting{
+            background:#fef2f2;
+            border-left:5px solid #ef4444;
+            padding:15px;
+            border-radius:10px;
+            color:#b91c1c;
+            font-weight:500;
+        }
+
+        .date{
+            color:#64748b;
+            font-size:14px;
+            margin-top:10px;
+        }
+
+        .empty{
+            background:white;
+            padding:40px;
+            text-align:center;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+            color:#64748b;
+            font-size:18px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            background:#4f46e5;
+            color:white;
+            text-decoration:none;
+            padding:12px 22px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .back-btn:hover{
+            background:#3730a3;
+        }
+
+        @media(max-width:768px){
+
+            body{
+                padding:20px 10px;
+            }
+
+            .feedback-card{
+                padding:18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="page-title">
+        ⭐ My Feedback History
+    </h1>
+
+    {% if feedbacks %}
+
+        {% for f in feedbacks %}
+
+        <div class="feedback-card">
+
+            <div class="section">
+                <span class="label">Rating</span>
+
+                <div class="rating">
+                    ⭐ {{ f.rating }}/5
+                </div>
+            </div>
+
+            <div class="section">
+                <span class="label">Your Feedback</span>
+
+                <div class="feedback-message">
+                    {{ f.message }}
+                </div>
+            </div>
+
+            <div class="section">
+                <span class="label">Admin Reply</span>
+
+                {% if f.admin_reply %}
+
+                    <div class="reply-box">
+                        {{ f.admin_reply }}
+                    </div>
+
+                {% else %}
+
+                    <div class="waiting">
+                        Waiting for admin response...
+                    </div>
+
+                {% endif %}
+            </div>
+
+            <div class="date">
+                Submitted on:
+                {{ f.created_at|date:"d M Y, h:i A" }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            No feedback submitted yet.
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'success' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

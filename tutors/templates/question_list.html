@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questions · Exam Builder</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f0f4fe 0%, #e6edf9 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 920px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ── header ── */
+        .page-header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 30px 36px;
+            border-radius: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 16px 40px -12px rgba(18, 52, 106, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .page-header .title-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f244a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-header h1 i {
+            color: #2563eb;
+            font-size: 1.6rem;
+            opacity: 0.8;
+        }
+
+        .page-header .exam-badge {
+            background: #eaf0fa;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #1a3a7a;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .page-header .exam-badge i {
+            color: #2563eb;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: linear-gradient(145deg, #2563eb, #1b4ab3);
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.3);
+            border: none;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px -12px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(145deg, #3478f5, #1f56c9);
+            color: white;
+        }
+
+        .btn-add i {
+            font-size: 1.1rem;
+        }
+
+        /* ── question card ── */
+        .qbox {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 24px 28px;
+            margin-bottom: 18px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+            transition: all 0.25s ease;
+        }
+
+        .qbox:hover {
+            transform: translateY(-3px);
+            background: white;
+            box-shadow: 0 16px 36px -14px rgba(18, 52, 106, 0.10);
+            border-color: #cddefa;
+        }
+
+        .qbox .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf0fa;
+            color: #1a3a7a;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 2px 16px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .qbox .question-number i {
+            margin-right: 4px;
+        }
+
+        .qbox .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f244a;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .qbox .question-text i {
+            color: #2563eb;
+            opacity: 0.5;
+            margin-right: 8px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+            margin-bottom: 14px;
+        }
+
+        .options-grid .opt {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #1d345c;
+            background: #f8faff;
+            padding: 6px 14px;
+            border-radius: 40px;
+            border: 1px solid transparent;
+            transition: 0.15s;
+        }
+
+        .options-grid .opt:hover {
+            background: #f2f7ff;
+            border-color: #dce6f5;
+        }
+
+        .options-grid .opt .letter {
+            font-weight: 700;
+            color: #2563eb;
+            width: 22px;
+            font-size: 0.85rem;
+        }
+
+        .options-grid .opt .text {
+            font-weight: 500;
+        }
+
+        .qbox .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 24px;
+            margin-top: 6px;
+            padding-top: 14px;
+            border-top: 1px solid #f0edf8;
+        }
+
+        .qbox .meta-row .correct-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e3f5e9;
+            color: #0b6e3b;
+            padding: 4px 18px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .qbox .meta-row .correct-badge i {
+            font-size: 0.9rem;
+        }
+
+        .qbox .meta-row .q-meta {
+            color: #6b7f9e;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qbox .meta-row .q-meta i {
+            color: #2563eb;
+            opacity: 0.5;
+        }
+
+        .btn-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: linear-gradient(145deg, #e86a6a, #c0392b);
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            border: none;
+            box-shadow: 0 4px 12px rgba(192, 57, 43, 0.15);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 24px -10px rgba(192, 57, 43, 0.3);
+            background: linear-gradient(145deg, #f07a7a, #a93226);
+            color: white;
+        }
+
+        .btn-delete i {
+            font-size: 0.9rem;
+        }
+
+        .qbox .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        /* ── empty state ── */
+        .empty-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 60px 30px;
+            border-radius: 40px;
+            text-align: center;
+            border: 2px dashed #b7cbe5;
+        }
+
+        .empty-box i {
+            font-size: 3.6rem;
+            color: #8aa5d6;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .empty-box h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1f3c88;
+            margin-bottom: 8px;
+        }
+
+        .empty-box p {
+            color: #3a507a;
+            font-size: 1.05rem;
+            opacity: 0.8;
+        }
+
+        .empty-box .btn-add {
+            margin-top: 16px;
+            display: inline-flex;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 22px 20px;
+                border-radius: 24px;
+            }
+            .page-header h1 {
+                font-size: 1.4rem;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .qbox {
+                padding: 20px 18px;
+            }
+            .qbox .question-text {
+                font-size: 1rem;
+            }
+            .btn-add {
+                justify-content: center;
+                width: 100%;
+            }
+            .qbox .action-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-delete {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 16px 10px; }
+            .page-header { padding: 18px 16px; }
+            .page-header h1 { font-size: 1.2rem; }
+            .qbox { padding: 16px 14px; }
+            .options-grid .opt { font-size: 0.85rem; padding: 4px 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div class="title-group">
+            <h1>
+                <i class="fas fa-question-circle"></i>
+                Questions
+            </h1>
+            <span class="exam-badge">
+                <i class="fas fa-pencil-alt"></i>
+                {{ exam.title }}
+            </span>
+        </div>
+        <a href="{% url 'add_question' exam.id %}" class="btn-add">
+            <i class="fas fa-plus-circle"></i> Add Question
+        </a>
+    </div>
+
+    <!-- QUESTION LIST -->
+    {% for q in questions %}
+
+    <div class="qbox">
+        <div class="question-number">
+            <i class="fas fa-hashtag"></i> Question {{ forloop.counter }}
+        </div>
+
+        <div class="question-text">
+            <i class="fas fa-quote-left"></i> {{ q.question_text }}
+        </div>
+
+        <div class="options-grid">
+            <div class="opt">
+                <span class="letter">A.</span>
+                <span class="text">{{ q.option1 }}</span>
+            </div>
+            <div class="opt">
+                <span class="letter">B.</span>
+                <span class="text">{{ q.option2 }}</span>
+            </div>
+            <div class="opt">
+                <span class="letter">C.</span>
+                <span class="text">{{ q.option3 }}</span>
+            </div>
+            <div class="opt">
+                <span class="letter">D.</span>
+                <span class="text">{{ q.option4 }}</span>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <div class="meta-row" style="border-top: none; padding-top: 0; margin-top: 0; flex:1;">
+                <span class="correct-badge">
+                    <i class="fas fa-check-circle"></i> Correct: {{ q.correct_answer }}
+                </span>
+                <span class="q-meta">
+                    <i class="far fa-clock"></i> ID: #{{ q.id|default:"0" }}
+                </span>
+            </div>
+            <a class="btn-delete" href="{% url 'delete_question' q.id %}" onclick="return confirm('Delete this question?')">
+                <i class="fas fa-trash-alt"></i> Delete
+            </a>
+        </div>
+    </div>
+
+    {% empty %}
+
+    <div class="empty-box">
+        <i class="fas fa-inbox"></i>
+        <h3>No Questions Added Yet</h3>
+        <p>Start building your exam by adding the first question.</p>
+        <a href="{% url 'add_question' exam.id %}" class="btn-add">
+            <i class="fas fa-plus-circle"></i> Add Your First Question
+        </a>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Student</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f5f5f5;
+            padding:40px;
+        }
+
+        .container{
+            max-width:800px;
+            margin:auto;
+        }
+
+        .student-card{
+            background:white;
+            padding:20px;
+            margin-bottom:15px;
+            border-radius:12px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .btn{
+            background:#4CAF50;
+            color:white;
+            padding:10px 20px;
+            text-decoration:none;
+            border-radius:8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Select Student</h2>
+
+    {% for student in students %}
+        <div class="student-card">
+            <h3>{{ student.name }}</h3>
+            <a href="{% url 'open_chat' student.id %}" class="btn">
+                Open Chat
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

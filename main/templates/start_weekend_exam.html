@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.exam-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.exam-header {
+    background: linear-gradient(135deg,#1f3c88,#2a5298);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.question-card {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    resize: none;
+}
+
+textarea:focus {
+    border-color: #1f3c88;
+    outline: none;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg,#28a745,#20c997);
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+}
+
+.top-nav {
+    margin: 20px;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #5b5bd6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.dashboard-btn:hover {
+    background: #4444c7;
+    transform: scale(1.05);
+}
+</style>
+
+<div class="exam-container">
+
+    <div class="exam-header">
+        <h3>{{ exam.title }}</h3>
+        <p>Write your answers below</p>
+    </div>
+
+    <form method="POST" action="{% url 'submit_weekend_exam' exam.id %}">
+        {% csrf_token %}
+
+        {% for q in questions %}
+        <div class="question-card">
+            <h4>{{ forloop.counter }}. {{ q.question_text }}</h4>
+
+            <textarea name="question_{{ q.id }}" placeholder="Write your answer here..." required></textarea>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="submit-btn">Submit Exam</button>
+    </form>
+
+</div>
+<div class="top-nav">
+    <a href="{% url 'success' %}" class="dashboard-btn">
+        ← Back to Success Dashboard
+    </a>
+</div>
+
+{% endblock %}

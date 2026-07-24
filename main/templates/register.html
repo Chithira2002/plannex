@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:500px;
+            max-width:90%;
+            background:white;
+            margin:40px auto;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            outline:none;
+        }
+
+        input:focus,
+        select:focus{
+            border-color:#007bff;
+        }
+
+        small{
+            display:block;
+            margin-top:5px;
+            font-size:12px;
+        }
+
+        .error{
+            color:red;
+        }
+
+        .success{
+            color:green;
+        }
+
+        #parent-section{
+            display:none;
+            margin-top:20px;
+            padding:15px;
+            border:1px dashed #999;
+            border-radius:5px;
+            background:#fafafa;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:25px;
+            border:none;
+            background:#007bff;
+            color:white;
+            font-size:16px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration</h2>
+
+    <form method="POST" enctype="multipart/form-data" id="registerForm">
+
+        {% csrf_token %}
+
+        <!-- NAME -->
+        <label>Full Name</label>
+        <input type="text"
+               name="name"
+               id="name"
+               placeholder="Enter Full Name"
+               required>
+
+        <small id="name-error" class="error"></small>
+
+
+        <!-- EMAIL -->
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               id="email"
+               placeholder="you@example.com"
+               required>
+
+        <small id="email-error" class="error"></small>
+
+
+        <!-- PHONE -->
+        <label>Phone Number</label>
+        <input type="text"
+               name="phone"
+               id="phone"
+               placeholder="Enter 10 digit number"
+               maxlength="10"
+               required>
+
+        <small id="phone-error" class="error"></small>
+
+
+        <!-- DOB -->
+        <label>Date of Birth</label>
+        <input type="date"
+               name="dob"
+               id="dob"
+               required>
+
+
+        <!-- ROLE -->
+        <label>Role</label>
+        <select name="student_role" required>
+
+            <option value="">Select Role</option>
+
+            <option value="School">School</option>
+            <option value="College">College</option>
+            <option value="Aptitude">Aptitude</option>
+            <option value="Interview">Interview</option>
+
+        </select>
+
+
+        <!-- ACADEMICS -->
+        <label>Academic Details</label>
+
+        <select name="academic_detail" required>
+
+            <option value="">Select Academic</option>
+
+            <option value="Class 1">Class 1</option>
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5">Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+
+            <option value="BCA">BCA</option>
+            <option value="B.Sc">B.Sc</option>
+            <option value="BBA">BBA</option>
+            <option value="BA">BA</option>
+            <option value="BSW">BSW</option>
+
+            <option value="B.Com Finance">B.Com Finance</option>
+            <option value="B.Com CA">B.Com CA</option>
+            <option value="B.Com Co-op">B.Com Co-op</option>
+            <option value="B.Com Tax">B.Com Tax</option>
+
+            <option value="MSc">MSc</option>
+            <option value="MBA">MBA</option>
+            <option value="MCA">MCA</option>
+            <option value="MA">MA</option>
+            <option value="MSW">MSW</option>
+
+            <option value="M.Com Finance">M.Com Finance</option>
+            <option value="M.Com CA">M.Com CA</option>
+            <option value="M.Com Tax">M.Com Tax</option>
+
+            <option value="Python Full Stack">Python Full Stack</option>
+            <option value="UI/UX">UI/UX</option>
+            <option value="Data Analysis">Data Analysis</option>
+            <option value="ML">ML</option>
+            <option value="AI">AI</option>
+
+            <option value="Web Developer">Web Developer</option>
+            <option value="HR">HR</option>
+            <option value="Project Coordinator">Project Coordinator</option>
+            <option value="Accountant">Accountant</option>
+            <option value="Data Engineer">Data Engineer</option>
+
+        </select>
+
+
+        <!-- CERTIFICATE -->
+        <label>Upload Certificate</label>
+        <input type="file" name="certificate">
+
+
+        <!-- PARENT SECTION -->
+        <div id="parent-section">
+
+            <h3>Parent / Guardian Details</h3>
+
+            <label>Parent Name</label>
+            <input type="text"
+                   name="parent_name"
+                   id="parent_name"
+                   placeholder="Enter Parent Name">
+
+            <label>Parent Phone</label>
+            <input type="text"
+                   name="parent_phone"
+                   id="parent_phone"
+                   placeholder="Enter Parent Phone">
+
+            <label>Parent Email</label>
+            <input type="email"
+                   name="parent_email"
+                   id="parent_email"
+                   placeholder="Enter Parent Email">
+
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+const form = document.getElementById("registerForm");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const dobInput = document.getElementById("dob");
+
+const parentSection = document.getElementById("parent-section");
+
+
+// ================= NAME VALIDATION =================
+
+nameInput.addEventListener("input", function () {
+
+    const value = this.value.trim();
+
+    const error = document.getElementById("name-error");
+
+    if (value.length < 3) {
+
+        error.innerText = "Minimum 3 characters required";
+
+    }
+    else if (!/^[A-Za-z ]+$/.test(value)) {
+
+        error.innerText = "Only alphabets allowed";
+
+    }
+    else {
+
+        error.innerText = "";
+
+    }
+
+});
+
+
+// ================= EMAIL VALIDATION =================
+
+emailInput.addEventListener("input", function () {
+
+    const value = this.value.trim();
+
+    const error = document.getElementById("email-error");
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(value)) {
+
+        error.innerText = "Enter valid email";
+
+    }
+    else {
+
+        error.innerText = "";
+
+    }
+
+});
+
+
+// ================= PHONE VALIDATION =================
+
+phoneInput.addEventListener("input", function () {
+
+    this.value = this.value.replace(/\D/g, '');
+
+    const value = this.value;
+
+    const error = document.getElementById("phone-error");
+
+    if (value.length !== 10) {
+
+        error.innerText = "Phone number must be 10 digits";
+
+    }
+    else {
+
+        error.innerText = "";
+
+    }
+
+});
+
+
+// ================= AGE CHECK =================
+
+dobInput.addEventListener("change", function () {
+
+    const dob = new Date(this.value);
+
+    const today = new Date();
+
+    let age = today.getFullYear() - dob.getFullYear();
+
+    const monthDifference = today.getMonth() - dob.getMonth();
+
+    if (
+        monthDifference < 0 ||
+        (monthDifference === 0 && today.getDate() < dob.getDate())
+    ) {
+
+        age--;
+
+    }
+
+    if (age < 18) {
+
+        parentSection.style.display = "block";
+
+        document.getElementById("parent_name").required = true;
+        document.getElementById("parent_phone").required = true;
+        document.getElementById("parent_email").required = true;
+
+    }
+    else {
+
+        parentSection.style.display = "none";
+
+        document.getElementById("parent_name").required = false;
+        document.getElementById("parent_phone").required = false;
+        document.getElementById("parent_email").required = false;
+
+    }
+
+});
+
+
+// ================= FINAL FORM VALIDATION =================
+
+form.addEventListener("submit", function (e) {
+
+    const nameError = document.getElementById("name-error").innerText;
+    const emailError = document.getElementById("email-error").innerText;
+    const phoneError = document.getElementById("phone-error").innerText;
+
+    if (nameError || emailError || phoneError) {
+
+        e.preventDefault();
+
+        alert("Please fix form errors before submitting.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

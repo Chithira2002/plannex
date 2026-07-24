@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent Dashboard</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+        }
+
+        .header{
+            background:linear-gradient(135deg,#2f80ed,#1c5dc9);
+            color:white;
+            padding:30px;
+            text-align:center;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            padding:35px 20px;
+        }
+
+        .student-card{
+            background:white;
+            padding:30px;
+            margin-bottom:30px;
+            border-radius:18px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .student-card h3{
+            margin-bottom:20px;
+            color:#2f80ed;
+        }
+
+        .student-card p{
+            margin-bottom:12px;
+            font-size:17px;
+            color:#444;
+        }
+
+        .card-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+            box-shadow:0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#2f80ed;
+        }
+
+        .card p{
+            color:#666;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 20px;
+            background:#2f80ed;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#1c5dc9;
+        }
+
+        .performance-btn{
+            background:#28a745;
+        }
+
+        .performance-btn:hover{
+            background:#218838;
+        }
+
+        .timetable-btn{
+            background:#f39c12;
+        }
+
+        .timetable-btn:hover{
+            background:#d68910;
+        }
+
+        .logout-box{
+            text-align:center;
+            margin-top:35px;
+        }
+
+        .logout-btn{
+            display:inline-block;
+            padding:14px 28px;
+            background:#dc3545;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+        }
+
+        .logout-btn:hover{
+            background:#bb2d3b;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>👨‍👩‍👧 Parent Dashboard</h2>
+    <p>Welcome {{ parent.name }}</p>
+</div>
+
+<div class="container">
+
+    <div class="student-card">
+        <h3>📚 Student Information</h3>
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Class:</strong> {{ student.academic_class }}</p>
+        <p><strong>Tutor:</strong> {{ student.academic_tutor }}</p>
+    </div>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>📄 Exam Results</h3>
+            <p>View your child's latest exam results.</p>
+            <a href="{% url 'parent_results' %}" class="btn">
+                View Results
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>📊 Performance</h3>
+            <p>Check academic performance and progress.</p>
+            <a href="{% url 'parent_performance' %}" class="btn performance-btn">
+                View Performance
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>📅 Timetable</h3>
+            <p>See upcoming class schedule and timings.</p>
+            <a href="{% url 'parent_timetable' %}" class="btn timetable-btn">
+                View Timetable
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>📝 Answer Sheets</h3>
+            <p>Answer sheet module coming soon.</p>
+        </div>
+
+    </div>
+
+    {% if student.is_minor and not student.has_subscription %}
+
+<div class="subscription-card">
+    <h3>💳 Subscription Payment</h3>
+
+    <p>
+        {{ student.name }} is a minor student and requires
+        parent approval for subscription payment.
+    </p>
+
+    <a href="{% url 'parent_pay_subscription' %}"
+       class="subscribe-btn">
+        🚀 Pay ₹199 Subscription
+    </a>
+</div>
+
+{% endif %}
+
+    <div class="logout-box">
+        <a href="{% url 'parent_logout' %}" class="logout-btn">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

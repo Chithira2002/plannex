@@ -1,0 +1,125 @@
+{% extends 'tutor_base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Create Available Exam</h2>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Exam Type</label>
+
+            <select name="exam_type" class="form-control">
+
+                <option value="weekly">Weekly Exam</option>
+
+                <option value="chapter">Chapter Exam</option>
+
+                <option value="mock">Mock Exam</option>
+
+                <option value="revision">Revision Exam</option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Exam Name</label>
+
+            <input type="text"
+                   name="exam_name"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Subject</label>
+
+            <input type="text"
+                   name="subject"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Academic Class</label>
+
+            <input type="text"
+                   name="academic_class"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Exam Date</label>
+
+            <input type="date"
+                   name="exam_date"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Exam Time</label>
+
+            <input type="time"
+                   name="exam_time"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Duration (Minutes)</label>
+
+            <input type="number"
+                   name="duration"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Total Marks</label>
+
+            <input type="number"
+                   name="total_marks"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Instructions</label>
+
+            <textarea name="instructions"
+                      class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Question Paper</label>
+
+            <input type="file"
+                   name="question_paper"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Answer Key</label>
+
+            <input type="file"
+                   name="answer_key"
+                   class="form-control">
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+
+            Create Exam
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

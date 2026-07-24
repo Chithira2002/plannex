@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam List</title>
+
+    <style>
+        body { font-family: Arial; background: #f4f6f9; }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .exam {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .btn {
+            padding: 5px 10px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>All Exams</h2>
+
+    {% for exam in exams %}
+        <div class="exam">
+
+            <h3>{{ exam.exam_name }}</h3>
+            <p>{{ exam.subject }} | {{ exam.total_marks }} Marks</p>
+
+            <a class="btn" href="{% url 'add_question' exam.id %}">Add Question</a>
+            <a class="btn" href="{% url 'question_list' exam.id %}">View Questions</a>
+            <a class="btn" href="{% url 'edit_exam' exam.id %}">Edit</a>
+            <a class="btn" href="{% url 'delete_exam' exam.id %}">Delete</a>
+
+        </div>
+    {% empty %}
+        <p>No exams found.</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Slot · Tutor Panel</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f5f0ff 0%, #e4d9f2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px 38px 34px;
+            border-radius: 32px;
+            box-shadow: 0 24px 60px -20px rgba(80, 50, 140, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ── header ── */
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header .icon-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ede4f7, #dfd2ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #5d3a9e;
+            margin: 0 auto 16px;
+            transition: 0.3s;
+        }
+
+        .container:hover .icon-circle {
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            transform: scale(1.04);
+        }
+
+        .form-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d1b42;
+            letter-spacing: -0.02em;
+        }
+
+        .form-header p {
+            color: #5f4a7a;
+            font-size: 0.95rem;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        /* ── messages ── */
+        .message-box {
+            padding: 14px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .message-box i {
+            font-size: 1.2rem;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #a12828;
+            border: 1px solid #f8d0d0;
+        }
+
+        .success {
+            background: #e3f5e9;
+            color: #0b6e3b;
+            border: 1px solid #c8f0d6;
+        }
+
+        /* ── form ── */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2d1b42;
+            margin-bottom: 6px;
+        }
+
+        .form-group label i {
+            color: #7c5cbf;
+            width: 1.2rem;
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e8e0f0;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1f1033;
+            background: white;
+            transition: all 0.2s ease;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #7c5cbf;
+            box-shadow: 0 0 0 4px rgba(124, 92, 191, 0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #b0a0c4;
+            font-weight: 400;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237c5cbf' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            padding: 8px;
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: #9d81c7;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-hint i {
+            font-size: 0.75rem;
+        }
+
+        /* ── submit button ── */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 24px -10px rgba(106, 67, 179, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 16px 36px -14px rgba(106, 67, 179, 0.4);
+            background: linear-gradient(145deg, #8a6fd0, #6a47b0);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        .submit-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* ── back link ── */
+        .back-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+            text-decoration: none;
+            color: #5d3a9e;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s ease;
+            padding: 10px;
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid transparent;
+        }
+
+        .back-link:hover {
+            background: white;
+            border-color: #dcc9f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+        }
+
+        .back-link i {
+            font-size: 1rem;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 480px) {
+            .container {
+                padding: 28px 20px 24px;
+                border-radius: 24px;
+            }
+            .form-header h2 {
+                font-size: 1.4rem;
+            }
+            .form-header .icon-circle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            .form-group input,
+            .form-group select {
+                padding: 11px 14px;
+                font-size: 0.95rem;
+                border-radius: 12px;
+            }
+            .submit-btn {
+                padding: 14px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 20px 14px 18px;
+            }
+            .form-header h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="form-header">
+        <div class="icon-circle">
+            <i class="fas fa-plus-circle"></i>
+        </div>
+        <h2>Create Slot</h2>
+        <p><i class="far fa-calendar-alt" style="margin-right:4px;"></i> Add a new availability slot</p>
+    </div>
+
+    <!-- MESSAGES -->
+    <!-- {% if error %}
+        <div class="message-box error">
+            <i class="fas fa-exclamation-circle"></i>
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message-box success">
+                <i class="fas fa-check-circle"></i>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %} -->
+
+    <!-- FORM -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="date">
+                <i class="fas fa-calendar-day"></i> Select Date
+            </label>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                min="{{ today|date:'Y-m-d' }}"
+                required
+            >
+            <div class="form-hint">
+                <i class="fas fa-info-circle"></i> Choose a future date
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="start_time">
+                <i class="fas fa-hourglass-start"></i> Start Time
+            </label>
+            <input
+                type="time"
+                id="start_time"
+                name="start_time"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="end_time">
+                <i class="fas fa-hourglass-end"></i> End Time
+            </label>
+            <input
+                type="time"
+                id="end_time"
+                name="end_time"
+                required
+            >
+            <div class="form-hint">
+                <i class="fas fa-info-circle"></i> End time must be after start time
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="slot_type">
+                <i class="fas fa-tag"></i> Slot Type
+            </label>
+            <select id="slot_type" name="slot_type" required>
+                <option value="">Select Slot Type</option>
+                <option value="online">🌐 Online</option>
+                <option value="offline">🏛️ Offline</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            <i class="fas fa-plus-circle"></i> Create Slot
+        </button>
+    </form>
+
+    <!-- BACK LINK -->
+    <a href="/tutors/dashboard/" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back To Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

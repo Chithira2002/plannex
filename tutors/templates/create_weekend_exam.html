@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .exam-container {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .exam-card {
+        background: #ffffff;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        border: none;
+    }
+
+    .exam-title {
+        font-weight: 600;
+        color: #1f3c88;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #1f3c88;
+        box-shadow: 0 0 0 0.2rem rgba(31,60,136,0.15);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #1f3c88, #2a5298);
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(31,60,136,0.3);
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 25px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="exam-container">
+
+    <div class="exam-card">
+
+        <h3 class="exam-title">📘 Create Weekend Exam</h3>
+        <p class="subtitle">Set up a new exam for your students (10 questions system)</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text"
+                   class="form-control"
+                   name="title"
+                   placeholder="Enter Exam Title"
+                   required>
+
+            <input type="text"
+                   class="form-control"
+                   name="subject"
+                   placeholder="Enter Subject (e.g. Maths)"
+                   required>
+
+            <!-- <input type="text"
+                   class="form-control"
+                   name="academic_class"
+                   placeholder="Enter Class (e.g. Grade 10)"
+                   required> -->
+
+                   <h5>Select Students</h5>
+
+<div class="student-list">
+
+    {% for student in students %}
+
+    <div class="student-row">
+
+        <label>
+            <input
+                type="checkbox"
+                name="students"
+                value="{{ student.id }}"
+            >
+
+            {{ student.name }}
+            (Roll No: {{ student.roll_number }})
+        </label>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                ➕ Create Exam
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

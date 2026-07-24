@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PLANNEX · Resource Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0f4fe;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+        }
+
+        /* ================= HEADER ================= */
+        .header-card {
+            background: linear-gradient(145deg, #6c5ce7, #4a3bb5);
+            color: white;
+            padding: 36px 40px;
+            border-radius: 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 16px 40px -12px rgba(108, 92, 231, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::after {
+            content: "📚";
+            font-size: 8rem;
+            opacity: 0.04;
+            position: absolute;
+            right: -10px;
+            bottom: -40px;
+            transform: rotate(12deg);
+            pointer-events: none;
+        }
+
+        .header-card h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .header-card h1 i {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 16px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+        }
+
+        .header-card p {
+            opacity: 0.85;
+            font-size: 1.05rem;
+            margin-bottom: 22px;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            border: none;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .btn-add {
+            background: #2ecc71;
+            color: white;
+            box-shadow: 0 8px 20px -10px rgba(46, 204, 113, 0.35);
+        }
+
+        .btn-add:hover {
+            background: #27ae60;
+            box-shadow: 0 14px 28px -12px rgba(46, 204, 113, 0.45);
+        }
+
+        .btn-dashboard {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-dashboard:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ================= STATS ================= */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 22px 24px;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            background: white;
+            box-shadow: 0 12px 28px -12px rgba(108, 92, 231, 0.10);
+            border-color: #dcc9f0;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #ede4f7, #dfd2ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #5d3a9e;
+            flex-shrink: 0;
+        }
+
+        .stat-info h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f1033;
+            line-height: 1.2;
+        }
+
+        .stat-info p {
+            color: #5f4a7a;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+
+        /* ================= SECTION TITLE ================= */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1f1033;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #6c5ce7;
+            opacity: 0.6;
+        }
+
+        /* ================= RESOURCE GRID ================= */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-6px);
+            background: white;
+            box-shadow: 0 24px 48px -16px rgba(108, 92, 231, 0.12);
+            border-color: #dcc9f0;
+        }
+
+        .resource-body {
+            padding: 22px 24px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f1033;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .resource-description {
+            color: #5f4a7a;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: white;
+            align-self: flex-start;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .badge.video { background: linear-gradient(145deg, #e74c3c, #c0392b); }
+        .badge.pdf { background: linear-gradient(145deg, #3498db, #2a6f9a); }
+        .badge.image { background: linear-gradient(145deg, #9b59b6, #7d3c98); }
+        .badge.youtube { background: linear-gradient(145deg, #ff0000, #cc0000); }
+        .badge.link { background: linear-gradient(145deg, #2ecc71, #1f8b5a); }
+        .badge.note { background: linear-gradient(145deg, #f39c12, #d68910); }
+        .badge.other { background: linear-gradient(145deg, #95a5a6, #7f8c8d); }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+            color: #5f4a7a;
+        }
+
+        .meta span {
+            background: #f3edf9;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .meta span i {
+            margin-right: 4px;
+            opacity: 0.6;
+        }
+
+        .preview {
+            width: 100%;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            border: 1px solid #eef3fa;
+            max-height: 180px;
+            object-fit: cover;
+        }
+
+        .preview-video {
+            border-radius: 16px;
+            margin-bottom: 14px;
+            width: 100%;
+            border: 1px solid #eef3fa;
+        }
+
+        .file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f3edf9;
+            padding: 6px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #4a3bb5;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            transition: 0.2s;
+            align-self: flex-start;
+        }
+
+        .file-link:hover {
+            background: #ede4f7;
+            transform: translateX(4px);
+        }
+
+        .actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            border-top: 1px solid #f0edf8;
+            padding-top: 16px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .actions a:hover {
+            transform: translateX(4px);
+        }
+
+        .view {
+            color: #4a3bb5;
+        }
+
+        .delete {
+            color: #e74c3c;
+        }
+
+        .empty {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 60px 30px;
+            border-radius: 40px;
+            text-align: center;
+            border: 2px dashed #c5b0de;
+        }
+
+        .empty i {
+            font-size: 3.6rem;
+            color: #9d81c7;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .empty h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3d2a6b;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: #5b3f7a;
+            font-size: 1.05rem;
+            opacity: 0.8;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 768px) {
+            .header-card {
+                padding: 26px 24px;
+                border-radius: 24px;
+            }
+            .header-card h1 {
+                font-size: 1.7rem;
+                flex-wrap: wrap;
+            }
+            .header-card h1 i {
+                padding: 8px 12px;
+                font-size: 1.3rem;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .stat-card {
+                padding: 16px 18px;
+            }
+            .stat-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+            }
+            .stat-info h2 {
+                font-size: 1.4rem;
+            }
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 16px 10px; }
+            .header-card { padding: 20px 16px; border-radius: 20px; }
+            .header-card h1 { font-size: 1.4rem; }
+            .stats { grid-template-columns: 1fr; }
+            .resource-body { padding: 18px 16px; }
+            .btn-group .btn { width: 100%; justify-content: center; }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========== HEADER ========== -->
+    <div class="header-card">
+
+        <h1>
+            <i class="fas fa-folder-open"></i>
+            Resource Dashboard
+        </h1>
+
+        <p>
+            <i class="fas fa-cloud-upload-alt" style="opacity:0.6; margin-right:6px;"></i>
+            Manage recorded classes, PDFs, notes, images and learning links
+        </p>
+
+        <div class="btn-group">
+
+            <a href="{% url 'create_resource' %}" class="btn btn-add">
+                <i class="fas fa-plus-circle"></i> Upload Resource
+            </a>
+
+            <a href="{% url 'tutor_dashboard' %}" class="btn btn-dashboard">
+                <i class="fas fa-home"></i> Tutor Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ========== STATS ========== -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+            <div class="stat-info">
+                <h2>{{ resources.count|default:"0" }}</h2>
+                <p>Total Resources</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-video"></i></div>
+            <div class="stat-info">
+                <h2>4</h2>
+                <p>Videos</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-file-pdf"></i></div>
+            <div class="stat-info">
+                <h2>7</h2>
+                <p>PDF Notes</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-link"></i></div>
+            <div class="stat-info">
+                <h2>3</h2>
+                <p>Links</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== RESOURCE SECTION ========== -->
+    <div class="section-title">
+        <i class="fas fa-th-list"></i> Recent Resources
+    </div>
+
+    {% if resources %}
+
+    <div class="resource-grid">
+
+        {% for r in resources %}
+
+        <div class="resource-card">
+
+            <div class="resource-body">
+
+                <!-- BADGE -->
+                <span class="badge {{ r.resource_type|lower }}">
+                    <i class="fas 
+                        {% if r.resource_type == 'video' %}fa-film
+                        {% elif r.resource_type == 'pdf' %}fa-file-pdf
+                        {% elif r.resource_type == 'image' %}fa-image
+                        {% elif r.resource_type == 'youtube' %}fa-youtube
+                        {% elif r.resource_type == 'link' %}fa-link
+                        {% elif r.resource_type == 'note' %}fa-sticky-note
+                        {% else %}fa-file{% endif %}
+                    "></i>
+                    {{ r.resource_type|title }}
+                </span>
+
+                <!-- TITLE -->
+                <h3 class="resource-title">{{ r.title }}</h3>
+
+                <!-- DESCRIPTION -->
+                <p class="resource-description">{{ r.description }}</p>
+
+                <!-- META -->
+                <div class="meta">
+                    <span><i class="fas fa-book-open"></i> {{ r.subject }}</span>
+                    <span><i class="fas fa-users"></i> {{ r.academic_class }}</span>
+                </div>
+
+                <!-- IMAGE -->
+                {% if r.image %}
+                    <img src="{{ r.image.url }}" class="preview" alt="{{ r.title }}">
+                {% endif %}
+
+                <!-- VIDEO -->
+                {% if r.video %}
+                    <video width="100%" controls class="preview-video">
+                        <source src="{{ r.video.url }}">
+                    </video>
+                {% endif %}
+
+                <!-- PDF / FILE -->
+                {% if r.file %}
+                    <a href="{{ r.file.url }}" target="_blank" class="file-link">
+                        <i class="fas fa-file-download"></i> Open PDF / File
+                    </a>
+                {% endif %}
+
+                <!-- EXTERNAL LINK -->
+                {% if r.external_link %}
+                    <a href="{{ r.external_link }}" target="_blank" class="file-link" style="background:#eaf0fa;">
+                        <i class="fas fa-external-link-alt"></i> Open Link
+                    </a>
+                {% endif %}
+
+                <!-- ACTIONS -->
+                <div class="actions">
+                    <a href="{% url 'resource_detail' r.id %}" class="view">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                    <a href="{% url 'delete_resource' r.id %}" class="delete" onclick="return confirm('Delete this resource?')">
+                        <i class="fas fa-trash-alt"></i> Delete
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <i class="fas fa-inbox"></i>
+        <h3>No Resources Uploaded Yet</h3>
+        <p>Start by uploading notes, videos or learning materials</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

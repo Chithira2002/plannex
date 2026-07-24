@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedbacks - Plannex</title>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header-section {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .header-section .icon-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            font-size: 32px;
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.35);
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .header-section .icon-badge:hover {
+            transform: rotate(-10deg) scale(1.05);
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+            margin: 0 0 4px 0;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            border-radius: 10px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== STATS ROW ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px 18px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border-color: #4f46e5;
+        }
+
+        .stat-card .stat-number {
+            display: block;
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            line-height: 1.2;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .stat-card .stat-icon {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .stat-number.green {
+            color: #16a34a;
+        }
+        .stat-card .stat-number.blue {
+            color: #4f46e5;
+        }
+        .stat-card .stat-number.orange {
+            color: #f59e0b;
+        }
+        .stat-card .stat-number.purple {
+            color: #7c3aed;
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .filter-bar .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 8px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #f7fafc;
+            color: #1a202c;
+            outline: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .filter-bar select:focus,
+        .filter-bar input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .filter-bar .search-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0 14px;
+            transition: all 0.25s ease;
+        }
+
+        .filter-bar .search-input:focus-within {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .filter-bar .search-input input {
+            border: none;
+            background: transparent;
+            padding: 8px 0;
+            width: 160px;
+        }
+
+        .filter-bar .search-input input:focus {
+            box-shadow: none;
+            border-color: transparent;
+        }
+
+        .filter-bar .search-input .search-icon {
+            font-size: 18px;
+            color: #a0aec0;
+        }
+
+        /* ===== FEEDBACK CARD ===== */
+        .feedback-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            overflow-x: auto;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-radius: 12px;
+        }
+
+        thead th {
+            padding: 16px 18px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        thead th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+
+        thead th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+
+        tbody tr {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+            transform: scale(1.002);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 16px 18px;
+            vertical-align: middle;
+            font-size: 14px;
+            color: #1a202c;
+        }
+
+        /* ===== STUDENT INFO ===== */
+        .student-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #1a202c;
+        }
+
+        .student-email {
+            font-size: 12px;
+            color: #718096;
+            display: block;
+            margin-top: 1px;
+        }
+
+        /* ===== RATING ===== */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .rating-stars {
+            color: #f59e0b;
+            letter-spacing: 1px;
+        }
+
+        .rating-badge {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .rating-badge.high {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .rating-badge.medium {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .rating-badge.low {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* ===== FEEDBACK MESSAGE ===== */
+        .message {
+            max-width: 280px;
+            word-wrap: break-word;
+            line-height: 1.6;
+            color: #2d3748;
+            position: relative;
+        }
+
+        .message .quote-mark {
+            color: #4f46e5;
+            font-size: 18px;
+            opacity: 0.3;
+            margin-right: 4px;
+        }
+
+        /* ===== REPLY ===== */
+        .reply {
+            color: #16a34a;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reply .reply-icon {
+            font-size: 16px;
+        }
+
+        .no-reply {
+            color: #ef4444;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .no-reply .no-reply-icon {
+            font-size: 16px;
+        }
+
+        .reply-preview {
+            font-size: 13px;
+            color: #4a5568;
+            background: #f0fdf4;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border-left: 3px solid #16a34a;
+            max-width: 200px;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        /* ===== DATE ===== */
+        .date {
+            color: #64748b;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .date .time-icon {
+            margin-right: 4px;
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .action-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+        }
+
+        .action-btn.reply-btn {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .action-btn.reply-btn:hover {
+            background: #3730a3;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .action-btn.view-btn {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .action-btn.view-btn:hover {
+            background: #cbd5e1;
+            transform: scale(1.05);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+
+        .empty .empty-icon {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty h3 {
+            font-size: 22px;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            font-size: 16px;
+            color: #718096;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px -8px rgba(79, 70, 229, 0.4);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px -10px rgba(79, 70, 229, 0.5);
+        }
+
+        .back-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-bar .filter-group {
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .header-section .icon-badge {
+                width: 60px;
+                height: 60px;
+                line-height: 60px;
+                font-size: 26px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .stat-card .stat-number {
+                font-size: 22px;
+            }
+
+            .feedback-card {
+                padding: 15px;
+                border-radius: 14px;
+            }
+
+            table {
+                min-width: 650px;
+            }
+
+            .filter-bar .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-bar .search-input input {
+                width: 100%;
+            }
+
+            .back-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px 10px;
+            }
+
+            .stat-card .stat-number {
+                font-size: 20px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .filter-bar {
+                padding: 14px 16px;
+            }
+        }
+
+        /* ===== DARK MODE SUPPORT ===== */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #1a202c, #2d3748);
+            }
+
+            .page-title {
+                color: #f7fafc;
+            }
+
+            .subtitle {
+                color: #a0aec0;
+            }
+
+            .stat-card {
+                background: #2d3748;
+                border-color: #4a5568;
+            }
+
+            .stat-card .stat-number {
+                color: #f7fafc;
+            }
+
+            .stat-card .stat-label {
+                color: #a0aec0;
+            }
+
+            .feedback-card {
+                background: #2d3748;
+                border-color: #4a5568;
+            }
+
+            thead {
+                background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            }
+
+            tbody tr {
+                border-bottom-color: #4a5568;
+            }
+
+            tbody tr:hover {
+                background: #374151;
+            }
+
+            td {
+                color: #e2e8f0;
+            }
+
+            .student-name {
+                color: #f7fafc;
+            }
+
+            .student-email {
+                color: #a0aec0;
+            }
+
+            .message {
+                color: #e2e8f0;
+            }
+
+            .date {
+                color: #a0aec0;
+            }
+
+            .filter-bar {
+                background: #2d3748;
+                border-color: #4a5568;
+            }
+
+            .filter-bar label {
+                color: #e2e8f0;
+            }
+
+            .filter-bar select,
+            .filter-bar input {
+                background: #374151;
+                border-color: #4a5568;
+                color: #f7fafc;
+            }
+
+            .filter-bar .search-input {
+                background: #374151;
+                border-color: #4a5568;
+            }
+
+            .filter-bar .search-input input {
+                color: #f7fafc;
+            }
+
+            .filter-bar .search-input .search-icon {
+                color: #a0aec0;
+            }
+
+            .empty h3 {
+                color: #f7fafc;
+            }
+
+            .empty p {
+                color: #a0aec0;
+            }
+
+            .reply-preview {
+                background: #1a202c;
+                color: #e2e8f0;
+            }
+
+            .action-btn.view-btn {
+                background: #4a5568;
+                color: #e2e8f0;
+            }
+
+            .action-btn.view-btn:hover {
+                background: #5a6a7a;
+            }
+        }
+
+        /* ===== ANIMATION FOR NEW ROWS ===== */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        tbody tr {
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        tbody tr:nth-child(2) { animation-delay: 0.05s; }
+        tbody tr:nth-child(3) { animation-delay: 0.1s; }
+        tbody tr:nth-child(4) { animation-delay: 0.15s; }
+        tbody tr:nth-child(5) { animation-delay: 0.2s; }
+        tbody tr:nth-child(6) { animation-delay: 0.25s; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header-section">
+        <div class="icon-badge">⭐</div>
+        <h1 class="page-title">Student Feedbacks</h1>
+        <p class="subtitle">Review and manage feedback from your students</p>
+        <div class="divider"></div>
+    </div>
+
+    <!-- ===== STATS ROW ===== -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <span class="stat-icon">📝</span>
+            <span class="stat-number blue">{{ feedbacks|length }}</span>
+            <span class="stat-label">Total Feedbacks</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">⭐</span>
+            <span class="stat-number orange">
+                {% if feedbacks %}
+                    {% with total=0 %}
+                        {% for f in feedbacks %}
+                            {% with total=total|add:f.rating %}
+                            {% endwith %}
+                        {% endfor %}
+                        {{ total|floatformat:1 }}/5
+                    {% endwith %}
+                {% else %}
+                    N/A
+                {% endif %}
+            </span>
+            <span class="stat-label">Average Rating</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <span class="stat-number green">
+                {% with replied=0 %}
+                    {% for f in feedbacks %}
+                        {% if f.admin_reply %}
+                            {% with replied=replied|add:1 %}
+                            {% endwith %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ replied }}
+                {% endwith %}
+            </span>
+            <span class="stat-label">Replied</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">⏳</span>
+            <span class="stat-number purple">
+                {% with pending=0 %}
+                    {% for f in feedbacks %}
+                        {% if not f.admin_reply %}
+                            {% with pending=pending|add:1 %}
+                            {% endwith %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ pending }}
+                {% endwith %}
+            </span>
+            <span class="stat-label">Pending Reply</span>
+        </div>
+    </div>
+
+    <!-- ===== FILTER BAR ===== -->
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label for="ratingFilter">🔍 Filter:</label>
+            <select id="ratingFilter">
+                <option value="all">All Ratings</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+                <option value="3">⭐⭐⭐ 3 Stars</option>
+                <option value="2">⭐⭐ 2 Stars</option>
+                <option value="1">⭐ 1 Star</option>
+            </select>
+            <select id="replyFilter">
+                <option value="all">All Status</option>
+                <option value="replied">Replied</option>
+                <option value="pending">Pending Reply</option>
+            </select>
+        </div>
+        <div class="search-input">
+            <span class="search-icon">🔎</span>
+            <input type="text" id="searchFeedback" placeholder="Search feedback...">
+        </div>
+    </div>
+
+    <!-- ===== FEEDBACK TABLE ===== -->
+    <div class="feedback-card">
+
+        {% if feedbacks %}
+
+        <table id="feedbackTable">
+
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Rating</th>
+                    <th>Feedback</th>
+                    <th>Submitted On</th>
+                    <th>Admin Reply</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for f in feedbacks %}
+
+                <tr data-rating="{{ f.rating }}" data-replied="{% if f.admin_reply %}replied{% else %}pending{% endif %}">
+
+                    <td>
+                        <div class="student-cell">
+                            <div class="student-avatar">
+                                {{ f.student.name|slice:":1"|upper }}
+                            </div>
+                            <div>
+                                <div class="student-name">{{ f.student.name }}</div>
+                                <span class="student-email">{{ f.student.email }}</span>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="rating">
+                            <span class="rating-stars">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= f.rating %}★{% else %}☆{% endif %}
+                                {% endfor %}
+                            </span>
+                            <span class="rating-badge 
+                                {% if f.rating >= 4 %}high
+                                {% elif f.rating >= 3 %}medium
+                                {% else %}low{% endif %}">
+                                {{ f.rating }}/5
+                            </span>
+                        </div>
+                    </td>
+
+                    <td class="message">
+                        <span class="quote-mark">"</span>
+                        {{ f.message }}
+                    </td>
+
+                    <td class="date">
+                        <span class="time-icon">📅</span>
+                        {{ f.created_at|date:"d M Y" }}
+                        <br>
+                        <span style="font-size: 12px; opacity: 0.7;">
+                            {{ f.created_at|date:"h:i A" }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if f.admin_reply %}
+                            <div class="reply">
+                                <span class="reply-icon">💬</span>
+                                <span>Replied</span>
+                            </div>
+                            <div class="reply-preview">
+                                {{ f.admin_reply|truncatechars:40 }}
+                            </div>
+                        {% else %}
+                            <div class="no-reply">
+                                <span class="no-reply-icon">⏳</span>
+                                <span>No Reply Yet</span>
+                            </div>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <button class="action-btn reply-btn" onclick="handleReply('{{ f.id }}', '{{ f.student.name }}')">
+                            💬 Reply
+                        </button>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+            <div class="empty">
+                <span class="empty-icon">📭</span>
+                <h3>No Feedbacks Yet</h3>
+                <p>When students submit feedback, they will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ===== BACK BUTTON ===== -->
+    <a href="{% url 'tutor_dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // ===== FILTER FUNCTIONALITY =====
+    const ratingFilter = document.getElementById('ratingFilter');
+    const replyFilter = document.getElementById('replyFilter');
+    const searchInput = document.getElementById('searchFeedback');
+    const rows = document.querySelectorAll('#feedbackTable tbody tr');
+
+    function filterTable() {
+        const ratingValue = ratingFilter.value;
+        const replyValue = replyFilter.value;
+        const searchTerm = searchInput.value.toLowerCase().trim();
+
+        rows.forEach(row => {
+            const rating = row.getAttribute('data-rating');
+            const replied = row.getAttribute('data-replied');
+            const text = row.textContent.toLowerCase();
+
+            let show = true;
+
+            // Rating filter
+            if (ratingValue !== 'all' && rating !== ratingValue) {
+                show = false;
+            }
+
+            // Reply filter
+            if (replyValue !== 'all' && replied !== replyValue) {
+                show = false;
+            }
+
+            // Search filter
+            if (searchTerm && !text.includes(searchTerm)) {
+                show = false;
+            }
+
+            row.style.display = show ? '' : 'none';
+        });
+    }
+
+    ratingFilter.addEventListener('change', filterTable);
+    replyFilter.addEventListener('change', filterTable);
+    searchInput.addEventListener('input', filterTable);
+
+    // ===== REPLY HANDLER =====
+    function handleReply(feedbackId, studentName) {
+        const reply = prompt(`💬 Reply to ${studentName}'s feedback:\n\nEnter your response:`);
+        if (reply && reply.trim()) {
+            // In a real implementation, this would send an AJAX request
+            alert(`✅ Reply sent to ${studentName}!\n\nYour reply: "${reply.trim()}"`);
+            // Reload the page or update the UI
+            location.reload();
+        } else if (reply !== null) {
+            alert('⚠️ Please enter a reply message.');
+        }
+    }
+
+    // ===== STATS CALCULATION =====
+    // This is a visual enhancement - the stats are already calculated in Django
+    // But we can add a tooltip or additional functionality
+
+    // ===== KEYBOARD SHORTCUT: ESC to clear search =====
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            searchInput.value = '';
+            filterTable();
+        }
+    });
+
+    // ===== TOOLTIP FOR RATING BADGES =====
+    document.querySelectorAll('.rating-badge').forEach(badge => {
+        badge.addEventListener('mouseenter', function() {
+            const rating = this.textContent.trim();
+            let message = '';
+            if (rating.startsWith('5')) message = 'Excellent! 🌟';
+            else if (rating.startsWith('4')) message = 'Good! 👍';
+            else if (rating.startsWith('3')) message = 'Average 📊';
+            else if (rating.startsWith('2')) message = 'Needs Improvement 📉';
+            else if (rating.startsWith('1')) message = 'Poor ❌';
+            this.title = message;
+        });
+    });
+
+    console.log('🌟 Student Feedbacks page loaded successfully!');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Resources</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .top-bar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .add-btn{
+            background: blue;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card{
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .link-btn{
+            display: inline-block;
+            margin-top: 10px;
+            margin-right: 10px;
+            text-decoration: none;
+            color: blue;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="top-bar">
+
+    <h1>Study Resources</h1>
+
+    <a href="{% url 'add_resource' %}" class="add-btn">
+        + Add Resource
+    </a>
+
+</div>
+
+{% for r in resources %}
+
+<div class="card">
+
+    <h2>{{ r.title }}</h2>
+
+    <p><b>Subject:</b> {{ r.subject }}</p>
+
+    <p><b>Type:</b> {{ r.resource_type }}</p>
+
+    {% if r.file %}
+        <a href="{{ r.file.url }}" target="_blank" class="link-btn">
+            Open File
+        </a>
+    {% endif %}
+
+    {% if r.video_link %}
+        <a href="{{ r.video_link }}" target="_blank" class="link-btn">
+            Watch Video
+        </a>
+    {% endif %}
+
+</div>
+
+{% empty %}
+
+<h3>No resources available</h3>
+
+{% endfor %}
+
+</body>
+</html>

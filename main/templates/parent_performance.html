@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent Performance</title>
+    <style>
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#f4f7fc;
+        }
+
+        .header{
+            background:#28a745;
+            color:white;
+            padding:25px;
+            text-align:center;
+        }
+
+        .container{
+            width:90%;
+            max-width:900px;
+            margin:auto;
+            padding:30px;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.08);
+            margin-bottom:20px;
+        }
+
+        .metric{
+            font-size:24px;
+            font-weight:bold;
+            color:#28a745;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 20px;
+            background:#2f80ed;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>📊 Student Performance</h2>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Student: {{ student.name }}</h3>
+        <p>Total Exams: <span class="metric">{{ total_exams }}</span></p>
+        <p>Average Score: <span class="metric">{{ average_score|floatformat:2 }}</span></p>
+    </div>
+
+    <a href="{% url 'parent_dashboard' %}" class="btn">
+        Back
+    </a>
+
+</div>
+
+</body>
+</html>

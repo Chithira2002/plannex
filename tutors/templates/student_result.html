@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Results · Dashboard</title>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f0f4fe 0%, #e6edf9 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 920px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ── header ── */
+        .page-header {
+            background: white;
+            padding: 32px 36px;
+            border-radius: 40px;
+            margin-bottom: 36px;
+            box-shadow: 0 16px 40px -12px rgba(18, 52, 106, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .page-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a2f5e;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .page-header h2 i {
+            background: linear-gradient(145deg, #2563eb, #1e4bb5);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.3);
+        }
+
+        .header-badge {
+            background: #eaf0fa;
+            padding: 8px 24px;
+            border-radius: 60px;
+            color: #1a3a7a;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* ── card ── */
+        .card {
+            background: white;
+            padding: 28px 32px;
+            margin-bottom: 18px;
+            border-radius: 28px;
+            box-shadow: 0 8px 28px -10px rgba(18, 52, 106, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.25s ease;
+            backdrop-filter: blur(2px);
+            background: rgba(255, 255, 255, 0.85);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px -16px rgba(18, 52, 106, 0.14);
+            background: white;
+            border-color: #cddefa;
+        }
+
+        .card-content {
+            flex: 2 1 280px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f244a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card-content h3 i {
+            color: #2563eb;
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .exam-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 32px;
+            margin: 8px 0 6px;
+        }
+
+        .exam-meta p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            color: #1d345c;
+            background: #f2f7ff;
+            padding: 6px 18px 6px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.01);
+        }
+
+        .exam-meta p i {
+            color: #2563eb;
+            width: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .marks-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .marks-badge i {
+            font-size: 1.1rem;
+        }
+
+        .high {
+            background: linear-gradient(145deg, #e3f5e9, #c8f0d6);
+            color: #0b6e3b;
+        }
+
+        .low {
+            background: linear-gradient(145deg, #fde8e8, #f8d0d0);
+            color: #a12828;
+        }
+
+        .medium {
+            background: linear-gradient(145deg, #fff3d6, #fde8bc);
+            color: #8a6300;
+        }
+
+        /* ── action button ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: linear-gradient(145deg, #2563eb, #1b4ab3);
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            border: none;
+            box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.25);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px -12px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(145deg, #3478f5, #1f56c9);
+            color: white;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1a3a7a;
+            box-shadow: none;
+            border: 1.5px solid #cddefa;
+            padding: 10px 26px;
+        }
+
+        .btn-outline:hover {
+            background: #f2f7ff;
+            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+            border-color: #2563eb;
+            color: #0f244a;
+        }
+
+        /* ── empty state ── */
+        .empty-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 60px 30px;
+            border-radius: 40px;
+            text-align: center;
+            border: 2px dashed #b7cbe5;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.02);
+        }
+
+        .empty-box i {
+            font-size: 3.8rem;
+            color: #8aa5d6;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .empty-box h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f3c88;
+            margin-bottom: 10px;
+        }
+
+        .empty-box p {
+            color: #3a507a;
+            font-size: 1.05rem;
+            opacity: 0.8;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px 22px;
+                border-radius: 28px;
+            }
+            .page-header h2 {
+                font-size: 1.6rem;
+                flex-wrap: wrap;
+            }
+            .card {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 22px 20px;
+            }
+            .card-content h3 {
+                font-size: 1.3rem;
+            }
+            .btn {
+                margin-top: 16px;
+                justify-content: center;
+                width: 100%;
+            }
+            .exam-meta {
+                gap: 12px;
+            }
+            .exam-meta p {
+                padding: 4px 14px;
+                font-size: 0.9rem;
+            }
+            .marks-badge {
+                font-size: 1rem;
+                padding: 6px 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 20px 12px; }
+            .page-header h2 { font-size: 1.3rem; }
+            .page-header h2 i { padding: 8px 12px; font-size: 1.2rem; }
+            .card { padding: 18px 16px; }
+            .exam-meta p { font-size: 0.8rem; }
+        }
+
+        /* extra polish */
+        .subject-tag {
+            background: #eaf0fa;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #1f3c88;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2>
+            <i class="fas fa-graduation-cap"></i>
+            Student Results
+        </h2>
+        <div class="header-badge">
+            <i class="fas fa-chart-line"></i>
+            <span id="resultCount">4</span> exams
+        </div>
+    </div>
+
+    <!-- Example exam cards (static simulation) -->
+
+    <!-- Exam 1: High marks -->
+    <div class="card">
+        <div class="card-content">
+            <h3>
+                <i class="fas fa-flask"></i>
+                Chemistry Final
+                <span class="subject-tag">Science</span>
+            </h3>
+            <div class="exam-meta">
+                <p><i class="fas fa-book-open"></i> Subject: Chemistry</p>
+                <p><i class="fas fa-star"></i> Total Marks: 95</p>
+                <p><i class="fas fa-calendar-alt"></i> 2026-06-15</p>
+            </div>
+            <span class="marks-badge high">
+                <i class="fas fa-check-circle"></i> Excellent
+            </span>
+        </div>
+        <a class="btn" href="#">
+            <i class="fas fa-arrow-right"></i> View Detailed Results
+        </a>
+    </div>
+
+    <!-- Exam 2: Low marks -->
+    <div class="card">
+        <div class="card-content">
+            <h3>
+                <i class="fas fa-calculator"></i>
+                Mathematics Midterm
+                <span class="subject-tag">Math</span>
+            </h3>
+            <div class="exam-meta">
+                <p><i class="fas fa-book-open"></i> Subject: Mathematics</p>
+                <p><i class="fas fa-star"></i> Total Marks: 48</p>
+                <p><i class="fas fa-calendar-alt"></i> 2026-06-10</p>
+            </div>
+            <span class="marks-badge low">
+                <i class="fas fa-exclamation-triangle"></i> Needs Improvement
+            </span>
+        </div>
+        <a class="btn" href="#">
+            <i class="fas fa-arrow-right"></i> View Detailed Results
+        </a>
+    </div>
+
+    <!-- Exam 3: Medium marks -->
+    <div class="card">
+        <div class="card-content">
+            <h3>
+                <i class="fas fa-microscope"></i>
+                Biology Lab Report
+                <span class="subject-tag">Science</span>
+            </h3>
+            <div class="exam-meta">
+                <p><i class="fas fa-book-open"></i> Subject: Biology</p>
+                <p><i class="fas fa-star"></i> Total Marks: 72</p>
+                <p><i class="fas fa-calendar-alt"></i> 2026-06-18</p>
+            </div>
+            <span class="marks-badge medium">
+                <i class="fas fa-minus-circle"></i> Satisfactory
+            </span>
+        </div>
+        <a class="btn" href="#">
+            <i class="fas fa-arrow-right"></i> View Detailed Results
+        </a>
+    </div>
+
+    <!-- Exam 4: High marks with extra -->
+    <div class="card">
+        <div class="card-content">
+            <h3>
+                <i class="fas fa-globe-americas"></i>
+                History Essay
+                <span class="subject-tag">Humanities</span>
+            </h3>
+            <div class="exam-meta">
+                <p><i class="fas fa-book-open"></i> Subject: History</p>
+                <p><i class="fas fa-star"></i> Total Marks: 88</p>
+                <p><i class="fas fa-calendar-alt"></i> 2026-06-22</p>
+            </div>
+            <span class="marks-badge high">
+                <i class="fas fa-check-circle"></i> Excellent
+            </span>
+        </div>
+        <a class="btn btn-outline" href="#">
+            <i class="fas fa-arrow-right"></i> View Detailed Results
+        </a>
+    </div>
+
+    <!-- (Uncomment to test empty state) -->
+    <!--
+    <div class="empty-box">
+        <i class="fas fa-inbox"></i>
+        <h3>📭 No Results Available</h3>
+        <p>No exam results have been published yet.</p>
+    </div>
+    -->
+
+    <!-- small script to update counter (optional) -->
+    <script>
+        (function() {
+            const cards = document.querySelectorAll('.card');
+            const badge = document.getElementById('resultCount');
+            if (badge && cards.length) {
+                badge.textContent = cards.length;
+            }
+        })();
+    </script>
+
+</div>
+
+</body>
+</html>

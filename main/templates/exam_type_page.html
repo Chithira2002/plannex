@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Exam Type Page</title>
+
+</head>
+
+<body>
+
+<h1>
+
+    {{ exam_type|title }} Exams
+
+</h1>
+
+{% if exams %}
+
+    {% for exam in exams %}
+
+        <div>
+
+            <h2>
+
+                {{ exam.exam_name }}
+
+            </h2>
+
+            <p>
+
+                {{ exam.subject }}
+
+            </p>
+
+            <p>
+
+                {{ exam.exam_date }}
+
+            </p>
+
+            <a href="/take-available-exam/{{ exam.id }}/">
+
+                Attend Exam
+
+            </a>
+
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>
+
+        No exams available.
+
+    </p>
+
+{% endif %}
+
+</body>
+</html>

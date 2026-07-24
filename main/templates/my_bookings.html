@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>My Bookings</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            margin:0;
+            padding:30px;
+            min-height:100vh;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        .header{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .header h2{
+            color:#667eea;
+            margin:0;
+        }
+
+        .booking-card{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            margin-bottom:20px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .booking-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .booking-card h3{
+            color:#667eea;
+            margin-bottom:15px;
+        }
+
+        .booking-card p{
+            font-size:16px;
+            color:#444;
+            margin:10px 0;
+        }
+
+        .status{
+            display:inline-block;
+            margin-top:10px;
+            padding:8px 15px;
+            border-radius:20px;
+            font-size:14px;
+            color:white;
+        }
+
+        .pending { background:#f39c12; }
+        .approved { background:#3498db; }
+        .cancelled { background:#e74c3c; }
+        .completed { background:#27ae60; }
+
+        .empty{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            text-align:center;
+            font-size:18px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:white;
+            text-decoration:none;
+            border-radius:8px;
+            color:#667eea;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h2>✅ My Bookings</h2>
+
+    </div>
+
+    {% for booking in bookings %}
+
+    <div class="booking-card">
+
+        <h3>👨‍🏫 {{ booking.slot.tutor.name }}</h3>
+
+        <p><strong>Role :</strong> {{ booking.slot.role }}</p>
+
+        <p><strong>Date :</strong> {{ booking.slot.date }}</p>
+
+        <p>
+            <strong>Time :</strong>
+            {{ booking.slot.start_time }} - {{ booking.slot.end_time }}
+        </p>
+
+        <span class="status {{ booking.status }}">
+            {{ booking.status|title }}
+        </span>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h3>No Bookings Found</h3>
+        <p>You have not booked any slots yet.</p>
+    </div>
+
+    {% endfor %}
+
+    <a href="/success/" class="back-btn">
+        ← Back To Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance · Plannex</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f5f0ff 0%, #e4d9f2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 32px 38px;
+            margin-bottom: 32px;
+            box-shadow: 0 16px 48px -16px rgba(80, 50, 140, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d1b42;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .page-header h1 i {
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 24px -8px rgba(106, 67, 179, 0.25);
+        }
+
+        .page-header .stats-badge {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .page-header .stats-badge span {
+            background: #f3edf9;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #3d2a6b;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .page-header .stats-badge span i {
+            color: #7c5cbf;
+            opacity: 0.6;
+        }
+
+        /* ===== STUDENT CARD ===== */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 28px 30px 30px;
+            margin-bottom: 28px;
+            border-radius: 28px;
+            box-shadow: 0 8px 28px -12px rgba(60, 30, 90, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: white;
+            box-shadow: 0 24px 52px -18px rgba(60, 30, 90, 0.12);
+            border-color: #dcc9f0;
+        }
+
+        .card .student-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .card .student-header .name-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .card .student-header .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            box-shadow: 0 6px 18px -8px rgba(106, 67, 179, 0.25);
+            flex-shrink: 0;
+        }
+
+        .card .student-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f1033;
+        }
+
+        .card .student-header .class-badge {
+            background: #ede4f7;
+            padding: 4px 18px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5d3a9e;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .card .section {
+            margin: 16px 0 18px;
+        }
+
+        .card .section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2d1b42;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card .section h3 i {
+            color: #7c5cbf;
+            opacity: 0.6;
+        }
+
+        .card .section .item-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+
+        .card .section .item-list .item {
+            background: #f8f4ff;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #2d1b42;
+            border: 1px solid #ede4f7;
+        }
+
+        .card .section .item-list .item .score {
+            font-weight: 700;
+            color: #5d3a9e;
+        }
+
+        .card .section .empty {
+            color: #9d81c7;
+            font-size: 0.9rem;
+            font-style: italic;
+            background: #f8f4ff;
+            padding: 6px 18px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* ===== CHART WRAPPER ===== */
+        .chart-wrapper {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 12px 8px 8px;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .chart-wrapper canvas {
+            width: 100% !important;
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 12px;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            padding: 14px 34px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 60px;
+            text-decoration: none;
+            color: #3d2a6b;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: 0.25s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+        }
+
+        .back-link:hover {
+            background: white;
+            box-shadow: 0 16px 32px -12px rgba(60, 30, 90, 0.15);
+            transform: translateY(-3px);
+            border-color: #c5b0de;
+        }
+
+        .back-link i {
+            font-size: 1rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 22px 20px;
+                border-radius: 24px;
+            }
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 20px 18px;
+                border-radius: 20px;
+            }
+            .card .student-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .card .student-header .name-group {
+                width: 100%;
+            }
+            .card .section .item-list {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .chart-wrapper {
+                padding: 6px 4px 4px;
+            }
+            .back-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body { padding: 16px 10px; }
+            .page-header { padding: 18px 16px; }
+            .page-header h1 { font-size: 1.2rem; }
+            .page-header h1 i { padding: 6px 10px; font-size: 1.2rem; }
+            .card { padding: 16px 14px; }
+            .card .student-header h2 { font-size: 1.1rem; }
+            .card .student-header .avatar { width: 44px; height: 44px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-chart-bar"></i>
+            Student Performance Dashboard
+        </h1>
+        <div class="stats-badge">
+            <span><i class="fas fa-users"></i> {{ student_data|length }} Students</span>
+            <span><i class="fas fa-chart-line"></i> Active</span>
+        </div>
+    </div>
+
+    <!-- ===== STUDENT CARDS ===== -->
+    {% for item in student_data %}
+
+    <div class="card" id="student-card-{{ forloop.counter }}">
+
+        <!-- Student Header -->
+        <div class="student-header">
+            <div class="name-group">
+                <div class="avatar">
+                    {{ item.student.name|slice:":1"|upper }}
+                </div>
+                <div>
+                    <h2>{{ item.student.name }}</h2>
+                </div>
+            </div>
+            <span class="class-badge">
+                <i class="fas fa-graduation-cap"></i>
+                {{ item.student.academic_class }}
+            </span>
+        </div>
+
+        <!-- Exam Results -->
+        <div class="section">
+            <h3><i class="fas fa-pencil-alt"></i> Exam Results</h3>
+            <div class="item-list">
+                {% for result in item.results %}
+                    <span class="item">
+                        {{ result.exam.title }}: <span class="score">{{ result.percentage }}%</span>
+                    </span>
+                {% empty %}
+                    <span class="empty">No results available</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Timetable -->
+        <div class="section">
+            <h3><i class="fas fa-calendar-alt"></i> Timetable</h3>
+            <div class="item-list">
+                {% for timetable in item.timetables %}
+                    <span class="item">{{ timetable.title }}</span>
+                {% empty %}
+                    <span class="empty">No timetable assigned</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Performance Graph -->
+        <div class="section">
+            <h3><i class="fas fa-chart-line"></i> Performance Graph</h3>
+            <div class="chart-wrapper">
+                <canvas id="chart{{ forloop.counter }}"></canvas>
+            </div>
+        </div>
+
+        <!-- ===== DATA INJECTION ===== -->
+        <script>
+        window["chartData{{ forloop.counter }}"] = {
+            labels: [
+                {% for label in item.labels %}
+                    "{{ label|escapejs }}"{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            ],
+            scores: [
+                {% for score in item.scores %}
+                    {{ score|default:0 }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            ]
+        };
+
+console.log(window["chartData{{ forloop.counter }}"]);
+</script>
+
+    </div>
+
+    {% endfor %}
+
+    <!-- ===== BACK BUTTON ===== -->
+    <a href="javascript:history.back()" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+</div>
+
+<!-- ===== CHART SCRIPT ===== -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Get all student cards
+        const cards = document.querySelectorAll('.card');
+
+        cards.forEach(function(card, index) {
+            const counter = index + 1;
+
+            // Get the chart data from the global object
+            const dataKey = 'chartData' + counter;
+            const chartData = window[dataKey];
+
+            if (!chartData) {
+                console.warn('No chart data found for card ' + counter);
+                return;
+            }
+
+            const labels = chartData.labels || [];
+            const scores = chartData.scores || [];
+
+            // Get canvas element
+            const canvas = document.getElementById('chart' + counter);
+            if (!canvas) {
+                console.warn('No canvas found for chart' + counter);
+                return;
+            }
+
+            // Check if data exists
+            if (scores.length === 0) {
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#b0a0c4';
+                ctx.font = '14px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('No data available', canvas.width / 2 || 200, canvas.height / 2 || 100);
+                return;
+            }
+
+            // Create gradient
+            const ctx = canvas.getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(124, 92, 191, 0.20)');
+            gradient.addColorStop(0.6, 'rgba(124, 92, 191, 0.05)');
+            gradient.addColorStop(1, 'rgba(124, 92, 191, 0.01)');
+
+            // Create chart
+            try {
+                new Chart(canvas, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Performance %',
+                            data: scores,
+                            borderColor: '#7c5cbf',
+                            backgroundColor: gradient,
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointBackgroundColor: '#5d3a9e',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 7,
+                            fill: true,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        aspectRatio: 2.5,
+                        plugins: {
+                            legend: {
+                                display: false,
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(255,255,255,0.9)',
+                                titleColor: '#1f1033',
+                                bodyColor: '#5d3a9e',
+                                borderColor: '#dcc9f0',
+                                borderWidth: 1,
+                                cornerRadius: 10,
+                                padding: 10,
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Score: ' + context.parsed.y + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                grid: {
+                                    color: 'rgba(0,0,0,0.04)',
+                                    drawBorder: false,
+                                },
+                                ticks: {
+                                    font: {
+                                        family: 'Inter, sans-serif',
+                                        size: 10,
+                                    },
+                                    color: '#8a7a9e',
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false,
+                                },
+                                ticks: {
+                                    font: {
+                                        family: 'Inter, sans-serif',
+                                        size: 10,
+                                    },
+                                    color: '#8a7a9e',
+                                    maxTicksLimit: 8,
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index',
+                        },
+                    }
+                });
+            } catch (err) {
+                console.error('Error creating chart for card ' + counter, err);
+            }
+        });
+
+    });
+</script>
+
+</body>
+</html>

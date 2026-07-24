@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reply Feedback</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    padding:40px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.title{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1e293b;
+}
+
+.feedback-box{
+    background:#eef2ff;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.feedback-item{
+    margin-bottom:15px;
+}
+
+.rating{
+    color:#f59e0b;
+    font-weight:600;
+}
+
+.message{
+    margin-top:10px;
+    line-height:1.7;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+textarea{
+    width:100%;
+    min-height:180px;
+    padding:15px;
+    border:1px solid #dbeafe;
+    border-radius:12px;
+    resize:none;
+    font-size:15px;
+}
+
+.btn-group{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    padding:12px 24px;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.submit-btn{
+    background:#4f46e5;
+    color:white;
+}
+
+.back-btn{
+    background:#e2e8f0;
+    color:#1e293b;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+
+<div class="card">
+
+    <h2 class="title">
+        💬 Reply To Student Feedback
+    </h2>
+
+    <div class="feedback-box">
+
+        <div class="feedback-item">
+            <strong>Student:</strong>
+            {{ feedback.student.name }}
+        </div>
+
+        <div class="feedback-item">
+            <strong>Rating:</strong>
+            <span class="rating">
+                ⭐ {{ feedback.rating }}/5
+            </span>
+        </div>
+
+        <div class="feedback-item">
+            <strong>Feedback:</strong>
+
+            <div class="message">
+                {{ feedback.message }}
+            </div>
+        </div>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>
+            Admin Reply
+        </label>
+
+        <textarea
+            name="admin_reply"
+            required>{% if feedback.admin_reply %}{{ feedback.admin_reply }}{% endif %}</textarea>
+
+        <div class="btn-group">
+
+            <button
+                type="submit"
+                class="btn submit-btn">
+                Send Reply
+            </button>
+
+            <a
+                href="{% url 'reply_feedback_list' %}"
+                class="btn back-btn">
+                ← Back
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Answer Sheet</title>
+    <style>
+        body { font-family: Arial; background:#f4f4f4; padding:20px; }
+        .box { background:white; padding:15px; margin-bottom:10px; border-radius:8px; }
+    </style>
+</head>
+<body>
+
+<h2>Submitted Answer Sheet</h2>
+
+<p>Status: <b>{{ attempt.status }}</b></p>
+
+{% for ans in answers %}
+<div class="box">
+    <p><b>Question:</b> {{ ans.question.question_text }}</p>
+    <p><b>Your Answer:</b> {{ ans.student_answer }}</p>
+    <!-- <p><b>Marks:</b> {{ ans.marks_obtained }}</p> -->
+     <p><b>Marks:</b> {{ ans.marks }}</p>
+</div>
+{% endfor %}
+
+{% if attempt.status == "submitted" %}
+<p style="color:orange;">Waiting for tutor evaluation...</p>
+{% endif %}
+
+{% if attempt.status == "evaluated" and attempt.result %}
+<a href="{% url 'student_result' attempt.result.id %}">
+    <button style="padding:10px; background:blue; color:white;">
+        View Result
+    </button>
+</a>
+{% endif %}
+
+</body>
+</html>

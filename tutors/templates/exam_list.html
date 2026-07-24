@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam List · Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f0f4fe 0%, #e6edf9 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ── header ── */
+        .page-header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 28px 34px;
+            border-radius: 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 16px 40px -12px rgba(18, 52, 106, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f244a;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .page-header h1 i {
+            color: #2563eb;
+            font-size: 1.8rem;
+            opacity: 0.8;
+        }
+
+        .page-header .header-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 26px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #2563eb, #1b4ab3);
+            color: white;
+            box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px -12px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(145deg, #3478f5, #1f56c9);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1a3a7a;
+            border: 1.5px solid #cddefa;
+        }
+
+        .btn-outline:hover {
+            background: #f2f7ff;
+            border-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(145deg, #198754, #146c43);
+            color: white;
+            box-shadow: 0 8px 20px -10px rgba(25, 135, 84, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px -12px rgba(25, 135, 84, 0.4);
+            background: linear-gradient(145deg, #1f9d5f, #157a4a);
+        }
+
+        /* ── stats bar ── */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 16px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: 0.2s;
+        }
+
+        .stat-item:hover {
+            background: white;
+            border-color: #cddefa;
+        }
+
+        .stat-item .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: #eaf0fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #2563eb;
+        }
+
+        .stat-item .stat-info .number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f244a;
+            line-height: 1.2;
+        }
+
+        .stat-item .stat-info .label {
+            font-size: 0.75rem;
+            color: #6b7f9e;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── table wrapper ── */
+        .table-wrapper {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.04);
+        }
+
+        .table-wrapper .table-header {
+            padding: 18px 28px;
+            border-bottom: 1px solid #f0edf8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .table-wrapper .table-header .table-title {
+            font-weight: 600;
+            color: #1a3a7a;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-wrapper .table-header .table-title i {
+            color: #2563eb;
+            opacity: 0.6;
+        }
+
+        .table-wrapper .table-header .record-count {
+            background: #eaf0fa;
+            padding: 4px 18px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1a3a7a;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            padding: 0 4px 4px 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: #f8faff;
+        }
+
+        thead th {
+            padding: 16px 24px;
+            text-align: left;
+            font-weight: 600;
+            color: #1a3a7a;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #eef3fa;
+            white-space: nowrap;
+        }
+
+        thead th i {
+            margin-right: 6px;
+            color: #2563eb;
+            opacity: 0.5;
+        }
+
+        tbody tr {
+            transition: 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        tbody td {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f0edf8;
+            color: #1d345c;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .exam-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eaf0fa;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #1a3a7a;
+        }
+
+        .exam-badge i {
+            color: #2563eb;
+            font-size: 0.7rem;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            background: #f3edf9;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #5d3a9e;
+        }
+
+        .class-tag {
+            display: inline-block;
+            background: #e3f5e9;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #0b6e3b;
+        }
+
+        .date-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            color: #1d345c;
+        }
+
+        .date-tag i {
+            color: #6b7f9e;
+            font-size: 0.85rem;
+        }
+
+        .empty-state {
+            padding: 50px 30px;
+            text-align: center;
+            color: #6b7f9e;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #b7cbe5;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.4rem;
+            color: #1a3a7a;
+            margin-bottom: 6px;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px 20px;
+                border-radius: 24px;
+            }
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            .page-header .header-actions {
+                flex-direction: column;
+            }
+            .btn {
+                justify-content: center;
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-item {
+                padding: 14px 16px;
+            }
+            .stat-item .stat-info .number {
+                font-size: 1.2rem;
+            }
+            .table-wrapper .table-header {
+                padding: 14px 18px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            thead th, tbody td {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 16px 10px; }
+            .page-header { padding: 16px 14px; }
+            .page-header h1 { font-size: 1.2rem; }
+            .page-header h1 i { font-size: 1.2rem; }
+            .stats-bar { grid-template-columns: 1fr; }
+            .stat-item { padding: 12px 14px; }
+            thead th, tbody td { padding: 10px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-pencil-alt"></i>
+            My Exams
+        </h1>
+        <div class="header-actions">
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i> New Exam
+            </a>
+            <a href="#" class="btn btn-outline">
+                <i class="fas fa-download"></i> Export
+            </a>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+            <div class="stat-info">
+                <div class="number">{{ exams|length }}</div>
+                <div class="label">Total Exams</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+            <div class="stat-info">
+                <div class="number">{{ exams|length|default:"0" }}</div>
+                <div class="label">Subjects</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+                <div class="number">{{ exams|length|default:"0" }}</div>
+                <div class="label">Classes</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="stat-info">
+                <div class="number">{{ exams|length|default:"0" }}</div>
+                <div class="label">Upcoming</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+        <div class="table-header">
+            <span class="table-title">
+                <i class="fas fa-list-ul"></i> Exam List
+            </span>
+            <span class="record-count">{{ exams|length }} records</span>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-file-signature"></i> Exam</th>
+                        <th><i class="fas fa-book"></i> Subject</th>
+                        <th><i class="fas fa-users"></i> Class</th>
+                        <th><i class="fas fa-calendar-day"></i> Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exam in exams %}
+                    <tr>
+                        <td>
+                            <span class="exam-badge">
+                                <i class="fas fa-check-circle"></i>
+                                {{ exam.exam_name }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="subject-tag">
+                                <i class="fas fa-tag" style="margin-right:4px; opacity:0.5;"></i>
+                                {{ exam.subject }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="class-tag">
+                                <i class="fas fa-graduation-cap" style="margin-right:4px; opacity:0.5;"></i>
+                                {{ exam.academic_class }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="date-tag">
+                                <i class="far fa-calendar-alt"></i>
+                                {{ exam.exam_date }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <h3>No Exams Found</h3>
+                                <p>Create your first exam to get started.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

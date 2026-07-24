@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:linear-gradient(135deg,#0f172a,#1e293b);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:400px;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:10px;
+            color:#0f172a;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:gray;
+            margin-bottom:30px;
+        }
+
+        input{
+            width:100%;
+            padding:15px;
+            margin-bottom:20px;
+            border:1px solid #cbd5e1;
+            border-radius:10px;
+            font-size:16px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#2563eb;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            background:#0f172a;
+            color:white;
+            font-size:16px;
+            border-radius:10px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1e293b;
+        }
+
+        .register-link{
+            margin-top:20px;
+            text-align:center;
+        }
+
+        .register-link a{
+            text-decoration:none;
+            color:#2563eb;
+            font-weight:bold;
+        }
+
+        .messages{
+            margin-bottom:20px;
+        }
+
+        .messages p{
+            background:#fee2e2;
+            color:#991b1b;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:10px;
+            text-align:center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>🛡️ Admin Login</h2>
+
+        <p class="subtitle">
+            Access the PLANNEX admin dashboard
+        </p>
+
+        <!-- MESSAGES -->
+
+       {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    {% if 'admin' in message.tags %}
+                        <p>{{ message }}</p>
+                     {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input 
+                type="email" 
+                name="email" 
+                placeholder="Enter Email"
+                required
+            >
+
+            <input 
+                type="password" 
+                name="password" 
+                placeholder="Enter Password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <!-- REGISTER LINK -->
+
+        <div class="register-link">
+
+            <a href="{% url 'admin_register' %}">
+                Create New Admin Account
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

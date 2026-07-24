@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plannex - Tutor Login</title>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.05) 0%, transparent 60%);
+            animation: floatBg 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, -2%) rotate(2deg); }
+            66% { transform: translate(-2%, 2%) rotate(-2deg); }
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 45px 45px 40px;
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 60px -20px rgba(0, 0, 0, 0.4),
+                0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeUp 0.6s ease forwards;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.35);
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: rotate(-10deg) scale(1.05);
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            margin: 0 0 4px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== ERROR MESSAGE ===== */
+        .error {
+            background: linear-gradient(135deg, #fff5f5, #fed7d7);
+            color: #c53030;
+            padding: 14px 18px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 22px;
+            font-weight: 500;
+            border-left: 4px solid #fc8181;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: shake 0.5s ease;
+        }
+
+        .error .error-icon {
+            font-size: 20px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* ===== FORM ===== */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-box {
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 6px;
+            color: #2d3748;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .input-box label .label-icon {
+            margin-right: 6px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #f7fafc;
+            transition: all 0.25s ease;
+            color: #1a202c;
+            outline: none;
+            box-sizing: border-box;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .input-box input::placeholder {
+            color: #a0aec0;
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        .input-box input:focus {
+            border-color: #667eea;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+            transform: scale(1.01);
+        }
+
+        .input-box .input-hint {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        /* ===== PASSWORD TOGGLE ===== */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 50px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            color: #a0aec0;
+            transition: color 0.2s ease;
+            z-index: 2;
+        }
+
+        .toggle-password:hover {
+            color: #667eea;
+        }
+
+        /* ===== REMEMBER ME ===== */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 6px 0 16px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #4a5568;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .forgot-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        /* ===== BUTTON ===== */
+        button[type="submit"] {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px -8px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.6s ease;
+        }
+
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 18px 35px -10px rgba(102, 126, 234, 0.5);
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.97);
+        }
+
+        button[type="submit"] .icon {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        /* ===== LINKS ===== */
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 15px;
+            color: #4a5568;
+        }
+
+        .register-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .register-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+            margin-top: 14px;
+            color: #718096;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .back-link:hover {
+            color: #667eea;
+        }
+
+        /* ===== FEATURE BOX ===== */
+        .feature-box {
+            margin-top: 22px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            padding: 14px 20px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 13px;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .feature-box .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .feature-box .feature-item .fi {
+            font-size: 16px;
+        }
+
+        /* ===== LOADING STATE ===== */
+        button.loading {
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        button.loading .icon {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 30px 22px 30px;
+                border-radius: 22px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+                line-height: 60px;
+                font-size: 26px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .input-box input {
+                padding: 12px 14px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+
+            button[type="submit"] {
+                padding: 14px 18px;
+                font-size: 16px;
+                border-radius: 30px;
+            }
+
+            .form-options {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .feature-box {
+                flex-direction: column;
+                gap: 6px;
+                padding: 12px 16px;
+            }
+
+            .feature-box .feature-item {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 24px 16px 26px;
+                border-radius: 18px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                font-size: 22px;
+            }
+        }
+
+        /* ===== DARK MODE SUPPORT ===== */
+        @media (prefers-color-scheme: dark) {
+            .container {
+                background: rgba(26, 32, 44, 0.95);
+            }
+
+            h2 {
+                color: #f7fafc;
+            }
+
+            .subtitle {
+                color: #a0aec0;
+            }
+
+            .input-box label {
+                color: #e2e8f0;
+            }
+
+            .input-box input {
+                background: #2d3748;
+                border-color: #4a5568;
+                color: #f7fafc;
+            }
+
+            .input-box input::placeholder {
+                color: #718096;
+            }
+
+            .input-box input:focus {
+                background: #2d3748;
+                border-color: #667eea;
+            }
+
+            .form-options .remember-me {
+                color: #e2e8f0;
+            }
+
+            .register-link {
+                color: #a0aec0;
+            }
+
+            .feature-box {
+                background: #2d3748;
+                border-color: #4a5568;
+                color: #a0aec0;
+            }
+
+            .back-link {
+                color: #a0aec0;
+            }
+
+            .back-link:hover {
+                color: #667eea;
+            }
+
+            .error {
+                background: linear-gradient(135deg, #2d3748, #4a5568);
+                color: #fc8181;
+            }
+
+            .toggle-password {
+                color: #718096;
+            }
+
+            .toggle-password:hover {
+                color: #667eea;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="logo-icon">👨‍🏫</div>
+            <h2>Tutor Login</h2>
+            <p class="subtitle">Access your teaching dashboard and manage students</p>
+            <div class="divider"></div>
+        </div>
+
+        <!-- ===== ERROR MESSAGE ===== -->
+        {% if error %}
+        <div class="error">
+            <span class="error-icon">⚠️</span>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <!-- ===== FORM ===== -->
+        <form method="POST" id="loginForm">
+            {% csrf_token %}
+
+            <!-- Email -->
+            <div class="input-box">
+                <label for="email">
+                    <span class="label-icon">📧</span> Email Address
+                </label>
+                <input 
+                    id="email"
+                    type="email" 
+                    name="email" 
+                    placeholder="tutor@plannex.com"
+                    required
+                    autocomplete="email"
+                >
+                <div class="input-hint">Enter your registered email</div>
+            </div>
+
+            <!-- Password -->
+            <div class="input-box">
+                <label for="password">
+                    <span class="label-icon">🔒</span> Password
+                </label>
+                <div class="password-wrapper">
+                    <input 
+                        id="password"
+                        type="password" 
+                        name="password" 
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                    <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+                        👁️
+                    </button>
+                </div>
+                <div class="input-hint">Minimum 8 characters</div>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember" id="remember">
+                    Remember me
+                </label>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="loginBtn">
+                <span class="icon">🚀</span> Login
+            </button>
+
+        </form>
+
+        <!-- ===== REGISTER LINK ===== -->
+        <div class="register-link">
+            New Tutor? 
+            <a href="{% url 'tutor_register' %}">Register Now</a>
+            <span style="color: #a0aec0; margin: 0 4px;">•</span>
+            <a href="#" style="font-weight: 400;">Learn More</a>
+        </div>
+
+        <!-- ===== BACK LINK ===== -->
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+        <!-- ===== FEATURE BOX ===== -->
+        <div class="feature-box">
+            <span class="feature-item">
+                <span class="fi">👨‍🏫</span> Class Management
+            </span>
+            <span class="feature-item">
+                <span class="fi">📊</span> Analytics
+            </span>
+            <span class="feature-item">
+                <span class="fi">📚</span> Student Tracking
+            </span>
+            <span class="feature-item">
+                <span class="fi">⭐</span> Reviews
+            </span>
+        </div>
+
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            // ===== PASSWORD TOGGLE =====
+            const toggleBtn = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+
+            toggleBtn.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+                this.style.color = type === 'password' ? '#a0aec0' : '#667eea';
+            });
+
+            // ===== AUTO-FOCUS =====
+            const emailInput = document.getElementById('email');
+            if (emailInput) {
+                emailInput.focus();
+            }
+
+            // ===== LOADING STATE ON SUBMIT =====
+            const form = document.getElementById('loginForm');
+            const loginBtn = document.getElementById('loginBtn');
+
+            form.addEventListener('submit', function(e) {
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value.trim();
+
+                if (email && password) {
+                    loginBtn.classList.add('loading');
+                    loginBtn.innerHTML = '<span class="icon">⏳</span> Logging in...';
+                    loginBtn.disabled = true;
+                }
+            });
+
+            // ===== REMEMBER ME - SAVE EMAIL (optional enhancement) =====
+            const rememberCheck = document.getElementById('remember');
+            
+            // If there's a stored email, auto-fill it
+            const savedEmail = localStorage.getItem('tutorEmail');
+            if (savedEmail) {
+                emailInput.value = savedEmail;
+                rememberCheck.checked = true;
+            }
+
+            // Save email when form submits with remember checked
+            form.addEventListener('submit', function() {
+                if (rememberCheck.checked) {
+                    localStorage.setItem('tutorEmail', emailInput.value);
+                } else {
+                    localStorage.removeItem('tutorEmail');
+                }
+            });
+
+            // ===== ENTER KEY SUPPORT =====
+            passwordInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    form.dispatchEvent(new Event('submit'));
+                }
+            });
+
+            // ===== FORGOT PASSWORD PLACEHOLDER =====
+            const forgotLink = document.querySelector('.forgot-link');
+            forgotLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('📧 Password reset link will be sent to your registered email address.');
+            });
+
+            // ===== REGISTER NOW PLACEHOLDER =====
+            const registerLink = document.querySelector('.register-link a');
+            // Note: The register link uses Django URL template tag, so it's already set
+
+        })();
+    </script>
+
+</body>
+</html>

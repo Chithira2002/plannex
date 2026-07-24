@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attend Exam</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:30px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        .question{
+            margin-bottom:30px;
+        }
+
+        .btn{
+            padding:10px 20px;
+            background:#667eea;
+            color:white;
+            border:none;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ exam.exam_name }}</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% for question in questions %}
+
+        <div class="question">
+
+            <h3>
+                {{ forloop.counter }}.
+                {{ question.question }}
+            </h3>
+
+            {% if question.question_type == 'mcq' %}
+
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="{{ question.option1 }}">
+                {{ question.option1 }}
+
+                <br><br>
+
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="{{ question.option2 }}">
+                {{ question.option2 }}
+
+                <br><br>
+
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="{{ question.option3 }}">
+                {{ question.option3 }}
+
+                <br><br>
+
+                <input type="radio"
+                       name="question_{{ question.id }}"
+                       value="{{ question.option4 }}">
+                {{ question.option4 }}
+
+            {% else %}
+
+                <textarea
+                    name="question_{{ question.id }}"
+                    rows="4"
+                    style="width:100%;">
+                </textarea>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        <button type="submit" class="btn">
+            Submit Exam
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

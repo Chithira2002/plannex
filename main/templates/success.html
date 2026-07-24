@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plannex Dashboard</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #080007 0%, #080306db 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 32px 40px;
+            margin-bottom: 32px;
+            text-align: center;
+            box-shadow: 0 16px 48px -16px rgba(80, 50, 140, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: "📚";
+            font-size: 7rem;
+            opacity: 0.03;
+            position: absolute;
+            right: -10px;
+            bottom: -30px;
+            transform: rotate(12deg);
+            pointer-events: none;
+        }
+
+        .header:hover {
+            transform: translateY(-2px);
+        }
+
+        .header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2d1b42;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .header h2 i {
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 24px -8px rgba(106, 67, 179, 0.25);
+        }
+
+        .welcome-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1f1033;
+            margin-top: 8px;
+        }
+
+        .welcome-text span {
+            color: #7c5cbf;
+            font-weight: 700;
+            background: #ede4f7;
+            padding: 2px 18px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .header p {
+            color: #5f4a7a;
+            font-size: 1rem;
+            margin-top: 6px;
+            opacity: 0.7;
+            font-weight: 400;
+        }
+
+        .header .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e3f5e9;
+            color: #0b6e3b;
+            padding: 4px 20px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* ===== GRID ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 28px 26px 26px;
+            box-shadow: 0 8px 28px -12px rgba(60, 30, 90, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: white;
+            box-shadow: 0 24px 52px -18px rgba(60, 30, 90, 0.14);
+            border-color: #dcc9f0;
+        }
+
+        .card .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #ede4f7, #dfd2ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #5d3a9e;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+
+        .card:hover .card-icon {
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f1033;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            color: #5f4a7a;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            flex: 1;
+            opacity: 0.8;
+        }
+
+        .card .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        /* ===== SUBSCRIPTION CARD SPECIAL STYLES ===== */
+        .card.subscription-card {
+            background: linear-gradient(145deg, rgba(124, 92, 191, 0.12), rgba(93, 58, 158, 0.08));
+            border: 2px solid rgba(124, 92, 191, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card.subscription-card::before {
+            content: "⭐";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 4rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .card.subscription-card:hover {
+            border-color: #7c5cbf;
+            background: rgba(124, 92, 191, 0.15);
+        }
+
+        .card.subscription-card .card-icon {
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+        }
+
+        .subscription-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin: 8px 0 14px 0;
+        }
+
+        .subscription-status.active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .subscription-status.expired {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .subscription-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .subscription-details-mini {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-top: 1px solid rgba(124, 92, 191, 0.15);
+            border-bottom: 1px solid rgba(124, 92, 191, 0.15);
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .subscription-details-mini .label {
+            color: #5f4a7a;
+            opacity: 0.7;
+        }
+
+        .subscription-details-mini .value {
+            font-weight: 600;
+            color: #1f1033;
+        }
+
+        .subscription-details-mini .value.price {
+            color: #7c5cbf;
+        }
+
+        .subscription-details-mini .value.expiry {
+            color: #f59e0b;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            letter-spacing: 0.3px;
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            box-shadow: 0 6px 18px -8px rgba(106, 67, 179, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 28px -12px rgba(106, 67, 179, 0.35);
+            background: linear-gradient(145deg, #8a6fd0, #6a47b0);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #dcc9f0;
+            color: #3d2a6b;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #f3edf9;
+            border-color: #7c5cbf;
+            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-success {
+            background: linear-gradient(145deg, #3ecf8e, #27ae60);
+            box-shadow: 0 6px 18px -8px rgba(46, 204, 113, 0.25);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 12px 28px -12px rgba(46, 204, 113, 0.35);
+            background: linear-gradient(145deg, #4ade94, #2ecc71);
+        }
+
+        .btn-warning {
+            background: linear-gradient(145deg, #f5b342, #f39c12);
+            color: #1f1033;
+            box-shadow: 0 6px 18px -8px rgba(243, 156, 18, 0.25);
+        }
+
+        .btn-warning:hover {
+            box-shadow: 0 12px 28px -12px rgba(243, 156, 18, 0.35);
+            background: linear-gradient(145deg, #f7c04a, #f1a82a);
+        }
+
+        .btn-danger {
+            background: linear-gradient(145deg, #f08080, #e74c3c);
+            box-shadow: 0 6px 18px -8px rgba(231, 76, 60, 0.25);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 12px 28px -12px rgba(231, 76, 60, 0.35);
+            background: linear-gradient(145deg, #f08a7a, #e06050);
+        }
+
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 0.8rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== CHAT CARDS ===== */
+        .chat-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 24px 26px 26px;
+            box-shadow: 0 8px 28px -12px rgba(60, 30, 90, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .chat-card:hover {
+            transform: translateY(-6px);
+            background: white;
+            box-shadow: 0 24px 52px -18px rgba(60, 30, 90, 0.14);
+            border-color: #dcc9f0;
+        }
+
+        .chat-card .tutor-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #7c5cbf, #5d3a9e);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 20px -8px rgba(106, 67, 179, 0.25);
+        }
+
+        .chat-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1f1033;
+            margin-bottom: 4px;
+        }
+
+        .chat-card .tutor-sub {
+            color: #5f4a7a;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 14px;
+        }
+
+        /* ===== LOGOUT BUTTON ===== */
+        .logout-section {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 60px;
+            text-decoration: none;
+            color: #3d2a6b;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: 0.25s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+        }
+
+        .logout-btn:hover {
+            background: white;
+            box-shadow: 0 16px 32px -12px rgba(60, 30, 90, 0.15);
+            transform: translateY(-3px);
+            border-color: #c5b0de;
+        }
+
+        .logout-btn i {
+            font-size: 1.1rem;
+            color: #e74c3c;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            padding: 16px;
+            color: #6b5a7e;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body { padding: 20px 14px; }
+            .header { padding: 24px 20px; border-radius: 24px; }
+            .header h2 { font-size: 1.6rem; }
+            .welcome-text { font-size: 1.3rem; }
+            .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .card { padding: 22px 18px; }
+            .chat-card { padding: 20px 18px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 14px 10px; }
+            .header { padding: 18px 16px; border-radius: 20px; }
+            .header h2 { font-size: 1.3rem; }
+            .header h2 i { padding: 6px 12px; font-size: 1.2rem; }
+            .welcome-text { font-size: 1.1rem; }
+            .grid { grid-template-columns: 1fr; gap: 14px; }
+            .card { padding: 18px 16px; border-radius: 18px; }
+            .chat-card { padding: 16px 14px; }
+            .btn { padding: 8px 16px; font-size: 0.8rem; }
+            .logout-btn { padding: 12px 24px; font-size: 0.9rem; }
+            .card .card-icon { width: 44px; height: 44px; font-size: 1.3rem; }
+            .subscription-details-mini {
+                flex-direction: column;
+                gap: 6px;
+                align-items: center;
+            }
+        }
+
+        /* ===== ALERT ===== */
+        .alert {
+            background: #fde8e8;
+            color: #a12828;
+            padding: 14px 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid #e74c3c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f3f1f5;
+            margin: 32px 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #e8e6ed;
+            opacity: 0.6;
+        }
+
+        .section-title .badge {
+            background: #ede4f7;
+            padding: 2px 16px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #5d3a9e;
+        }
+
+        /* ============================================ */
+        /* ===== IMPROVED NOTIFICATION STYLES ===== */
+        /* ============================================ */
+
+        /* Notification Container */
+        #notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 500px;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        /* Individual Notification - LARGER */
+        .notification {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px 28px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2), 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            pointer-events: auto;
+            position: relative;
+            overflow: hidden;
+            animation: notificationSlideIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform-origin: top right;
+            min-width: 350px;
+            min-height: 100px;
+        }
+
+        /* Slide In Animation - Smoother */
+        @keyframes notificationSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(120px) scale(0.85);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        /* Slide Out Animation */
+        @keyframes notificationSlideOut {
+            0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(120px) scale(0.85);
+            }
+        }
+
+        .notification.closing {
+            animation: notificationSlideOut 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Notification Types with thicker borders */
+        .notification-info {
+            border-left: 6px solid #7c5cbf;
+        }
+
+        .notification-success {
+            border-left: 6px solid #27ae60;
+        }
+
+        .notification-warning {
+            border-left: 6px solid #f39c12;
+        }
+
+        .notification-error {
+            border-left: 6px solid #e74c3c;
+        }
+
+        /* Notification Icon - LARGER */
+        .notification-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-right: 18px;
+            animation: iconPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+        }
+
+        @keyframes iconPop {
+            0% {
+                transform: scale(0) rotate(-30deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .notification-info .notification-icon {
+            background: linear-gradient(145deg, #ede4f7, #dfd2ef);
+            color: #5d3a9e;
+        }
+
+        .notification-success .notification-icon {
+            background: linear-gradient(145deg, #d4edda, #b7e4c7);
+            color: #155724;
+        }
+
+        .notification-warning .notification-icon {
+            background: linear-gradient(145deg, #fff3cd, #ffeaa7);
+            color: #856404;
+        }
+
+        .notification-error .notification-icon {
+            background: linear-gradient(145deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        /* Notification Content - LARGER TEXT */
+        .notification-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .notification-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #1f1033;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification-message {
+            font-size: 1rem;
+            color: #5f4a7a;
+            line-height: 1.6;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 6px;
+            opacity: 0.8;
+        }
+
+        /* Close Button - LARGER */
+        .notification-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 6px;
+            transition: 0.3s;
+            pointer-events: auto;
+            opacity: 0.6;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-close:hover {
+            color: #e74c3c;
+            opacity: 1;
+            transform: rotate(90deg) scale(1.1);
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        /* Notification Layout */
+        .notification-body {
+            display: flex;
+            align-items: flex-start;
+            padding-right: 40px;
+        }
+
+        /* Attract Attention - Stronger Pulse & Glow */
+        .notification.attract {
+            animation: attractAttention 1.2s ease 3;
+            border-color: #7c5cbf;
+            box-shadow: 0 0 60px rgba(124, 92, 191, 0.4), 0 25px 70px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes attractAttention {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 60px rgba(124, 92, 191, 0.4), 0 25px 70px rgba(0, 0, 0, 0.2);
+            }
+            25% {
+                transform: scale(1.04) rotate(-1.5deg);
+                box-shadow: 0 0 80px rgba(124, 92, 191, 0.6), 0 30px 80px rgba(0, 0, 0, 0.25);
+            }
+            50% {
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 60px rgba(124, 92, 191, 0.4), 0 25px 70px rgba(0, 0, 0, 0.2);
+            }
+            75% {
+                transform: scale(1.04) rotate(1.5deg);
+                box-shadow: 0 0 80px rgba(124, 92, 191, 0.6), 0 30px 80px rgba(0, 0, 0, 0.25);
+            }
+        }
+
+        /* Glow Ring Animation for Attraction - STRONGER */
+        .notification .glow-ring {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 22px;
+            border: 3px solid transparent;
+            animation: glowPulse 1.5s ease infinite;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .notification.attract .glow-ring {
+            opacity: 1;
+            border-color: rgba(124, 92, 191, 0.7);
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(124, 92, 191, 0.2);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+                box-shadow: 0 0 60px rgba(124, 92, 191, 0.4);
+            }
+        }
+
+        /* Shake Effect - STRONGER */
+        .notification.shake {
+            animation: shake 0.9s ease 2;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-15px); }
+            20% { transform: translateX(15px); }
+            30% { transform: translateX(-12px); }
+            40% { transform: translateX(12px); }
+            50% { transform: translateX(-10px); }
+            60% { transform: translateX(10px); }
+            70% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+            90% { transform: translateX(-4px); }
+        }
+
+        /* Confetti-like particle burst - MORE PARTICLES */
+        .notification .particles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: particleFly 1.2s ease-out forwards;
+        }
+
+        @keyframes particleFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* Notification Counter Badge */
+        .notification-badge {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            position: relative;
+            top: -8px;
+            right: -4px;
+            animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes badgePop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Sound Wave Effect - LARGER */
+        .sound-wave {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-left: 10px;
+        }
+
+        .sound-wave span {
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background: #7c5cbf;
+            border-radius: 3px;
+            animation: soundWave 0.9s ease infinite;
+        }
+
+        .sound-wave span:nth-child(1) { animation-delay: 0s; height: 10px; }
+        .sound-wave span:nth-child(2) { animation-delay: 0.1s; height: 20px; }
+        .sound-wave span:nth-child(3) { animation-delay: 0.2s; height: 14px; }
+        .sound-wave span:nth-child(4) { animation-delay: 0.3s; height: 22px; }
+        .sound-wave span:nth-child(5) { animation-delay: 0.4s; height: 16px; }
+
+        @keyframes soundWave {
+            0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        /* Floating counter - LARGER */
+        .floating-counter {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(124, 92, 191, 0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 15px 50px rgba(124, 92, 191, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 999998;
+        }
+
+        .floating-counter:hover {
+            transform: scale(1.08);
+            box-shadow: 0 20px 60px rgba(124, 92, 191, 0.5);
+        }
+
+        .floating-counter.show {
+            display: flex;
+            animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .floating-counter .count {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 2px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .floating-counter i {
+            font-size: 1.2rem;
+        }
+
+        /* ===== RESPONSIVE FOR NOTIFICATIONS ===== */
+        @media (max-width: 768px) {
+            #notification-container {
+                max-width: 400px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .notification {
+                min-width: 280px;
+                min-height: 80px;
+                padding: 20px 22px;
+                border-radius: 16px;
+            }
+            
+            .notification-title {
+                font-size: 1rem;
+            }
+            
+            .notification-message {
+                font-size: 0.9rem;
+            }
+            
+            .notification-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+                margin-right: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #notification-container {
+                max-width: 340px;
+                top: 8px;
+                right: 8px;
+                gap: 10px;
+            }
+            
+            .notification {
+                min-width: 240px;
+                min-height: 70px;
+                padding: 16px 18px;
+                border-radius: 14px;
+                border-left-width: 4px;
+            }
+            
+            .notification-title {
+                font-size: 0.9rem;
+            }
+            
+            .notification-message {
+                font-size: 0.8rem;
+            }
+            
+            .notification-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+                margin-right: 10px;
+            }
+            
+            .notification-close {
+                font-size: 1.1rem;
+                top: 8px;
+                right: 10px;
+                width: 30px;
+                height: 30px;
+            }
+            
+            .notification-body {
+                padding-right: 30px;
+            }
+            
+            .floating-counter {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NOTIFICATION CONTAINER ===== -->
+    <div id="notification-container"></div>
+
+    <!-- ===== FLOATING COUNTER ===== -->
+    <div class="floating-counter" id="floating-counter">
+        <i class="fas fa-bell"></i>
+        <span>New notifications</span>
+        <span class="count" id="notification-count">0</span>
+    </div>
+
+    <!-- ===== WEBSOCKET SCRIPT ===== -->
+    <script>
+        console.log("SCRIPT STARTED");
+
+        // ===== NOTIFICATION SYSTEM =====
+        class NotificationManager {
+            constructor() {
+                this.container = document.getElementById('notification-container');
+                this.counter = document.getElementById('floating-counter');
+                this.count = document.getElementById('notification-count');
+                this.notificationCount = 0;
+                this.soundEnabled = true;
+                this.autoDismissTime = 12000;
+                this.maxNotifications = 8;
+                this.notifications = [];
+                this.isPlayingSound = false;
+            }
+
+            show(title, message, type = 'info', options = {}) {
+                const {
+                    autoDismiss = true,
+                    dismissTime = this.autoDismissTime,
+                    attract = true,
+                    shake = false,
+                    sound = true,
+                    icon = null
+                } = options;
+
+                if (this.notifications.length >= this.maxNotifications) {
+                    const oldNotification = this.notifications.shift();
+                    if (oldNotification && oldNotification.element) {
+                        this.removeNotification(oldNotification.element);
+                    }
+                }
+
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                if (attract) notification.classList.add('attract');
+                if (shake) notification.classList.add('shake');
+
+                const glowRing = document.createElement('div');
+                glowRing.className = 'glow-ring';
+                notification.appendChild(glowRing);
+
+                const iconMap = {
+                    info: 'fa-info-circle',
+                    success: 'fa-check-circle',
+                    warning: 'fa-exclamation-triangle',
+                    error: 'fa-times-circle'
+                };
+                const iconClass = icon || iconMap[type] || iconMap.info;
+
+                notification.innerHTML = `
+                    <div class="notification-body">
+                        <div class="notification-icon">
+                            <i class="fas ${iconClass}"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">
+                                ${title}
+                                <span class="sound-wave">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </span>
+                            </div>
+                            <div class="notification-message">${message}</div>
+                            <div class="notification-time">
+                                <i class="far fa-clock"></i> ${new Date().toLocaleTimeString()}
+                            </div>
+                        </div>
+                        <button class="notification-close" onclick="notificationManager.dismiss(this.parentElement.parentElement)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+
+                if (attract) {
+                    this.createParticles(notification, 35);
+                }
+
+                this.container.appendChild(notification);
+                
+                this.notifications.push({ 
+                    element: notification, 
+                    timer: null 
+                });
+
+                this.updateCounter();
+
+                if (sound) {
+                    this.playNotificationSound(type);
+                }
+
+                if (autoDismiss) {
+                    const timer = setTimeout(() => {
+                        this.dismiss(notification);
+                    }, dismissTime);
+                    
+                    const index = this.notifications.findIndex(n => n.element === notification);
+                    if (index !== -1) {
+                        this.notifications[index].timer = timer;
+                    }
+                }
+
+                notification.addEventListener('click', (e) => {
+                    if (e.target.closest('.notification-close')) return;
+                    this.dismiss(notification);
+                });
+
+                notification.addEventListener('mouseenter', () => {
+                    const index = this.notifications.findIndex(n => n.element === notification);
+                    if (index !== -1 && this.notifications[index].timer) {
+                        clearTimeout(this.notifications[index].timer);
+                        this.notifications[index].timer = null;
+                    }
+                });
+
+                notification.addEventListener('mouseleave', () => {
+                    if (autoDismiss) {
+                        const index = this.notifications.findIndex(n => n.element === notification);
+                        if (index !== -1 && !this.notifications[index].timer) {
+                            this.notifications[index].timer = setTimeout(() => {
+                                this.dismiss(notification);
+                            }, dismissTime);
+                        }
+                    }
+                });
+
+                this.attractPageAttention();
+            }
+
+            createParticles(notification, count = 35) {
+                const colors = ['#7c5cbf', '#5d3a9e', '#9b7fd4', '#b8a0db', '#dcc9f0', '#a78bfa', '#8b5cf6'];
+                const particlesContainer = document.createElement('div');
+                particlesContainer.className = 'particles';
+                
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 50 + Math.random() * 80;
+                    particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                    particle.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+                    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.width = `${4 + Math.random() * 8}px`;
+                    particle.style.height = particle.style.width;
+                    particle.style.animationDelay = `${Math.random() * 0.4}s`;
+                    particlesContainer.appendChild(particle);
+                }
+                
+                notification.appendChild(particlesContainer);
+            }
+
+            dismiss(notification) {
+                if (notification.classList.contains('closing')) return;
+                
+                notification.classList.add('closing');
+                
+                const index = this.notifications.findIndex(n => n.element === notification);
+                if (index !== -1) {
+                    if (this.notifications[index].timer) {
+                        clearTimeout(this.notifications[index].timer);
+                    }
+                    this.notifications.splice(index, 1);
+                }
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                    this.updateCounter();
+                }, 500);
+            }
+
+            removeNotification(notification) {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+                this.updateCounter();
+            }
+
+            updateCounter() {
+                const visibleNotifications = this.container.querySelectorAll('.notification:not(.closing)');
+                this.notificationCount = visibleNotifications.length;
+                
+                if (this.notificationCount > 0) {
+                    this.counter.classList.add('show');
+                    this.count.textContent = this.notificationCount;
+                    
+                    const icon = this.counter.querySelector('i');
+                    icon.style.animation = 'none';
+                    setTimeout(() => {
+                        icon.style.animation = 'bellRing 0.6s ease';
+                    }, 10);
+                } else {
+                    this.counter.classList.remove('show');
+                }
+            }
+
+            playNotificationSound(type) {
+                try {
+                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    const frequencies = {
+                        info: [523, 659, 784],
+                        success: [523, 659, 784, 1047],
+                        warning: [440, 523, 659],
+                        error: [330, 392, 440]
+                    };
+                    
+                    const freqs = frequencies[type] || frequencies.info;
+                    
+                    freqs.forEach((freq, i) => {
+                        const oscillator = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        
+                        oscillator.type = 'sine';
+                        oscillator.frequency.value = freq;
+                        
+                        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime + i * 0.12);
+                        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.12 + 0.25);
+                        
+                        oscillator.start(audioCtx.currentTime + i * 0.12);
+                        oscillator.stop(audioCtx.currentTime + i * 0.12 + 0.25);
+                    });
+                } catch (e) {}
+            }
+
+            attractPageAttention() {
+                const originalTitle = document.title;
+                let count = 0;
+                const interval = setInterval(() => {
+                    document.title = count % 2 === 0 ? '🔔 New Notification!' : originalTitle;
+                    count++;
+                    if (count > 8) {
+                        clearInterval(interval);
+                        document.title = originalTitle;
+                    }
+                }, 350);
+            }
+
+            clearAll() {
+                const notifications = this.container.querySelectorAll('.notification');
+                notifications.forEach(n => this.dismiss(n));
+            }
+        }
+
+        const notificationManager = new NotificationManager();
+
+        document.getElementById('floating-counter').addEventListener('click', () => {
+            const notifications = document.querySelectorAll('.notification');
+            notifications.forEach(n => {
+                n.style.animation = 'none';
+                setTimeout(() => {
+                    n.style.animation = 'notificationSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards';
+                }, 10);
+            });
+        });
+
+        // ===== WEBSOCKET CONNECTION =====
+        const socket = new WebSocket(
+            "ws://127.0.0.1:8000/ws/notifications/"
+        );
+
+        socket.onmessage = function(event) {
+            console.log("MESSAGE RECEIVED:", event.data);
+
+            try {
+                const data = JSON.parse(event.data);
+                
+                let type = 'info';
+                let attract = true;
+                let shake = false;
+                let dismissTime = 12000;
+                
+                if (data.type) {
+                    type = data.type;
+                }
+                
+                if (data.priority === 'high') {
+                    shake = true;
+                    attract = true;
+                    dismissTime = 15000;
+                }
+                
+                if (data.urgent === true) {
+                    shake = true;
+                    attract = true;
+                    dismissTime = 18000;
+                }
+                
+                notificationManager.show(
+                    data.title || '🔔 Notification',
+                    data.message || data.body || 'You have a new notification',
+                    type,
+                    {
+                        attract: attract,
+                        shake: shake,
+                        sound: true,
+                        autoDismiss: true,
+                        dismissTime: dismissTime
+                    }
+                );
+
+                if (notificationManager.notificationCount > 1) {
+                }
+            } catch (e) {
+                notificationManager.show(
+                    '🔔 Notification',
+                    event.data,
+                    'info',
+                    { attract: true, shake: false, sound: true, dismissTime: 12000 }
+                );
+            }
+        };
+
+        socket.onerror = function(error) {
+            console.log("ERROR", error);
+            notificationManager.show(
+                'Connection Error',
+                'Failed to connect to notification service',
+                'error',
+                { attract: true, shake: true, sound: true, dismissTime: 15000 }
+            );
+        };
+
+        socket.onclose = function(e) {
+            console.log("CLOSED", e);
+            notificationManager.show(
+                'Disconnected',
+                'Notification service is offline. Reconnecting...',
+                'warning',
+                { attract: false, shake: false, sound: false, autoDismiss: true, dismissTime: 5000 }
+            );
+        };
+
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = `
+            @keyframes bellRing {
+                0% { transform: rotate(0deg); }
+                20% { transform: rotate(-25deg); }
+                40% { transform: rotate(25deg); }
+                60% { transform: rotate(-20deg); }
+                80% { transform: rotate(20deg); }
+                100% { transform: rotate(0deg); }
+            }
+            
+            .floating-counter i {
+                animation: bellRing 0.6s ease;
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h2>
+                <i class="fas fa-graduation-cap"></i>
+                Welcome to Plannex
+            </h2>
+            <div class="welcome-text">
+                Hello, <span>{{ student.name }}</span> 👋
+            </div>
+            <p>Your personalized learning dashboard</p>
+            <div class="status-badge">
+                <i class="fas fa-circle" style="font-size:0.6rem; color:#27ae60;"></i>
+                Active Student
+            </div>
+        </div>
+
+        <!-- ===== DASHBOARD GRID ===== -->
+        <div class="grid">
+
+            <!-- ===== SUBSCRIPTION CARD (NEW) ===== -->
+            <div class="card subscription-card">
+                <div class="card-icon"><i class="fas fa-crown"></i></div>
+                <h3>💎 Subscription</h3>
+                <p>Manage your plan, view details, and upgrade or renew your subscription.</p>
+                
+                {% if subscription %}
+                    <!-- Subscription Details -->
+                    <div class="subscription-details-mini">
+                        <div>
+                            <div class="label">Plan</div>
+                            <div class="value">{{ subscription.plan_name }}</div>
+                        </div>
+                        <div>
+                            <div class="label">Amount</div>
+                            <div class="value price">₹{{ subscription.amount }}</div>
+                        </div>
+                        <div>
+                            <div class="label">Expiry</div>
+                            <div class="value expiry">{{ subscription.expiry_date }}</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status -->
+                    {% if expired %}
+                        <div class="subscription-status expired">
+                            <i class="fas fa-times-circle"></i> Expired
+                        </div>
+                        <div class="btn-group">
+                            <a href="{% url 'pay_subscription' %}" class="btn btn-danger btn-block">
+                                <i class="fas fa-sync-alt"></i> Renew Now
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="subscription-status active">
+                            <i class="fas fa-check-circle"></i> Active
+                        </div>
+                        <div class="btn-group">
+                            <!-- <a href="{% url 'pay_subscription' %}" class="btn btn-block">
+                                <i class="fas fa-arrow-right"></i> Manage Subscription
+                            </a> -->
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <!-- No Subscription -->
+                    <div class="subscription-status pending">
+                        <i class="fas fa-clock"></i> No Active Plan
+                    </div>
+                    <div class="subscription-details-mini" style="justify-content:center; gap:20px;">
+                        <div style="text-align:center;">
+                            <div class="label">Starting at</div>
+                            <div class="value price" style="font-size:1.2rem;">₹399</div>
+                            <div style="font-size:0.7rem; color:#5f4a7a;">/ month</div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <!-- <a href="{% url 'pay_subscription' %}" class="btn btn-success btn-block">
+                            <i class="fas fa-rocket"></i> Subscribe Now
+                        </a> -->
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- PROFILE -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-user-circle"></i></div>
+                <h3>👤 Profile</h3>
+                <p>View and update your personal details and academic information.</p>
+                <div class="btn-group">
+                    <a href="/profile/" class="btn">
+                        <i class="fas fa-arrow-right"></i> Manage Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- EXAMS -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-pencil-alt"></i></div>
+                <h3>📝 Exams</h3>
+                <p>Attend exams, check results and explore exam types.</p>
+                <div class="btn-group">
+                    <a href="/student/exams/" class="btn">
+                        <i class="fas fa-arrow-right"></i> Open
+                    </a>
+                </div>
+            </div>
+
+            <!-- TIMETABLE -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h3>📅 Timetable</h3>
+                <p>Access your personalized study schedule based on your performance.</p>
+                <div class="btn-group">
+                    <a href="{% url 'student_timetable' %}" class="btn">
+                        <i class="fas fa-arrow-right"></i> View Timetable
+                    </a>
+                </div>
+            </div>
+
+            <!-- RESOURCES -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-book"></i></div>
+                <h3>📚 Knowledge Base</h3>
+                <p>Access notes, recorded classes, and study materials.</p>
+                <div class="btn-group">
+                    <a href="{% url 'student_knowledge_base' %}" class="btn">
+                        <i class="fas fa-arrow-right"></i> View Resources
+                    </a>
+                </div>
+            </div>
+
+            <!-- AVAILABLE SLOTS -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-clock"></i></div>
+                <h3>📅 Available Slots</h3>
+                <p>Book available tutor slots.</p>
+                <div class="btn-group">
+                    <a href="/available-slots/" class="btn btn-success">
+                        <i class="fas fa-arrow-right"></i> Open
+                    </a>
+                </div>
+            </div>
+
+            <!-- MY BOOKINGS -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                <h3>✅ My Bookings</h3>
+                <p>View your booked sessions.</p>
+                <div class="btn-group">
+                    <a href="/my-bookings/" class="btn btn-success">
+                        <i class="fas fa-arrow-right"></i> View Booking
+                    </a>
+                </div>
+            </div>
+
+            <!-- progress graph -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>📈 Performance Graph</h3>
+                <p>View weekly exam performance and progress.</p>
+                <a href="{% url 'student_performance_graph' %}" class="btn">
+                    Open Graph →
+                </a>
+            </div>
+
+            <!-- FEEDBACK -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-star"></i></div>
+                <h3>⭐ Feedback</h3>
+                <p>Submit feedback and rate tutors to improve learning quality.</p>
+                <div class="btn-group">
+                    <a href="{% url 'feedback' %}" class="btn btn-warning">
+                        <i class="fas fa-arrow-right"></i> Give Feedback
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== CHAT SECTION ===== -->
+        <div class="section-title">
+            <i class="fas fa-comment-dots"></i>
+            Chat with Your Tutors
+            <span class="badge">{{ tutors|length }} available</span>
+        </div>
+
+        <div class="grid">
+            {% for tutor in tutors %}
+            <div class="chat-card">
+                <div class="tutor-avatar">
+                    {{ tutor.name|slice:":1"|upper }}
+                </div>
+                <h3>{{ tutor.name }}</h3>
+                <div class="tutor-sub">
+                    <i class="fas fa-chalkboard-teacher"></i> Tutor
+                </div>
+                <a href="{% url 'student_open_chat' tutor.id %}" class="btn">
+                    <i class="fas fa-comment"></i> Chat with Tutor
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ===== LOGOUT ===== -->
+        <div class="logout-section">
+            <a href="/" class="logout-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            <small>© 2026 Plannex — Smart Learning System</small>
+        </div>
+
+    </div>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</body>
+</html>

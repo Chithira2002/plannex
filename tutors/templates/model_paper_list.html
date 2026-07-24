@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Model Papers</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            margin:0;
+            padding:30px;
+        }
+
+        h1{
+            margin-bottom:30px;
+        }
+
+        .paper-card{
+            background:white;
+            padding:25px;
+            margin-bottom:20px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .paper-card h2{
+            color:#667eea;
+            margin-bottom:15px;
+        }
+
+        .paper-card p{
+            margin:8px 0;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 15px;
+            background:#667eea;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            margin-top:10px;
+        }
+
+        .btn:hover{
+            background:#4f5bd5;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>📚 Uploaded Model Papers</h1>
+
+{% for paper in papers %}
+
+<div class="paper-card">
+
+    <h2>
+        {{ paper.exam_name }}
+    </h2>
+
+    <p>
+        <strong>Subject:</strong>
+        {{ paper.subject }}
+    </p>
+
+    <p>
+        <strong>Academic Class:</strong>
+        {{ paper.academic_class }}
+    </p>
+
+    {% if paper.question_paper %}
+
+        <a
+            href="{{ paper.question_paper.url }}"
+            class="btn"
+            target="_blank"
+        >
+            📄 View Question Paper
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% empty %}
+
+<h3>No model papers uploaded</h3>
+
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,1184 @@
+<!-- templates/admins/dashboard.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANNEX Admin Dashboard</title>
+
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f0f4f9;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            padding: 0;
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+
+        .sidebar-top {
+            padding: 28px 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            -webkit-text-fill-color: #38bdf8;
+            font-size: 28px;
+        }
+
+        .sidebar-user {
+            text-align: center;
+            padding: 20px 20px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sidebar-user .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin: 0 auto 10px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .sidebar-user .name {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .sidebar-user .role {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+        }
+
+        .menu {
+            padding: 16px 16px 20px;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.25);
+            padding: 12px 16px 8px;
+            font-weight: 600;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .menu a i {
+            width: 22px;
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .menu a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+        }
+
+        .menu a:hover i {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .menu a.active {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        .menu a.active i {
+            color: #38bdf8;
+        }
+
+        .menu .badge {
+            margin-left: auto;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .menu .badge.success {
+            background: #10b981;
+        }
+
+        .menu .logout-link {
+            margin-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 16px;
+            color: rgba(255, 200, 200, 0.4);
+        }
+
+        .menu .logout-link i {
+            color: rgba(255, 200, 200, 0.3);
+        }
+
+        .menu .logout-link:hover {
+            background: rgba(255, 80, 80, 0.08);
+            color: #ff6b6b;
+        }
+
+        .menu .logout-link:hover i {
+            color: #ff6b6b;
+        }
+
+        /* ===== NOTIFY BUTTON ===== */
+        .notify-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: white !important;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+            margin-top: 4px;
+        }
+
+        .notify-btn i {
+            color: white !important;
+        }
+
+        .notify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(56, 189, 248, 0.35);
+            background: linear-gradient(135deg, #4ac3ff, #9295ff);
+        }
+
+        /* ===== FEEDBACK BUTTON ===== */
+        .feedback-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white !important;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+            margin-top: 4px;
+        }
+
+        .feedback-btn i {
+            color: white !important;
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.35);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main {
+            margin-left: 280px;
+            padding: 0;
+            width: calc(100% - 280px);
+            min-height: 100vh;
+            background: #f0f4f9;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .topbar-left h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .topbar-left h1 span {
+            color: #6c63ff;
+        }
+
+        .topbar-left .breadcrumb {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .topbar-left .breadcrumb i {
+            color: #6c63ff;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .topbar-right .date {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 500;
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 30px;
+        }
+
+        .topbar-right .date i {
+            color: #6c63ff;
+            margin-right: 6px;
+        }
+
+        .topbar-right .notification-bell {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            transition: 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .topbar-right .notification-bell:hover {
+            background: #e2e8f0;
+        }
+
+        .topbar-right .notification-bell .dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .logout-top {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 8px 22px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-top:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        /* ===== DASHBOARD CONTENT ===== */
+        .dashboard-content {
+            padding: 30px 40px 40px;
+        }
+
+        /* ===== STATS CARDS ===== */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px 26px;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .card .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .card .card-icon.blue {
+            background: #dbeafe;
+            color: #3b82f6;
+        }
+
+        .card .card-icon.green {
+            background: #d1fae5;
+            color: #10b981;
+        }
+
+        .card .card-icon.orange {
+            background: #fef3c7;
+            color: #f59e0b;
+        }
+
+        .card .card-icon.red {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .card .card-icon.purple {
+            background: #ede9fe;
+            color: #8b5cf6;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card h1 {
+            color: #0f172a;
+            font-size: 34px;
+            font-weight: 800;
+            margin: 4px 0 2px;
+        }
+
+        .card .trend {
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .card .trend.up {
+            color: #10b981;
+            background: #d1fae5;
+        }
+
+        .card .trend.down {
+            color: #ef4444;
+            background: #fee2e2;
+        }
+
+        /* ===== CHARTS ROW ===== */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .chart-box {
+            background: white;
+            border-radius: 16px;
+            padding: 24px 26px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .chart-box .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-box .chart-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .chart-box .chart-header .chart-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .chart-box .chart-header .chart-tabs span {
+            font-size: 12px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: #94a3b8;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .chart-box .chart-header .chart-tabs span.active {
+            background: #6c63ff;
+            color: white;
+        }
+
+        .chart-box .chart-header .chart-tabs span:hover:not(.active) {
+            background: #f1f5f9;
+        }
+
+        /* ===== BAR CHART ===== */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            height: 160px;
+            padding-top: 10px;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar-item .bar {
+            width: 100%;
+            max-width: 40px;
+            border-radius: 6px 6px 0 0;
+            background: linear-gradient(180deg, #6c63ff, #818cf8);
+            transition: 0.3s;
+            min-height: 8px;
+            position: relative;
+        }
+
+        .bar-item .bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.02);
+            transform-origin: bottom;
+        }
+
+        .bar-item .bar-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* ===== PROGRESS LIST ===== */
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .progress-item .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .progress-item .progress-label span:last-child {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .progress-item .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-item .progress-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: 1s;
+        }
+
+        .fill.blue {
+            background: linear-gradient(90deg, #3b82f6, #6c63ff);
+        }
+        .fill.green {
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+        .fill.orange {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+        .fill.purple {
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+        }
+        .fill.red {
+            background: linear-gradient(90deg, #ef4444, #f87171);
+        }
+
+        /* ===== TABLE ===== */
+        .section {
+            margin-top: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .section-header a {
+            color: #6c63ff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .section-header a:hover {
+            color: #5a4fcf;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* ===== STATUS BADGES ===== */
+        .status {
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        .status.approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.pending-status {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 0;
+            }
+
+            .sidebar-top {
+                padding: 16px 20px;
+            }
+
+            .sidebar-user {
+                display: none;
+            }
+
+            .menu {
+                display: flex;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 8px 16px;
+                gap: 4px;
+            }
+
+            .menu-label {
+                display: none;
+            }
+
+            .menu a {
+                white-space: nowrap;
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .menu .badge {
+                display: none;
+            }
+
+            .menu .logout-link {
+                margin-top: 0;
+                border-top: none;
+                padding-top: 0;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .topbar {
+                padding: 14px 20px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .dashboard-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .topbar-left h1 {
+                font-size: 18px;
+            }
+
+            .topbar-right .date {
+                display: none;
+            }
+
+            .card h1 {
+                font-size: 26px;
+            }
+
+            .bar-chart {
+                height: 120px;
+                gap: 8px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            table th,
+            table td {
+                padding: 10px 14px;
+            }
+
+            .notify-btn,
+            .feedback-btn {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-left .breadcrumb {
+                display: none;
+            }
+
+            .topbar-right .notification-bell {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+
+        <div class="sidebar-top">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> PLANNEX
+            </div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="name">{{ admin_name }}</div>
+            <div class="role">Super Administrator</div>
+        </div>
+
+        <div class="menu">
+
+            <div class="menu-label">Main</div>
+
+            <a href="{% url 'admin_dashboard' %}" class="active">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+
+            <a href="{% url 'manage_tutors' %}">
+                <i class="fas fa-chalkboard-teacher"></i> Manage Tutors
+                <span class="badge success">{{ pending_tutors }}</span>
+            </a>
+
+            <a href="{% url 'manage_students' %}">
+                <i class="fas fa-user-graduate"></i> Manage Students
+            </a>
+
+            <a href="{% url 'feedback_dashboard' %}" class="feedback-btn">
+                <i class="fas fa-comment-dots"></i> Feedback
+            </a>
+
+            <div class="menu-label" style="margin-top:12px;">Management</div>
+
+            <a href="#">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+
+            <a href="{% url 'send_notification' %}" class="notify-btn">
+                <i class="fas fa-bell"></i> Send Notification
+            </a>
+
+            <a href="{% url 'admin_logout' %}" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div class="topbar-left">
+                <div>
+                    <h1>Dashboard <span>|</span> <span style="font-size:14px;font-weight:400;color:#64748b;">Overview</span></h1>
+                    <div class="breadcrumb">
+                        <i class="fas fa-home"></i> Home / Dashboard
+                    </div>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <a href="#" class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="dot"></span>
+                </a>
+
+                <a href="{% url 'admin_logout' %}" class="logout-top">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- STATS CARDS -->
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Total Students</h3>
+                    <h1>{{ total_students }}</h1>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> 12% this month</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon green">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Total Tutors</h3>
+                    <h1>{{ total_tutors }}</h1>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> 8% this month</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon orange">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Verified Tutors</h3>
+                    <h1>{{ verified_tutors }}</h1>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> 5% this month</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon red">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Pending Tutors</h3>
+                    <h1>{{ pending_tutors }}</h1>
+                    <span class="trend down"><i class="fas fa-arrow-down"></i> 3% this month</span>
+                </div>
+
+            </div>
+
+            <!-- CHARTS ROW -->
+            <div class="charts-row">
+
+                <!-- BAR CHART -->
+                <div class="chart-box">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar" style="color:#6c63ff;margin-right:8px;"></i> Weekly Activity</h3>
+                        <div class="chart-tabs">
+                            <span class="active">Week</span>
+                            <span>Month</span>
+                            <span>Year</span>
+                        </div>
+                    </div>
+
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <div class="bar" style="height:120px;"></div>
+                            <span class="bar-label">Mon</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height:80px;"></div>
+                            <span class="bar-label">Tue</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height:140px;"></div>
+                            <span class="bar-label">Wed</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height:95px;"></div>
+                            <span class="bar-label">Thu</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height:160px;"></div>
+                            <span class="bar-label">Fri</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height:70px;"></div>
+                            <span class="bar-label">Sat</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height:50px;"></div>
+                            <span class="bar-label">Sun</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRESS -->
+                <div class="chart-box">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-tasks" style="color:#8b5cf6;margin-right:8px;"></i> System Status</h3>
+                    </div>
+
+                    <div class="progress-list">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Student Management</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="fill blue" style="width:95%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Tutor Approval</span>
+                                <span>78%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="fill green" style="width:78%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Exam Module</span>
+                                <span>45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="fill orange" style="width:45%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Online Classes</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="fill purple" style="width:88%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Payment System</span>
+                                <span>62%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="fill red" style="width:62%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- QUICK OVERVIEW TABLE -->
+            <div class="section">
+
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-simple" style="color:#6c63ff;margin-right:10px;"></i> Platform Overview</h2>
+                    <a href="#"><i class="fas fa-arrow-right"></i> View All</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-cubes" style="margin-right:8px;"></i> Module</th>
+                                <th><i class="fas fa-user" style="margin-right:8px;"></i> Users</th>
+                                <th><i class="fas fa-circle" style="margin-right:8px;"></i> Status</th>
+                                <th><i class="fas fa-clock" style="margin-right:8px;"></i> Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fas fa-user-graduate" style="color:#3b82f6;margin-right:10px;"></i> Student Management</td>
+                                <td>{{ total_students }}</td>
+                                <td>
+                                    <span class="status approved">
+                                        <i class="fas fa-check" style="margin-right:4px;"></i> Active
+                                    </span>
+                                </td>
+                                <td>Today, 10:30 AM</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-chalkboard-teacher" style="color:#10b981;margin-right:10px;"></i> Tutor Approval System</td>
+                                <td>{{ total_tutors }}</td>
+                                <td>
+                                    <span class="status approved">
+                                        <i class="fas fa-check" style="margin-right:4px;"></i> Running
+                                    </span>
+                                </td>
+                                <td>Today, 09:15 AM</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-file-alt" style="color:#f59e0b;margin-right:10px;"></i> Exam Management</td>
+                                <td>0</td>
+                                <td>
+                                    <span class="status pending-status">
+                                        <i class="fas fa-clock" style="margin-right:4px;"></i> In Development
+                                    </span>
+                                </td>
+                                <td>Yesterday, 06:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-video" style="color:#8b5cf6;margin-right:10px;"></i> Online Classes</td>
+                                <td>24</td>
+                                <td>
+                                    <span class="status approved">
+                                        <i class="fas fa-check" style="margin-right:4px;"></i> Active
+                                    </span>
+                                </td>
+                                <td>Today, 08:00 AM</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-credit-card" style="color:#ec4899;margin-right:10px;"></i> Payment System</td>
+                                <td>45</td>
+                                <td>
+                                    <span class="status info">
+                                        <i class="fas fa-info-circle" style="margin-right:4px;"></i> Live
+                                    </span>
+                                </td>
+                                <td>Today, 07:45 AM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===== DATE SCRIPT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateElement = document.getElementById('currentDate');
+            const now = new Date();
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            dateElement.textContent = now.toLocaleDateString('en-US', options);
+
+            // Animate progress bars on load
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar .fill').forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            }, 300);
+        });
+    </script>
+
+</body>
+
+</html>
